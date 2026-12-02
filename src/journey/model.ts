@@ -1,3 +1,4 @@
+import { spaceScale } from './spaceScale'
 import { environments, type Environment } from '../environments/registry'
 
 export const lowerBound = environments[0]!.anchor
@@ -26,7 +27,9 @@ export function sampleJourney(
       ? 1 - curve(1 - t)
       : curve(t)
   const elevationMeters =
-    lower.meters + (upper.meters - lower.meters) * fraction
+    value > 1 && stops === environments
+      ? spaceScale(value).meters
+      : lower.meters + (upper.meters - lower.meters) * fraction
   const meters = Math.round(elevationMeters) || 0
   return {
     lower,

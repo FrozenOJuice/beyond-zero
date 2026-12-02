@@ -19,6 +19,10 @@ import {
 import { studyByEnvironment, studies, type StudyId } from './discovery/studies'
 import { useObservation } from './discovery/observation'
 import { OceanStudy, isOceanStudy } from './discovery/OceanStudy'
+import type { Sightline } from './render/worldFrame'
+import { SpaceStudy } from './discovery/SpaceStudy'
+import { isSpaceStudy } from './discovery/spaceStudies'
+import { SkyReadout } from './interface/SkyReadout'
 import { OceanReadout } from './interface/OceanReadout'
 import { Panel } from './interface/Panel'
 type PanelName = 'journal' | 'note' | 'atlas' | 'settings' | null
@@ -26,7 +30,7 @@ type PanelName = 'journal' | 'note' | 'atlas' | 'settings' | null
 export default function App() {
   const view = useRef<HTMLElement>(null)
   const active = useJourney((s) => narrationAt(s.position))
-  const { title, description } = active
+
   const reduced = useJourney((s) => s.reduced)
   const go = useJourney((s) => s.go)
 
@@ -35,6 +39,16 @@ export default function App() {
   const [saved, setSaved] = useState<string[]>([])
   const [temporary, setTemporary] = useState(false)
   const [lowPower, setLowPower] = useState(false)
+  const [sight, setSight] = useState<Sightline>('Nebula')
+  const inStellarView = useJourney((s) => Math.abs(s.position - 6) < 0.01)
+  const alternate = inStellarView && sight !== 'Nebula'
+  const title = alternate ? sight : active.title
+  const description = alternate
+    ? sight === 'Proxima b'
+      ? 'A red dwarf lights this imagined rocky world. A slight wobble in the star’s motion revealed the planet.'
+      : 'This rocky world crosses a cool red star every six days. Astronomers study the starlight during those transits for traces of an atmosphere.'
+    : active.description
+  const [cosmicWeb, setCosmicWeb] = useState(false)
   const [lamp, setLamp] = useState(false)
   const [clean, setClean] = useState(false)
   const [faded, setFaded] = useState(false)
@@ -53,6 +67,7 @@ export default function App() {
   const [full, setFull] = useState(false)
   const [fullMessage, setFullMessage] = useState('')
   const ambience = useAmbience()
+  const silentSky = useJourney((s) => s.position >= 1.8)
   const localNotes = discoveries.filter(
     (item) => item.environment === active.id,
   )
@@ -120,6 +135,7 @@ export default function App() {
   const openStudy = (id: StudyId) => {
     const env = environments.find((e) => studyByEnvironment[e.id] === id)!
     setPanel(null)
+    if (id === 'stellar-lives') setSight('Nebula')
     if (useJourney.getState().position !== env.anchor) go(env.anchor)
     useObservation.getState().open(id)
     collect(id)
@@ -179,7 +195,11 @@ export default function App() {
             onClick={() => void ambience.toggle()}
           >
             <Icon name="audio" size={19} />
-            <span>Sound {ambience.enabled ? 'on' : 'off'}</span>
+            <span>
+              {silentSky && ambience.enabled
+                ? 'Vacuum · silent'
+                : 'Sound ' + (ambience.enabled ? 'on' : 'off')}
+            </span>
           </button>
           <button
             ref={viewingButton}
@@ -200,7 +220,19 @@ export default function App() {
         ref={view}
         aria-label="Interactive environment"
       >
-        <Backdrop lowPower={lowPower} lamp={lamp} />
+        <Backdrop
+          lowPower={lowPower}
+          lamp={lamp}
+          web={cosmicWeb}
+          sight={sight}
+        />
+        <SkyReadout
+          sight={sight}
+          onSight={setSight}
+          clean={clean}
+          web={cosmicWeb}
+          onWeb={() => setCosmicWeb((x) => !x)}
+        />
         {!clean && (
           <OceanReadout
             lamp={lamp}
@@ -232,7 +264,9 @@ export default function App() {
                 >
                   <div className="eyebrow mono">
                     <span className="little-line" />
-                    {active.region}
+                    {alternate
+                      ? 'Stellar neighborhood · Alternate sightline'
+                      : active.region}
                   </div>
                   <h1 ref={heading} tabIndex={-1}>
                     {title.split(' ').slice(0, -1).join(' ')}{' '}
@@ -240,6 +274,15 @@ export default function App() {
                     <span>.</span>
                   </h1>
                   <p>{description}</p>
+                  {active.id === 'cosmos' &&
+                    title === 'Cosmic frontier' &&
+                    settled &&
+                    atAnchor && (
+                      <div className="terminal-sounding">
+                        <i />
+                        End of ascent <span>Observable radius ≈46 Gly</span>
+                      </div>
+                    )}
                   {title === 'Challenger Deep' && (
                     <div className="terminal-sounding">
                       <i />
@@ -293,7 +336,17 @@ export default function App() {
             {study && (
               <>
                 <ProbeProjection id={study} />
-                {isOceanStudy(study) ? (
+                {isSpaceStudy(study) ? (
+                  <SpaceStudy
+                    key={study}
+                    id={study}
+                    still={lowPower || reduced}
+                    onClose={closeStudy}
+                    onSource={() =>
+                      openNote(discoveries.find((n) => n.id === study)!)
+                    }
+                  />
+                ) : isOceanStudy(study) ? (
                   <OceanStudy
                     key={study}
                     id={study}
@@ -320,6 +373,9 @@ export default function App() {
       </section>
       {!clean && (
         <Instruments
+          sightDistance={
+            alternate ? (sight === 'Proxima b' ? 4.24 : 40) : undefined
+          }
           lowPower={lowPower}
           onMap={() => setPanel('atlas')}
           onSettings={() => setPanel('settings')}

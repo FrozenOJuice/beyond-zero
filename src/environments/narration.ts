@@ -1,3 +1,4 @@
+import { spacePassage } from './spacePassages'
 import { environments } from './registry'
 import { sampleJourney } from '../journey/model'
 
@@ -57,5 +58,6 @@ export function narrationAt(position: number) {
     if (depth < 6000) return plain
     return position <= -4.997 ? zone('hadal') : trench
   }
+  if (position > 1) return spacePassage(position) ?? sample.active
   return sample.active
 }

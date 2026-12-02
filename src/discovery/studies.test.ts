@@ -11,6 +11,12 @@ import {
 describe('field studies', () => {
   it('pairs each environment with a cited study and retains existing journal keys', () => {
     expect(studyByEnvironment).toEqual({
+      upper: 'polar-light',
+      orbit: 'orbital-motion',
+      moon: 'lunar-phases',
+      solar: 'planet-atlas',
+      stellar: 'stellar-lives',
+      cosmos: 'ancient-light',
       surface: 'wind-and-swell',
       twilight: 'night-migration',
       midnight: 'living-light',

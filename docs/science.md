@@ -23,3 +23,5 @@ For the four deeper stations, the [ocean science reference](ocean-science.md) re
 ## Extending the evidence
 
 Record the primary institution or research paper, URL, review date, units, reference frame, and uncertainty or natural variability with each new claim. Distinguish an authored camera position from a measured boundary. Include a readable citation in each field note and retain its stable journal ID across editorial updates.
+
+The [space field references](space-science.md) give reference frames, sources for astronomical observations, assumptions behind the six studies and the limits of each model.

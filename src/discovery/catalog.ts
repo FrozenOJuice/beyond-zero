@@ -1,3 +1,4 @@
+import { skyStudiesByEnvironment } from './spaceStudies'
 import { studies } from './studies'
 export interface Discovery {
   id: string
@@ -8,6 +9,49 @@ export interface Discovery {
   references?: readonly { name: string; url: string }[]
 }
 export const discoveries: readonly Discovery[] = [
+  {
+    id: 'outer-sun',
+    environment: 'stellar',
+    title: 'Beyond the heliopause',
+    body: 'Voyager 1 sampled interstellar plasma at about 122 AU. Farther from the Sun, its gravity can still bind icy comets in the inferred Oort cloud. Local sightlines show Proxima b and TRAPPIST-1 e as illustrative rocky worlds.',
+    source: {
+      name: 'NASA · The Oort cloud',
+      url: 'https://science.nasa.gov/solar-system/oort-cloud/facts/',
+    },
+    references: [
+      {
+        name: 'NASA · Proxima Centauri b',
+        url: 'https://science.nasa.gov/exoplanet-catalog/proxima-centauri-b/',
+      },
+      {
+        name: 'NASA · TRAPPIST-1 e',
+        url: 'https://science.nasa.gov/exoplanet-catalog/trappist-1-e/',
+      },
+    ],
+  },
+  {
+    id: 'observable-horizon',
+    environment: 'cosmos',
+    title: 'An observer’s horizon',
+    body: 'The final scale is the approximate present radius of our observable universe. It describes how far signals could have reached us during cosmic history. Another observer has a different horizon. The Webb field shows galaxies at several distances inside that horizon.',
+    source: {
+      name: 'Davis and Lineweaver · Cosmological horizons',
+      url: 'https://arxiv.org/abs/astro-ph/0310808',
+    },
+    references: [
+      {
+        name: 'ESA/Webb · Stephan’s Quintet',
+        url: 'https://esawebb.org/images/weic2208a/',
+      },
+    ],
+  },
+  ...Object.entries(skyStudiesByEnvironment).map(([environment, id]) => ({
+    environment,
+    id,
+    title: studies[id].title,
+    body: studies[id].body,
+    source: studies[id].source,
+  })),
   ...(
     [
       ['night-migration', 'twilight'],

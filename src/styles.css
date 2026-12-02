@@ -1687,3 +1687,297 @@ header button {
 .still .specimen.signaled .decoy {
   transform: translate(-18px, 8px);
 }
+.space-black {
+  position: absolute;
+  inset: 0;
+  background: #02050a;
+}
+.point-polar-light {
+  left: 56%;
+  top: 41%;
+}
+.point-orbital-motion {
+  left: 59%;
+  top: 42%;
+}
+.point-lunar-phases {
+  left: 64%;
+  top: 39%;
+}
+.point-planet-atlas {
+  left: 59%;
+  top: 44%;
+}
+.point-stellar-lives {
+  left: 49%;
+  top: 42%;
+}
+.point-ancient-light {
+  left: 58%;
+  top: 45%;
+}
+.sky-plot {
+  width: 100%;
+  margin: 8px 0;
+  display: block;
+  border-block: 1px solid #a5c2c333;
+  background: linear-gradient(135deg, #21333b80, #17222c);
+}
+.sky-plot text {
+  fill: #c4d1d5;
+  font:
+    9px 'IBM Plex Mono',
+    monospace;
+}
+.sky-plot .plot-number {
+  font-size: 16px;
+  fill: #f2cea3;
+}
+.precipitation {
+  animation: precipitate 2.3s linear infinite;
+}
+@keyframes precipitate {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+.space-study .probe-label {
+  margin-top: 12px;
+}
+.space-study select {
+  background: #243237;
+  color: #f0dfc4;
+  border: 1px solid #758a8b;
+  border-radius: 4px;
+  padding: 6px 9px;
+  min-height: 40px;
+}
+.phase-presets {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.phase-presets button {
+  font-size: 0.76rem;
+  min-height: 36px;
+  border-bottom: 1px solid #8d9789;
+}
+.compare-bars {
+  margin: 14px 0;
+}
+.compare-bars > div {
+  display: grid;
+  grid-template-columns: 48px 1fr 83px;
+  align-items: center;
+  gap: 7px;
+  margin: 8px 0;
+  font-size: 0.79rem;
+}
+.compare-bars i {
+  display: block;
+  height: 5px;
+  background: #adbec52c;
+}
+.compare-bars b {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}
+.compare-bars strong {
+  font:
+    0.7rem 'IBM Plex Mono',
+    monospace;
+  text-align: right;
+}
+.space-study .study-foot,
+.art-credit {
+  font-size: 0.69rem;
+  color: #c5c9bd;
+  line-height: 1.5;
+}
+.art-credit {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.point-orbital-motion {
+  left: 54%;
+  top: 48%;
+}
+@media (max-width: 700px) {
+  .point-orbital-motion {
+    left: 45%;
+    top: 49%;
+  }
+}
+.sky-readout {
+  pointer-events: none;
+  max-width: 70%;
+}
+.sky-readout button {
+  pointer-events: auto;
+}
+.sky-target {
+  font:
+    0.82rem 'IBM Plex Mono',
+    monospace;
+  color: #eef0e8;
+  margin: 6px 0;
+}
+.image-credit {
+  position: absolute;
+  bottom: 12px;
+  right: var(--gutter);
+  font:
+    0.65rem 'DM Sans',
+    sans-serif;
+  color: #d5dcdf;
+  text-shadow: 0 1px 5px #000;
+  background: #0e171ead;
+  padding: 3px 7px;
+  border-radius: 3px;
+  z-index: 1;
+}
+@media (max-width: 700px) {
+  .sky-readout {
+    top: 70px;
+  }
+  .sky-in-study .sky-target {
+    font-size: 0.72rem;
+  }
+  .image-credit {
+    bottom: 3px;
+    right: 8px;
+    font-size: 0.6rem;
+  }
+  .space-study {
+    margin-bottom: 6px;
+  }
+}
+@media (max-height: 580px) {
+  .sky-in-study {
+    display: none;
+  }
+}
+.still-world {
+  position: absolute;
+  inset: 0;
+  background: #03070d;
+}
+.static-globe {
+  position: absolute;
+  left: 66%;
+  top: 48%;
+  width: min(48vh, 48vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(-9deg);
+  border-radius: 100%;
+  background-position: center;
+  background-size: cover;
+  box-shadow: inset 2px 1px 5px #f2dcc332;
+}
+.ringed .static-globe:after {
+  content: '';
+  position: absolute;
+  left: -56%;
+  right: -56%;
+  top: 16%;
+  bottom: 16%;
+  border-radius: 50%;
+  border: clamp(8px, 2vw, 26px) solid #cbbda6ab;
+  border-left-color: #978871;
+  border-bottom-color: #ac9f8b;
+  transform: rotate(-16deg) scaleY(0.48);
+  box-shadow:
+    0 1px 0 #f4e5c6,
+    inset 0 -2px 0 #201e1b;
+}
+@media (max-width: 700px) {
+  .static-globe {
+    left: 50%;
+    top: 36%;
+    width: 44vw;
+  }
+  .still-world.atlas .static-globe {
+    top: 27%;
+  }
+}
+.sightline {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.76rem;
+  pointer-events: auto;
+  margin: 7px 0;
+}
+.sightline select {
+  color: #efe5d5;
+  background: #132028d9;
+  border: 1px solid #98a09c80;
+  padding: 4px 7px;
+  border-radius: 4px;
+  min-height: 34px;
+}
+@media (max-width: 700px) {
+  .sky-readout.sky-in-study {
+    display: none;
+  }
+  .point-stellar-lives {
+    top: 46%;
+    left: 42%;
+  }
+}
+.map-meter small {
+  display: block;
+  color: #bcc8c8;
+  font:
+    0.63rem 'DM Sans',
+    sans-serif;
+  text-align: right;
+  margin-top: 2px;
+}
+.orbit-tracer {
+  transform-origin: 70px 51px;
+  animation: orbit-turn 6s linear infinite;
+}
+@keyframes orbit-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.exoplanet:before {
+  content: '';
+  position: absolute;
+  left: 27%;
+  top: 33%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e4a075;
+  box-shadow: 0 0 12px #92604670;
+}
+.phase-presets button[aria-pressed='true'] {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+@media (max-width: 640px) and (orientation: portrait) {
+  .instruments {
+    height: max(62px, 3.9rem);
+  }
+  .instrument-caption {
+    display: block;
+    line-height: 1.08;
+    letter-spacing: 0.045em;
+  }
+  .reading {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 370px) {
+  .travel-buttons button span {
+    display: none;
+  }
+  .travel-buttons button {
+    width: 44px;
+    justify-content: center;
+  }
+}

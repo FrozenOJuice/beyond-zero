@@ -1,4 +1,6 @@
-// Visual anchors are dimensionless. Meters are measured from mean sea level.
+import { spaceEnvironments } from './space'
+
+// Physical values are interpreted in their local observational reference frame.
 export interface Environment {
   id: string
   anchor: number
@@ -85,4 +87,5 @@ export const environments: readonly Environment[] = [
       'Above the marine cloud deck, warm light catches the cloud tops while their valleys linger in shadow.',
     image: '/media/atmosphere.webp',
   },
+  ...spaceEnvironments,
 ]

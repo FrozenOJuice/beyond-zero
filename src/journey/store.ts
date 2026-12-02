@@ -21,7 +21,9 @@ export const useJourney = create<JourneyState>((set, get) => ({
   go(destination, duration) {
     if (!Number.isFinite(destination)) return
     const target = clampTravel(destination)
-    duration ??= 2.25 * Math.max(1, Math.abs(target - get().position) ** 0.74)
+    const longPassage = Math.min(target, get().position) >= 4
+    const pace = longPassage ? 5.8 : 2.25
+    duration ??= pace * Math.max(1, Math.abs(target - get().position) ** 0.74)
     transition?.kill()
     if (get().reduced || duration === 0) {
       set({ position: target, target })

@@ -9,3 +9,5 @@ Maintain a static React/Vite application with strict TypeScript. Keep physical m
 Use the committed npm lockfile and the verification commands in the [README](README.md). When a change touches input, environment transitions, storage or fallback behavior, exercise those paths in the production browser suite.
 
 After completing repository changes, end the response with a copyable, one-line Conventional Commit message. Choose the type that fits the work and summarize the change in the imperative mood.
+
+For space work, read the [astronomy references](docs/space-science.md), [visual review](docs/space-review.md) and both artwork registers. Preserve the distinction between optical coordinates, the camera’s named distance reference and the selected study parameter. Verify the complete ascent, static planetary and cosmic-web views, and ocean regressions.

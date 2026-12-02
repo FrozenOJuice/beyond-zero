@@ -1,11 +1,13 @@
+import { useEffect, useRef } from 'react'
 import { environments } from '../environments/registry'
 import { useJourney } from '../journey/store'
 import { sampleJourney } from '../journey/model'
 
-export const signedMeters = (value: number) =>
-  (value > 0 ? '+' : value < 0 ? '−' : '') +
-  Math.abs(value).toLocaleString('en-US')
+import { distanceLabel } from '../journey/spaceScale'
 const stops = [...environments].reverse()
+const marks = new Map(
+  stops.map((e) => [e.id, distanceLabel(e.anchor, e.meters)]),
+)
 
 export function JourneyMap({
   expanded = false,
@@ -19,6 +21,12 @@ export function JourneyMap({
   const position = useJourney((s) => s.position)
   const { active, lower, upper } = sampleJourney(position)
   const activeIndex = stops.indexOf(active)
+  const scroll = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (expanded && scroll.current)
+      scroll.current.scrollTop =
+        28 + 47 * activeIndex - scroll.current.clientHeight / 2
+  }, [expanded, activeIndex])
   // Keep the sea-level origin centered on arrival. The compact window follows
   // the observer; the expanded transect exposes every implemented station.
   const start = expanded
@@ -44,7 +52,7 @@ export function JourneyMap({
           Journey map <span aria-hidden="true">↗</span>
         </button>
       )}
-      <div className="map-scroll">
+      <div ref={scroll} className="map-scroll">
         <div
           className="map-rail"
           style={{ minHeight: 47 * (visible.length - 1) }}
@@ -67,7 +75,12 @@ export function JourneyMap({
               <span className="map-node" />
               <span className="map-name">{env.title}</span>
               {expanded && (
-                <span className="map-meter">{signedMeters(env.meters)} m</span>
+                <span className="map-meter">
+                  {marks.get(env.id)!.value} {marks.get(env.id)!.unit}
+                  {env.anchor > 1 && (
+                    <small>{marks.get(env.id)!.reference}</small>
+                  )}
+                </span>
               )}
             </button>
           ))}

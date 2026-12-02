@@ -1,19 +1,28 @@
 import { useJourney } from '../journey/store'
 import { sampleJourney, upperBound, lowerBound } from '../journey/model'
-import { signedMeters } from './JourneyMap'
+import { distanceLabel } from '../journey/spaceScale'
 import { Icon } from './Icons'
 export function Instruments({
+  sightDistance,
   onMap,
   onSettings,
   lowPower,
   onTravel,
 }: {
+  sightDistance?: number
   onMap: () => void
   onSettings: () => void
   lowPower: boolean
   onTravel: () => void
 }) {
-  const meters = useJourney((s) => sampleJourney(s.position).meters)
+  const position = useJourney((s) => s.position)
+  const reading =
+    sightDistance !== undefined
+      ? { value: String(sightDistance), unit: 'ly', reference: 'From Sun' }
+      : distanceLabel(
+          position,
+          position > 1 ? 0 : sampleJourney(position).meters,
+        )
   const target = useJourney((s) => s.target)
   const step = useJourney((s) => s.step)
   const reduced = useJourney((s) => s.reduced)
@@ -22,14 +31,12 @@ export function Instruments({
       <div className="altitude">
         <Icon name="horizon" size={22} />
         <div>
-          <span className="instrument-caption">
-            {meters === 0 ? 'Sea level' : meters > 0 ? 'Altitude' : 'Depth'}
-          </span>
+          <span className="instrument-caption">{reading.reference}</span>
           <div className="reading">
             <output aria-label="Elevation" aria-live="off">
-              {signedMeters(meters)}
+              {reading.value}
             </output>
-            <span>m</span>
+            <span>{reading.unit}</span>
           </div>
         </div>
       </div>

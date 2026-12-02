@@ -43,3 +43,7 @@ The [pelagic register](pelagic-art.md) documents the twilight and midnight image
 ## Other assets
 
 The shaders, interface icons, mark and synthesized ambience are original project work. The bundled typefaces are licensed under SIL Open Font License 1.1. Their copyright notices and full terms are distributed with the build. [Baskervville](../public/licenses/Baskervville-OFL.txt) · [DM Sans](../public/licenses/DM-Sans-OFL.txt) · [IBM Plex Mono](../public/licenses/IBM-Plex-Mono-OFL.txt)
+
+## Space journey assets
+
+The [near-space register](near-space-art.md) records the reconstructed aurora, ISS pass and lunar Earthrise, including prompts and portrait crops. The [outer-space register](deep-space-art.md) covers the Jupiter and Io reconstruction, the two observed Webb fields and the Solar System Scope texture maps. The Milky Way, galaxy groups and cosmic web use original seeded geometry. Their paths and densities are illustrative.

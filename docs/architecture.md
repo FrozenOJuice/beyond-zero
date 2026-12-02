@@ -4,7 +4,7 @@
 
 The Zustand store owns two dimensionless values. `target` accumulates user intent and `position` represents the current rendered position. A new command interrupts the previous GSAP tween and starts from the current position. Wheel and touch use small continuous deltas through ScrollTrigger Observer. Buttons and keys step to adjacent anchors. Modal dialogs suspend journey input and reduced motion settles the current target immediately.
 
-The pure sampler in `src/journey/model.ts` finds the two enclosing anchors. Across each interval, scientific distance grows exponentially away from the endpoint nearer the surface. The normalized curve is `expm1(3t) / expm1(3)`. Endpoints reproduce the authored signed meters exactly. Measurements increase monotonically in the ascent direction. The same position always yields the same meter reading, regardless of travel direction.
+The pure sampler in `src/journey/model.ts` finds the two enclosing anchors. Across the ocean and up to the marine cloud deck, scientific distance grows exponentially away from the endpoint nearer the surface. The normalized curve is `expm1(3t) / expm1(3)`. Endpoints reproduce the authored signed meters exactly. Measurements increase monotonically in the ascent direction. The same position always yields the same reading and reference frame in either direction. Above the marine cloud deck, the space scale below supplies the appropriate distance.
 
 The live optical sampler in `src/render/optics.ts` maps the same position to submersion, waterline height, cloud opacity, haze and reef approach. Movement commands can reverse while a transition is in progress. Independent ambient time drives wind, waves and swimming. The return trip retraces the camera path while the environment keeps moving.
 
@@ -29,6 +29,14 @@ The same journey coordinate continues from −1 at the reef to −5 at the trenc
 The deep-water renderer uses the existing WebGL context. It retains the reef optics until the reef recedes, then releases that material, relief texture and fish school. The decoded plate window reaches about one visual interval on either side of the camera. Only stations within 0.96 of the camera upload a color texture, bounding deep station geometry to two layers at a time. Adjacent layers share a suspended-particle field. A four-sample water-volume pass changes from diffuse blue water to darkness and then a sediment-filled pool of survey light. Subject masks and floor perspective displace close anatomy and terrain independently from distant water. Eye motion and survey composition are illustrative.
 
 The migration study moves transparent fish at different apparent distances. The lamp controls a localized midnight exposure while leaving the anglerfish lure luminous. An abyssal stage change loads its requested image and blends registered exposures, disposing the outgoing GPU texture after the blend. Removing an image from the window releases its application reference and callback. The browser manages its HTTP cache. All four experiments remain legible with still imagery, including static signal states, a trace of the migrating cohort and a pressure probe drawn to vertical scale.
+
+## Above the cloud deck
+
+The space branch extends optical travel from +1 to +7. `spaceScale` uses double-precision logarithmic interpolation between physical landmarks. It rebases the datum from mean sea level to Earth’s center during lunar transfer, then switches to a simplified outward heliocentric route. Beyond Carina, the instrument reports present-day survey scale from our neighborhood. Each switch is named in the instrument and expanded map. The independent sliders for orbital altitude, phases and redshift leave the camera reading at its station.
+
+Space textures and geometry share the existing WebGL context. Camera uniforms use only station-relative offsets, optical dimensions and small normalized positions. A neighboring image window owns loaded plates. The ray-traced globe pass samples the selected equirectangular map, handles the illumination and occlusion of Saturn’s ring plane, and disposes of outgoing textures. The orbiting satellite has separate geometry from the illustrated station. Seeded spiral, cluster and filament point buffers mount for their individual passages. Point counts and render resolution drop at the lower quality tiers.
+
+Reduced motion and low power keep interactive DOM figures and globe portraits. Still versions of the large-scale structure project the same seeded population offscreen. Lost contexts switch to the same fallback. Atmosphere audio gain and its modulation fall to zero before the orbital segment. [Science models](space-science.md) · [Capture review](space-review.md)
 
 ## Adding content
 

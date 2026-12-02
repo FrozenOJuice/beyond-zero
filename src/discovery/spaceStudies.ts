@@ -1,0 +1,81 @@
+import { spaceSources, SYNODIC_MONTH_DAYS } from './spaceModels'
+
+export const spaceStudies = {
+  'polar-light': {
+    title: 'A magnetic sky',
+    label: 'Magnetospheric activity',
+    unit: '%',
+    min: 0,
+    max: 100,
+    step: 1,
+    initial: 35,
+    body: 'Solar wind transfers energy into the magnetosphere. Electrons guided toward the magnetic poles collide with atmospheric gases, which emit light. The control illustrates relative activity.',
+    source: spaceSources.aurora,
+  },
+  'orbital-motion': {
+    title: 'Falling around Earth',
+    label: 'Orbital altitude',
+    unit: 'km',
+    min: 160,
+    max: 36000,
+    step: 1,
+    initial: 420,
+    body: 'A spacecraft in a circular orbit falls continually around Earth. Raise the orbit to see how speed decreases and the time for one revolution grows.',
+    source: spaceSources.orbit,
+  },
+  'lunar-phases': {
+    title: 'A month of light',
+    label: 'Lunar age',
+    unit: 'd',
+    min: 0,
+    max: SYNODIC_MONTH_DAYS,
+    step: 0.1,
+    initial: 7.4,
+    body: 'Sunlight illuminates half the Moon. As the Moon orbits Earth, our line of sight changes how much of that half we see. The orbit is viewed from above the north pole.',
+    source: spaceSources.moon,
+  },
+  'planet-atlas': {
+    title: 'Atlas of worlds',
+    label: 'World',
+    unit: '',
+    min: 0,
+    max: 8,
+    step: 1,
+    initial: 5,
+    body: 'Visit nine worlds in an illustrative studio view. Compare mean radii, semimajor axes and sidereal periods using separate linear scales. Orbital phases and flyby compositions are reconstructed.',
+    source: spaceSources.planets,
+  },
+  'stellar-lives': {
+    title: 'The lives of stars',
+    label: 'Initial stellar mass',
+    unit: 'M☉',
+    min: 0.1,
+    max: 80,
+    step: 0.1,
+    initial: 1,
+    body: 'Change the initial mass of a single star to trace a possible evolutionary path. Mass loss, composition and companions can change the outcome.',
+    source: spaceSources.stars,
+  },
+  'ancient-light': {
+    title: 'The age of light',
+    label: 'Cosmological redshift',
+    unit: '',
+    min: 0,
+    max: 14,
+    step: 0.1,
+    initial: 1,
+    body: 'Expansion stretches a photon’s wavelength on its way here. Compare the time it traveled with the present separation of its source in a flat, expanding-universe model.',
+    source: spaceSources.cosmos,
+  },
+} as const
+export type SpaceStudyId = keyof typeof spaceStudies
+export const isSpaceStudy = (s: string): s is SpaceStudyId =>
+  Object.hasOwn(spaceStudies, s)
+export const skyStudiesByEnvironment = {
+  upper: 'polar-light',
+  orbit: 'orbital-motion',
+  moon: 'lunar-phases',
+  solar: 'planet-atlas',
+  stellar: 'stellar-lives',
+  cosmos: 'ancient-light',
+} as const

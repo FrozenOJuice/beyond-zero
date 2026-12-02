@@ -31,3 +31,7 @@ Review motion from both directions. Foreground features should move more than di
 Reserve red and violet for anatomy revealed in weak observation light. Keep the twilight jelly readable against blue water and retain the anglerfish lure when the observation lamp is off. Below the natural-light boundary, use localized survey illumination for the sediment plain and trench wall. Preserve open water and empty sediment in the composition. For whale-fall comparisons, maintain the camera and the position of the skull across all three stages.
 
 Mark reconstructed conditions in the water-column readout. Keep comparative biology sketches visibly separate from the station animals. The final sounding can linger at the floor with its survey uncertainty. Inspect the narrow crop, the entire descent in motion, changes of direction, the observation lamp and each study. [Phase 3 review](ocean-review.md)
+
+## Space sequence
+
+Preserve the right-side horizon and generous shadow through the upper air. Check the orbital tracking point against the station’s solar arrays on a phone. Keep Earth visible above the lunar ridge and the scale comparison legible beside a planet. Carry scientific image credits with Webb and the globe maps. Stage the Milky Way, clusters and filaments in separate optical volumes. End on an observational horizon and identify the survey scale independently of any individual galaxy. [Space visual review](space-review.md)

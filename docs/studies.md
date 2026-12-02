@@ -27,3 +27,7 @@ Three monochromatic beams enter pure water with equal intensity. The study isola
 | Blue  |     450 nm | 0.0110 m⁻¹ |             87.6% |
 
 Scattering, plankton, dissolved material, surface angle and the return path from a reflecting subject all affect real reef colors. The percentages describe the controlled absorption experiment. The illustrated reef has its own artistic exposure and lighting. [NOAA National Ocean Service, ocean color](https://oceanservice.noaa.gov/facts/oceanblue.html)
+
+## Space instruments
+
+The polar study varies relative precipitation. The circular-orbit study uses altitude above Earth's mean surface. The phase study follows lunar age through a synodic month. The planet atlas keeps the journey at Jupiter while its comparison bars use a shared linear scale for one selected quantity. Initial stellar mass selects an illustrative single-star track. Cosmological redshift controls a rest-frame wavelength comparison and two independent integrations for distance and lookback time. Each instrument preserves keyboard and still-image operation. [Models, units and sources](space-science.md)

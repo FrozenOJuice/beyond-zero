@@ -19,7 +19,7 @@ test('starts at sea level, loads plates on demand and reverses through the origi
   )
   await expect(
     page.getByRole('button', { name: 'Ascend', exact: true }),
-  ).toBeDisabled()
+  ).toBeEnabled()
   await page.keyboard.press('ArrowDown')
   await expect(page.getByLabel('Elevation', { exact: true })).toHaveText('0')
   await page.getByRole('button', { name: 'Descend', exact: true }).click()
@@ -270,7 +270,9 @@ test('explores all three probes, saves them, and replays a study from its journa
   ]) {
     await page.getByRole('button', { name: 'Open journey map' }).click()
     const map = page.getByRole('dialog')
-    await expect(map.getByRole('navigation').getByRole('button')).toHaveCount(7)
+    await expect(map.getByRole('navigation').getByRole('button')).toHaveCount(
+      13,
+    )
     await map.getByRole('button', { name: 'Travel to ' + visit.anchor }).click()
     await page.getByRole('button', { name: visit.point }).click()
     const probe = page.getByRole('slider', { name: new RegExp(visit.control) })

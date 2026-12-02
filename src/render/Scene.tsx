@@ -19,6 +19,14 @@ import {
 import { useJourney } from '../journey/store'
 import { sampleJourney } from '../journey/model'
 import { opticalFrame } from './optics'
+import { spaceEnvironments } from '../environments/space'
+import { WorldPortrait } from './WorldPortrait'
+import type { Sightline } from './worldFrame'
+import { OrbitSatellite } from './OrbitSatellite'
+import { SkyStructure } from './SkyStructure'
+import { PassageSky } from './PassageSky'
+import { structures, structureWeight } from './galaxyDistribution'
+import { SpacePlate } from './SpacePlate'
 import { TransitWater } from './TransitWater'
 import { DeepPlate } from './DeepPlate'
 import { oceanStops } from './deepWater'
@@ -32,6 +40,11 @@ import vertex from './shaders/landscape.vert?raw'
 import fragment from './shaders/landscape.frag?raw'
 
 interface SceneProps {
+  sight: Sightline
+  worldImage?: HTMLImageElement
+  ringImage?: HTMLImageElement
+  web: boolean
+  skyPlates: ReadonlyMap<string, HTMLImageElement>
   plates: ReadonlyMap<string, HTMLImageElement>
   abyssStage?: HTMLImageElement
   lamp: boolean
@@ -175,7 +188,7 @@ function Landscape({ sea, destination }: SceneProps) {
       )
     }
     uniforms.departure.value = Math.min(1, Math.max(0, (-position - 1) / 0.85))
-    uniforms.travel.value = Math.max(-1, position)
+    uniforms.travel.value = Math.max(-1, Math.min(1, position))
     uniforms.depthMeters.value = Math.max(
       0,
       -sampleJourney(Math.max(-1, position)).elevationMeters,
@@ -222,8 +235,28 @@ function Scene(props: SceneProps) {
       0,
     ),
   )
+  const visibleSky = useJourney((s) =>
+    spaceEnvironments.reduce(
+      (mask, env, i) =>
+        Math.abs(s.position - env.anchor) < 1 ? mask | (1 << i) : mask,
+      0,
+    ),
+  )
+  const beyond = useJourney(
+    (s) => (s.position > 4.1 && s.position < 4.9) || s.position > 5.14,
+  )
+  const structureMask = useJourney((s) =>
+    structures.reduce(
+      (mask, kind, i) =>
+        structureWeight(kind, s.position, props.web) > 0.0001
+          ? mask | (1 << i)
+          : mask,
+      0,
+    ),
+  )
+  const orbiting = useJourney((s) => Math.abs(s.position - 3) < 0.53)
   const inOcean = useJourney((s) => s.position < -1)
-  const shallow = useJourney((s) => s.position > -1.98)
+  const shallow = useJourney((s) => s.position > -1.98 && s.position < 1.99)
   const diving = useJourney((s) => s.position < 0)
   return (
     <Canvas
@@ -260,6 +293,33 @@ function Scene(props: SceneProps) {
       <color attach="background" args={['#041222']} />
       {shallow && <Landscape {...props} />}
       {inOcean && <TransitWater />}
+      {orbiting && <OrbitSatellite />}
+      {beyond && <PassageSky web={props.web} />}
+      {structures.map((kind, i) =>
+        structureMask & (1 << i) ? (
+          <SkyStructure
+            key={kind}
+            kind={kind}
+            web={props.web}
+            dense={quality >= 2}
+          />
+        ) : null,
+      )}
+      {props.worldImage && (
+        <WorldPortrait
+          image={props.worldImage}
+          orbit={props.skyPlates.get('/media/earth-orbit.webp')}
+          ring={props.ringImage}
+          sight={props.sight}
+        />
+      )}
+      {spaceEnvironments.map((env, i) => {
+        if (!(visibleSky & (1 << i))) return null
+        const image = props.skyPlates.get(env.image)
+        return image ? (
+          <SpacePlate key={env.id} env={env} image={image} />
+        ) : null
+      })}
       {oceanStops.map((env, i) => {
         if (!(visiblePlates & (1 << i))) return null
         const img =

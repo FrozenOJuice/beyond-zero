@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { isSpaceStudy } from './spaceStudies'
 import { isOceanStudy } from './OceanStudy'
 import { Icon } from '../interface/Icons'
 import { useJourney } from '../journey/store'
@@ -13,6 +14,12 @@ import {
 import { useObservation } from './observation'
 
 export const pointLabels: Record<StudyId, string> = {
+  'polar-light': 'Trace the aurora',
+  'orbital-motion': 'Set an orbit',
+  'lunar-phases': 'Turn the Moon',
+  'planet-atlas': 'Explore the worlds',
+  'stellar-lives': 'Follow a star',
+  'ancient-light': 'Read the light',
   'night-migration': 'Track the migration',
   'living-light': 'Observe living light',
   'whale-fall': 'Revisit the whale fall',
@@ -22,6 +29,12 @@ export const pointLabels: Record<StudyId, string> = {
   'fading-light': 'Follow the light',
 }
 const symbols = {
+  'polar-light': 'spectrum',
+  'orbital-motion': 'map',
+  'lunar-phases': 'layers',
+  'planet-atlas': 'map',
+  'stellar-lives': 'layers',
+  'ancient-light': 'spectrum',
   'night-migration': 'wave',
   'living-light': 'spectrum',
   'whale-fall': 'layers',
@@ -228,7 +241,8 @@ export function FieldStudy({
 
 export function ProbeProjection({ id }: { id: StudyId }) {
   const value = useObservation((s) => s.value)
-  if (id === 'wind-and-swell' || isOceanStudy(id)) return null
+  if (id === 'wind-and-swell' || isSpaceStudy(id) || isOceanStudy(id))
+    return null
   if (id === 'fading-light')
     return (
       <div aria-hidden="true" className="optical-probe">

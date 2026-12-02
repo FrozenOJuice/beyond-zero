@@ -13,6 +13,17 @@ import { sampleJourney } from '../journey/model'
 import { useObservation } from '../discovery/observation'
 import { sampleMigration } from '../discovery/oceanModels'
 import { sampleLight } from '../discovery/studies'
+import { worldFrame, worldMap, ringMap, type Sightline } from './worldFrame'
+import {
+  structures,
+  structureWeight,
+  skyDarkness,
+  surfaceVisibility,
+} from './galaxyDistribution'
+import { StillStructure } from './StillStructure'
+import { StillWorld } from './StillWorld'
+import { spaceEnvironments } from '../environments/space'
+import { useWindowImages } from './useWindowImages'
 import { useOceanPlates } from './useOceanPlates'
 import { oceanStops, reefDeparture, stationVisibility } from './deepWater'
 import { MigrationSchool } from './MigrationSchool'
@@ -21,12 +32,15 @@ import { opticalFrame } from './optics'
 const Landscape = lazy(() => import('./Scene'))
 const surface = environments.find((e) => e.anchor === 0)!
 class SceneBoundary extends Component<
-  { children: ReactNode },
+  { children: ReactNode; onFailure: () => void },
   { failed: boolean }
 > {
   state = { failed: false }
   static getDerivedStateFromError() {
     return { failed: true }
+  }
+  componentDidCatch() {
+    this.props.onFailure()
   }
   render() {
     return this.state.failed ? null : this.props.children
@@ -34,16 +48,24 @@ class SceneBoundary extends Component<
 }
 export function Backdrop({
   lowPower,
+  web,
+  sight,
   lamp,
 }: {
+  sight: Sightline
+  web: boolean
   lowPower: boolean
   lamp: boolean
 }) {
   const position = useJourney((s) => s.position)
   const reduced = useJourney((s) => s.reduced)
-  const { lower, upper } = sampleJourney(Math.max(-1, position))
+  const { lower, upper } = sampleJourney(Math.max(-1, Math.min(1, position)))
   const next =
-    position > 0 ? upper : position < 0 && position > -1.98 ? lower : null
+    position > 0 && position < 1.99
+      ? upper
+      : position < 0 && position > -1.98
+        ? lower
+        : null
   const { waterline, cloud, mist } = opticalFrame(position)
   const [sea, setSea] = useState<HTMLImageElement | null>(null)
   const [loaded, setLoaded] = useState<HTMLImageElement | null>(null)
@@ -53,6 +75,24 @@ export function Backdrop({
   const study = useObservation((s) => s.id)
   const value = useObservation((s) => s.value)
   const plates = useOceanPlates(position, study === 'whale-fall' ? value : null)
+  const skyPlates = useWindowImages(
+    spaceEnvironments
+      .filter((e) => position > 1 && Math.abs(position - e.anchor) < 1.08)
+      .map((e) => e.image)
+      .join('|'),
+  )
+  const world = worldFrame(
+    position,
+    study === 'planet-atlas' ? value : null,
+    sight,
+  )
+  const worldImages = useWindowImages(
+    world
+      ? [worldMap(world.index), ...(world.index === 6 ? [ringMap] : [])].join(
+          '|',
+        )
+      : '',
+  )
   const abyssStage =
     study === 'whale-fall' && value < 2
       ? plates.get(
@@ -130,6 +170,44 @@ export function Backdrop({
           style={{ opacity: reefDeparture(position) }}
         />
       )}
+      {position > 1 && (
+        <div
+          className="space-black"
+          style={{ opacity: Math.min(1, (position - 1) * 1.4) }}
+        />
+      )}
+      {spaceEnvironments.map((env) => {
+        const image = skyPlates.get(env.image)
+        const delta = position - env.anchor
+        return image && Math.abs(delta) < 1 ? (
+          <img
+            key={env.id}
+            className="scene-plate sky-static"
+            alt=""
+            src={image.src}
+            style={{
+              objectPosition: env.focus * 100 + '% center',
+              opacity:
+                surfaceVisibility(env.anchor, position) *
+                Math.max(0, 1 - Math.abs(delta)),
+            }}
+          />
+        ) : null
+      })}
+      {position > 4.1 && (
+        <div
+          className="space-black"
+          style={{ opacity: skyDarkness(position, web) }}
+        />
+      )}
+      {(lowPower || reduced || lost) &&
+        structures.map((kind) => {
+          const strength = structureWeight(kind, position, web)
+          return strength > 0 ? (
+            <StillStructure key={kind} kind={kind} weight={strength} />
+          ) : null
+        })}
+      {world && <StillWorld frame={world} />}
       {oceanStops.map((env) => {
         const img = (env.id === 'abyss' && abyssStage) || plates.get(env.image)
         if (!img) return null
@@ -155,9 +233,16 @@ export function Backdrop({
         )
       })}
       {sea && !lost && !lowPower && !reduced && (
-        <SceneBoundary>
+        <SceneBoundary onFailure={stopEffects}>
           <Suspense fallback={null}>
             <Landscape
+              sight={sight}
+              worldImage={
+                world ? worldImages.get(worldMap(world.index)) : undefined
+              }
+              ringImage={worldImages.get(ringMap)}
+              web={web}
+              skyPlates={skyPlates}
               sea={sea}
               destination={destination}
               plates={plates}

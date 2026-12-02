@@ -1,7 +1,9 @@
+import { spaceStudies, skyStudiesByEnvironment } from './spaceStudies'
 import { oceanSources } from './oceanModels'
 import type { Discovery } from './catalog'
 
 export const studies = {
+  ...spaceStudies,
   'night-migration': {
     title: 'The daily ascent',
     label: 'Local solar time',
@@ -102,6 +104,7 @@ export const studies = {
 
 export type StudyId = keyof typeof studies
 export const studyByEnvironment: Readonly<Partial<Record<string, StudyId>>> = {
+  ...skyStudiesByEnvironment,
   twilight: 'night-migration',
   midnight: 'living-light',
   abyss: 'whale-fall',
