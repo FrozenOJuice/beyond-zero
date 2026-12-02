@@ -1,18 +1,34 @@
 import { useEffect, useRef, useState } from 'react'
 import { useJourney } from '../journey/store'
+function timbre(position: number) {
+  const surface = Math.exp(-Math.abs(position) * 4)
+  return {
+    cutoff: 180 + 640 * surface + 930 * Math.max(0, position),
+    swell: 0.022 + 0.058 * surface,
+  }
+}
+
 export function useAmbience() {
   const [enabled, setEnabled] = useState(false)
   const [failed, setFailed] = useState(false)
   const sound = useRef<AudioContext | null>(null)
+  const swell = useRef<GainNode | null>(null)
   const filter = useRef<BiquadFilterNode | null>(null)
   useEffect(() => {
     const off = useJourney.subscribe(({ position }) => {
-      if (filter.current && sound.current)
-        filter.current.frequency.setTargetAtTime(
-          420 + Math.max(-1, Math.min(1, position)) * 300,
-          sound.current.currentTime,
-          0.3,
-        )
+      const context = sound.current
+      if (!context) return
+      const profile = timbre(position)
+      filter.current?.frequency.setTargetAtTime(
+        profile.cutoff,
+        context.currentTime,
+        0.35,
+      )
+      swell.current?.gain.setTargetAtTime(
+        profile.swell,
+        context.currentTime,
+        0.45,
+      )
     })
     return () => {
       off()
@@ -25,6 +41,7 @@ export function useAmbience() {
       const old = sound.current
       sound.current = null
       filter.current = null
+      swell.current = null
       setEnabled(false)
       await old.close()
       return
@@ -48,13 +65,20 @@ export function useAmbience() {
       source.loop = true
       const tone = context.createBiquadFilter()
       tone.type = 'lowpass'
-      tone.frequency.value =
-        420 + Math.max(-1, Math.min(1, useJourney.getState().position)) * 300
+      const profile = timbre(useJourney.getState().position)
+      tone.frequency.value = profile.cutoff
       filter.current = tone
       const gain = context.createGain()
       gain.gain.setValueAtTime(0, context.currentTime)
       gain.gain.linearRampToValueAtTime(0.22, context.currentTime + 0.8)
       source.connect(tone).connect(gain).connect(context.destination)
+      const pulse = context.createOscillator()
+      pulse.frequency.value = 0.115
+      const modulation = context.createGain()
+      modulation.gain.value = profile.swell
+      pulse.connect(modulation).connect(gain.gain)
+      swell.current = modulation
+      pulse.start()
       source.start()
       await context.resume()
       if (sound.current === context) {
@@ -65,6 +89,7 @@ export function useAmbience() {
       await sound.current?.close().catch(() => {})
       sound.current = null
       filter.current = null
+      swell.current = null
       setEnabled(false)
       setFailed(true)
     }

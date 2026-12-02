@@ -1,0 +1,37 @@
+# Scene artwork
+
+These original environmental illustrations were generated for Beyond Zero on December 2, 2026 with the built-in OpenAI ImageGen tool. Each scene used a separate text prompt and no external reference images, stock photographs or textures. The project supplies the resulting WebP files directly. The images depict an imagined transect and are illustrative reconstructions.
+
+## Asset record
+
+| Path                           | Scene                               | Dimensions | Encoded bytes |
+| ------------------------------ | ----------------------------------- | ---------- | ------------: |
+| `public/media/surface.webp`    | Sunrise from water level            | 1672 × 941 |       121,254 |
+| `public/media/atmosphere.webp` | Sunrise over a maritime cloud deck  | 1672 × 941 |        81,362 |
+| `public/media/reef.webp`       | Sunlight on a shallow tropical reef | 1672 × 941 |       259,266 |
+
+The PNG originals were encoded at native dimensions with `cwebp -m 6 -q 85`. These project-generated assets carry no upstream stock license or third-party attribution requirement. The project has not assigned them a separate public redistribution license.
+
+## Generation prompts
+
+### Ocean surface
+
+> A photorealistic cinematic natural history documentary still, 16:9 wide 2K. Open tropical ocean at sunrise from a camera just above a low swell, looking east. A perfectly distant sea horizon at 49 percent of image height, a small brilliant sun disk at 68 percent width sitting just above the horizon in an amber apricot band of light. A few fine horizontal cloud ribbons, a feathery bank of cloud softly catching rose light farther right. Desaturated slate-blue and pale mauve air above and muted silver mist at the horizon. The lower half is open water: closely observed smooth stone-blue swells with tiny wind ripples, detailed but coherent overlapping masses, no surf or shore. A naturally fragmented path of molten copper and pearl reflections from the sun runs down the right third, bright edges on dark teal foreground waves. Restrained filmic exposure, quiet darker left side, sweeping depth, purposeful asymmetry and slow, hopeful mood. Single photograph. No objects, people, islands, frames, lettering, graphics, watermarks or lens flares.
+
+### Lower atmosphere
+
+> An original photorealistic natural history documentary still, cinematic widescreen landscape 16:9 2K. A camera about 3,000 meters above a tropical ocean at sunrise looks obliquely across a layered maritime stratocumulus deck toward a distant flat marine horizon around mid-height. Small sun to the right, soft amber light rakes across distinct tiers: dark blue-violet close cloud shoulders, finely scalloped rose and honey upper billows, soft receding apricot and lilac cloud ridges, pale blue upper sky. One substantial but delicate luminous cloud tower at center-right, open quieter cool shadow at left for editorial type. Faint gaps give hints of distant sea. Observational atmospheric perspective, tactile condensate and irregular natural formations, luminous without exaggerated saturation. Asymmetrical directional dawn light consistent with seeing sunrise from the water. Clean landscape, no aircraft, windows, contrails, people, mountains, text, graphics or lens flares.
+
+### Sunlight zone
+
+> An original photorealistic natural history documentary expedition still in cinematic widescreen 16:9, 2K. Camera at twelve meters depth, looking slightly upward and along a clear tropical Indo-Pacific coral reef slope under the morning sun. Open deep teal water in the left third, one luminous fan of warm cool-white daylight filtering diagonally from the upper right through a delicate rippled surface. A sculptural foreground coral bommie on the lower right with a few ochre plate corals, fine pale branching staghorns and a graceful rust-colored gorgonian sea fan, naturally spaced, retaining deep teal shade between branches. A loose, small school of slender silver fish in the middle distance above the reef around center-right, a few tiny anthias close to the coral. Receding reef silhouettes, cyan haze at depth, restrained sun caustics across textured living coral. Distinct foreground, middle and distance, warm accents measured by underwater attenuation. Broad quiet left and center water for typography, rich lower-right detail also readable in a vertical center-right crop. Wide viewpoint, naturally observed composition, no divers, gear, shipwreck, mammals, neon colors, aquarium glass, floating bubbles, text or watermarks.
+
+### Chromis school
+
+The local texture `public/media/chromis.webp` is a 256 × 118 pixel transparent WebP (11,124 bytes), generated with the same built-in tool and supplied under the same project asset terms. The renderer uses one texture for the school and deforms the tail of each fish in the vertex shader.
+
+> A single living blue-green reef chromis (Chromis viridis), in exquisitely realistic underwater documentary detail, a cutout swimming straight RIGHT in full strict side profile. Natural deep oval laterally compressed silvery desaturated blue-green body, tiny scales, dark eye, translucent ray-finned dorsal fins and forked translucent tail. Neutral fins in a natural mid-swim pose, head on right, tail left, soft warm daylight from upper right, subtle cool underside, gently backlit. Whole fish centered and fully visible, no other objects, no text, no shadow, no water effects, entire background genuinely transparent with alpha. Intended for a small animated school sprite.
+
+## Other assets
+
+The shaders, interface icons, mark and synthesized ambience are original project work. The bundled typefaces are licensed under SIL Open Font License 1.1. Their copyright notices and full terms are distributed with the build. [Baskervville](../public/licenses/Baskervville-OFL.txt) · [DM Sans](../public/licenses/DM-Sans-OFL.txt) · [IBM Plex Mono](../public/licenses/IBM-Plex-Mono-OFL.txt)

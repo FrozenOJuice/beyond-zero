@@ -10,7 +10,7 @@ test('starts at sea level, loads plates on demand and reverses through the origi
   await expect(page.getByRole('heading', { name: 'Sea level.' })).toBeVisible()
   expect(
     requested.some(
-      (url) => url.endsWith('deep.webp') || url.endsWith('atmosphere.webp'),
+      (url) => url.endsWith('reef.webp') || url.endsWith('atmosphere.webp'),
     ),
   ).toBe(false)
   await page.getByRole('button', { name: 'Ascend', exact: true }).click()
@@ -23,11 +23,9 @@ test('starts at sea level, loads plates on demand and reverses through the origi
   await page.keyboard.press('ArrowDown')
   await expect(page.getByLabel('Elevation', { exact: true })).toHaveText('0')
   await page.getByRole('button', { name: 'Descend', exact: true }).click()
-  await expect(page.getByLabel('Elevation', { exact: true })).toHaveText(
-    '−1,000',
-  )
+  await expect(page.getByLabel('Elevation', { exact: true })).toHaveText('−12')
   await expect(
-    page.getByRole('heading', { name: 'Twilight zone.' }),
+    page.getByRole('heading', { name: 'Sunlit reef.' }),
   ).toBeVisible()
   await expect(
     page.getByRole('button', { name: 'Descend', exact: true }),
@@ -61,7 +59,7 @@ test('reduced motion and static rendering preserve direct navigation', async ({
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   await page.getByRole('button', { name: 'Open journey profile' }).click()
-  await page.getByRole('button', { name: /Troposphere/ }).click()
+  await page.getByRole('button', { name: /Cloud sea/ }).click()
   await expect(page.getByLabel('Elevation', { exact: true })).toHaveText(
     '+3,000',
   )
@@ -145,9 +143,99 @@ test('keeps the scene, controls and notes usable without WebGL or IndexedDB', as
   })
   await page.goto('/')
   await page.getByRole('button', { name: 'Descend', exact: true }).click()
-  await expect(page.getByLabel('Elevation', { exact: true })).toHaveText(
-    '−1,000',
-  )
+  await expect(page.getByLabel('Elevation', { exact: true })).toHaveText('−12')
   await page.getByRole('button', { name: 'Field note' }).click()
   await expect(page.getByText('Collected for this session')).toBeVisible()
 })
+
+// Keep the drawing buffer readable only in these GPU probes. The HTML fallback cannot mask a broken shader.
+for (const view of [
+  { scene: 'sunrise', action: null, elevation: '0' },
+  { scene: 'reef', action: 'Descend', elevation: '−12' },
+  { scene: 'clouds', action: 'Ascend', elevation: '+3,000' },
+]) {
+  test(
+    'live renderer paints the ' + view.scene + ' scene',
+    async ({ page }) => {
+      const errors: string[] = []
+      page.on('pageerror', (error) => errors.push(error.message))
+      page.on('console', (message) => {
+        if (message.type() === 'error') errors.push(message.text())
+      })
+      await page.addInitScript(() => {
+        const original = HTMLCanvasElement.prototype.getContext
+        Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', {
+          value: function (
+            this: HTMLCanvasElement,
+            kind: string,
+            options?: Record<string, unknown>,
+          ) {
+            return Reflect.apply(original, this, [
+              kind,
+              kind === 'webgl2'
+                ? { ...options, preserveDrawingBuffer: true }
+                : options,
+            ])
+          },
+        })
+      })
+      await page.goto('/')
+      const supported = await page.evaluate(
+        () => !!document.createElement('canvas').getContext('webgl2'),
+      )
+      test.skip(
+        !supported,
+        'WebGL2 unavailable; the separate HTML fallback scenario covers this device.',
+      )
+      const canvas = page.locator('.webgl canvas')
+      await expect(canvas).toBeVisible()
+      const readImage = async () => {
+        return canvas.evaluate((element) => {
+          const probe = document.createElement('canvas')
+          probe.width = 24
+          probe.height = 16
+          const ctx = probe.getContext('2d')!
+          ctx.drawImage(element as HTMLCanvasElement, 0, 0, 24, 16)
+          const pixels = ctx.getImageData(0, 0, 24, 16).data
+          let red = 0,
+            green = 0,
+            max = 0,
+            min = 255
+          for (let i = 0; i < pixels.length; i += 4) {
+            red += pixels[i]!
+            green += pixels[i + 1]!
+            const light = (pixels[i]! + pixels[i + 1]! + pixels[i + 2]!) / 3
+            min = Math.min(min, light)
+            max = Math.max(max, light)
+          }
+          return {
+            detail: max - min,
+            red: red / (24 * 16),
+            green: green / (24 * 16),
+          }
+        })
+      }
+      if (view.action)
+        await page
+          .getByRole('button', { name: view.action, exact: true })
+          .click()
+      await expect(page.getByLabel('Elevation', { exact: true })).toHaveText(
+        view.elevation,
+      )
+      await expect
+        .poll(async () => {
+          const sample = await readImage()
+          return (
+            sample.detail > 45 &&
+            (view.scene === 'reef'
+              ? sample.green - sample.red > 12
+              : view.scene === 'clouds'
+                ? sample.red - sample.green > 3
+                : true)
+          )
+        })
+        .toBe(true)
+      expect(errors).toEqual([])
+    },
+  )
+}

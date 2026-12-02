@@ -9,3 +9,11 @@ Keep measurements in the instrument strip and the right-hand ruler. The signed m
 Scene movement should track travel input and remain reversible. A reduced-motion preference removes camera travel, title animation, GPU particles and interpolated movement. Let the reader choose to turn on sound. Keep notes short enough to read between movements and link their evidence from inside the note.
 
 Review new art at sea level, at both neighboring anchors, and halfway through each blend. Check text against the lightest crop, keyboard focus, a narrow viewport, reduced motion, and the still-image fallback.
+
+## Phase 2 composition
+
+Place the chapter title in the lower left so the horizon, cloud tower and surface light remain visible above it. Set its last word in Baskervville Italic. The masthead overlays the scene and the instrument strip sits outside the moving image. Keep the right-hand ruler clear of the title and preserve a strong silhouette for each subject on mobile.
+
+Frame the sun to the right at sea level, emphasize the sunlit cloud tower aloft and keep the reef slope visible below. Grade all three around a warm directional light, cool shadow and a common black point. Reserve the sharpest underwater detail for nearby coral. Let the moving school and distant reef recede into blue-green water.
+
+Review midpoints as well as endpoints. Inspect the solar disc during ascent, the width of the reflected highlight, edge refraction at the waterline, bright cloud contrast behind controls, the direction of depth attenuation and visibility of the reef through the foreground light shafts.

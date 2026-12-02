@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useJourney } from './journey/store'
-import { sampleJourney } from './journey/model'
+import { narrationAt } from './environments/narration'
 import { useNavigation } from './journey/useNavigation'
 import { Backdrop } from './render/Backdrop'
 import { environments } from './environments/registry'
@@ -14,7 +14,8 @@ type PanelName = 'journal' | 'note' | 'atlas' | 'settings' | null
 
 export default function App() {
   const view = useRef<HTMLElement>(null)
-  const active = useJourney((s) => sampleJourney(s.position).active)
+  const active = useJourney((s) => narrationAt(s.position))
+  const { title, description } = active
   const reduced = useJourney((s) => s.reduced)
   const go = useJourney((s) => s.go)
 
@@ -30,6 +31,9 @@ export default function App() {
     (item) => item.environment === active.id,
   )
 
+  const relatedNotes = discoveries.filter(
+    (item) => item.environment === note?.environment && item.id !== note.id,
+  )
   useNavigation(view, !!panel)
   useEffect(() => {
     let current = true
@@ -63,7 +67,7 @@ export default function App() {
     }
   }
   return (
-    <main className="observatory">
+    <main className="observatory" data-environment={active.id}>
       <header>
         <div className="brand">
           <Emblem />
@@ -73,6 +77,7 @@ export default function App() {
         <nav className="header-actions" aria-label="Experience tools">
           <button
             className="journal-button"
+            aria-label="Field journal"
             onClick={() => setPanel('journal')}
           >
             <Icon name="book" size={17} />
@@ -105,39 +110,32 @@ export default function App() {
         aria-label="Interactive environment"
       >
         <Backdrop lowPower={lowPower} />
-        <div className="view-tag mono">
-          <i />
-          Expedition view
-        </div>
-        <div className="reticle" aria-hidden="true" />
-        <div className="narrative" key={active.id}>
+
+        <div className="narrative" key={title}>
           <div className="eyebrow mono">
+            <span className="chapter-count">Chapter {active.number}</span>
             <span className="little-line" />
-            Environment {active.number}
-            <span className="slash">/</span>
             {active.region}
           </div>
           <h1>
-            {active.title}
+            {title.split(' ').slice(0, -1).join(' ')}{' '}
+            <em>{title.split(' ').at(-1)}</em>
             <span>.</span>
           </h1>
-          <p>{active.description}</p>
+          <p>{description}</p>
           {localNotes.length > 0 && (
             <button
               className="field-note"
               onClick={() => openNote(localNotes[0]!)}
             >
-              <Icon name="book" size={16} />
-              Field note <span className="note-plus">+</span>
+              <span className="note-icon">
+                <Icon name="book" size={16} />
+              </span>
+              Field note
             </button>
           )}
         </div>
         <Ruler />
-        <div className="image-caption mono">
-          <span className="caption-cross">+</span> Earth <span>/</span> Vertical
-          transect
-        </div>
-        <div className="frame-corner" aria-hidden="true" />
       </section>
       <Instruments atlas={() => setPanel('atlas')} />
       <footer>
@@ -194,18 +192,15 @@ export default function App() {
                   ? 'Collected for this session'
                   : 'Collected in your field journal'}
               </div>
-              {localNotes.length > 1 &&
-                localNotes
-                  .filter((n) => n.id !== note.id)
-                  .map((n) => (
-                    <button
-                      className="list-button"
-                      key={n.id}
-                      onClick={() => openNote(n)}
-                    >
-                      {n.title}
-                    </button>
-                  ))}
+              {relatedNotes.map((n) => (
+                <button
+                  className="list-button"
+                  key={n.id}
+                  onClick={() => openNote(n)}
+                >
+                  {n.title}
+                </button>
+              ))}
             </article>
           )}
           {panel === 'journal' && (
@@ -246,6 +241,13 @@ export default function App() {
                     go(env.anchor)
                   }}
                 >
+                  <img
+                    src={env.image}
+                    className="atlas-photo"
+                    width="66"
+                    height="43"
+                    alt=""
+                  />
                   <span>{env.title}</span>
                   <small>{env.meters.toLocaleString('en-US')} m</small>
                 </button>
@@ -255,8 +257,8 @@ export default function App() {
           {panel === 'settings' && (
             <>
               <p>
-                Rendering quality adapts to frame rate. Low power uses still
-                environments and turns off atmospheric particles.
+                Rendering quality adapts to frame rate. Choose low power to
+                explore with still imagery.
               </p>
               <label className="setting">
                 <span>Low power</span>

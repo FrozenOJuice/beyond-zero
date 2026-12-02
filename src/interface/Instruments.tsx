@@ -1,6 +1,7 @@
 import { useJourney } from '../journey/store'
 import { sampleJourney, lowerBound, upperBound } from '../journey/model'
 import { environments } from '../environments/registry'
+import { narrationAt } from '../environments/narration'
 import { Icon } from './Icons'
 const formatter = new Intl.NumberFormat('en-US')
 const formatted = (n: number) => formatter.format(Math.abs(n))
@@ -21,7 +22,7 @@ const profilePath = Array.from({ length: 101 }, (_, i) => {
 }).join(' ')
 export function Ruler() {
   const meters = useJourney((s) => sampleJourney(s.position).meters)
-  const span = Math.abs(meters) >= 1000 ? 1000 : 100
+  const span = meters < 0 ? 5 : Math.abs(meters) >= 1000 ? 1000 : 100
   return (
     <div className="ruler" aria-hidden="true">
       <span className="ruler-caption">METERS</span>
@@ -59,14 +60,14 @@ export function Instruments({ atlas }: { atlas: () => void }) {
   const position = useJourney((s) => s.position)
   const target = useJourney((s) => s.target)
   const step = useJourney((s) => s.step)
-  const { meters, active: selected } = sampleJourney(position)
+  const { meters } = sampleJourney(position)
   const marker = profilePoint(position)
   return (
     <section className="instruments" aria-label="Journey instruments">
       <div className="altitude">
         <div className="mono small-label">
           <span className="datum-dot" />
-          Vertical position
+          Elevation
         </div>
         <div className="reading">
           <output aria-label="Elevation" aria-live="off">
@@ -80,7 +81,7 @@ export function Instruments({ atlas }: { atlas: () => void }) {
         </div>
       </div>
       <div className="movement">
-        <div className="mono small-label">Travel controls</div>
+        <div className="mono small-label">Navigate</div>
         <div className="travel-buttons">
           <button
             onClick={() => step(1)}
@@ -139,7 +140,7 @@ export function Instruments({ atlas }: { atlas: () => void }) {
         </svg>
       </button>
       <span className="sr-only" role="status">
-        {selected.title}
+        {narrationAt(position).title}
       </span>
     </section>
   )

@@ -18,12 +18,22 @@ export const discoveries: readonly Discovery[] = [
   },
   {
     id: 'fading-light',
-    environment: 'deep',
-    title: 'The edge of daylight',
-    body: 'Between roughly 200 and 1,000 meters, sunlight fades through the ocean’s twilight zone. Light may still be detectable here, but there is too little for photosynthesis.',
+    environment: 'reef',
+    title: 'Light beneath the surface',
+    body: 'Red light is absorbed more strongly than blue as sunlight travels through clear seawater. Warm colors fade with distance, even here in the sunlit layer.',
     source: {
       name: 'NOAA · National Ocean Service',
-      url: 'https://oceanservice.noaa.gov/facts/light_travel.html',
+      url: 'https://oceanservice.noaa.gov/facts/oceanblue.html',
+    },
+  },
+  {
+    id: 'reef-partners',
+    environment: 'reef',
+    title: 'A reef built on sunlight',
+    body: 'Most tropical reef-building corals house microscopic algae in their tissues. In clear, shallow water these algae use sunlight to make sugars that help feed their hosts.',
+    source: {
+      name: 'NOAA · National Ocean Service',
+      url: 'https://oceanservice.noaa.gov/facts/coralwaters.html',
     },
   },
   {

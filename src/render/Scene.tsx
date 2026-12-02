@@ -1,39 +1,57 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { PerformanceMonitor, PerspectiveCamera } from '@react-three/drei'
-import { EffectComposer, Vignette } from '@react-three/postprocessing'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { Color, ShaderMaterial } from 'three'
+import { PerformanceMonitor } from '@react-three/drei'
+import {
+  memo,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
+import { SRGBColorSpace, Texture, ShaderMaterial } from 'three'
 import { useJourney } from '../journey/store'
 import { sampleJourney } from '../journey/model'
+import { opticalFrame } from './optics'
+import { FishSchool } from './FishSchool'
+import vertex from './shaders/landscape.vert?raw'
+import fragment from './shaders/landscape.frag?raw'
 
-const vertex = `
-uniform float uTime;
-uniform float uDpr;
-void main(){
-  vec3 p=position;
-  p.x+=0.12*sin(uTime*0.12+p.y);
-  p.y+=0.09*sin(uTime*0.16+p.z);
-  vec4 mv=modelViewMatrix*vec4(p,1.);
-  gl_Position=projectionMatrix*mv;
-  gl_PointSize=clamp(9.0/-mv.z,1.0,2.4)*uDpr;
-}`
-const fragment = `
-uniform vec3 uLight;
-uniform float uDensity;
-void main(){
-  float glow=1.-smoothstep(.03,.5,length(gl_PointCoord-.5));
-  gl_FragColor=vec4(uLight,glow*uDensity);
-}`
-
-function SceneRig({
-  quality,
-  onUnavailable,
-}: {
-  quality: boolean
+interface SceneProps {
+  sea: HTMLImageElement
+  destination: HTMLImageElement | null
   onUnavailable: () => void
-}) {
-  const shader = useRef<ShaderMaterial>(null)
+}
+function textureFrom(image: HTMLImageElement) {
+  const texture = new Texture(image)
+  texture.colorSpace = SRGBColorSpace
+  texture.needsUpdate = true
+  return texture
+}
+function Landscape({ sea, destination, onUnavailable }: SceneProps) {
   const gl = useThree((s) => s.gl)
+  const readiness = useRef(0)
+  const material = useRef<ShaderMaterial>(null)
+  const uniforms = useMemo(
+    () => ({
+      seaPlate: { value: null as Texture | null },
+      destination: { value: null as Texture | null },
+      seaAspect: { value: 1 },
+      otherAspect: { value: 1 },
+      aspect: { value: 1 },
+      time: { value: 0 },
+      depthMeters: { value: 0 },
+      travel: { value: 0 },
+      waterline: { value: 0 },
+      cloud: { value: 0 },
+      mist: { value: 0 },
+      reef: { value: 0 },
+      otherReady: { value: 0 },
+    }),
+    [],
+  )
+  useLayoutEffect(() => {
+    if (material.current) material.current.uniforms = uniforms
+  }, [uniforms])
   useEffect(() => {
     const canvas = gl.domElement
     const lost = (event: Event) => {
@@ -43,88 +61,87 @@ function SceneRig({
     canvas.addEventListener('webglcontextlost', lost)
     return () => canvas.removeEventListener('webglcontextlost', lost)
   }, [gl, onUnavailable])
-  const points = useMemo(() => {
-    let seed = 27
-    const random = () => {
-      seed = (seed * 48271) % 2147483647
-      return seed / 2147483647
-    }
-    return Float32Array.from({ length: (quality ? 160 : 64) * 3 }, (_, i) =>
-      i % 3 === 2 ? -random() * 10 : (random() - 0.5) * 20,
+  useLayoutEffect(() => {
+    const texture = textureFrom(sea)
+    uniforms.seaPlate.value = texture
+    uniforms.seaAspect.value = sea.naturalWidth / sea.naturalHeight
+    return () => texture.dispose()
+  }, [sea, uniforms])
+  useLayoutEffect(() => {
+    const texture = destination ? textureFrom(destination) : null
+    uniforms.destination.value = texture ?? uniforms.seaPlate.value
+    uniforms.otherAspect.value = destination
+      ? destination.naturalWidth / destination.naturalHeight
+      : 1
+    readiness.current = 0
+    return () => texture?.dispose()
+  }, [destination, uniforms])
+  useFrame(({ size }, dt) => {
+    const position = useJourney.getState().position
+    const optics = opticalFrame(position)
+    // Bound the simulation step after returning to a backgrounded tab.
+    uniforms.time.value += Math.min(dt, 0.1)
+    readiness.current = destination
+      ? Math.min(1, readiness.current + dt * 3.5)
+      : 0
+    uniforms.otherReady.value = readiness.current
+    uniforms.aspect.value = size.width / size.height
+    uniforms.travel.value = position
+    uniforms.depthMeters.value = Math.max(
+      0,
+      -sampleJourney(position).elevationMeters,
     )
-  }, [quality])
-  const uniforms = useMemo(
-    () => ({
-      uTime: { value: 0 },
-      uDpr: { value: 1 },
-      uLight: { value: new Color() },
-      uDensity: { value: 0.1 },
-    }),
-    [],
-  )
-  useFrame(({ camera, clock }) => {
-    const { lower, upper, blend } = sampleJourney(
-      useJourney.getState().position,
-    )
-    camera.position.y = lower.cameraY + (upper.cameraY - lower.cameraY) * blend
-    const u = shader.current?.uniforms
-    if (!u) return
-    uniforms.uTime.value = clock.elapsedTime
-    uniforms.uDpr.value = gl.getPixelRatio()
-    const light = uniforms.uLight.value
-    light.setRGB(...lower.light)
-    light.r += (upper.light[0] - light.r) * blend
-    light.g += (upper.light[1] - light.g) * blend
-    light.b += (upper.light[2] - light.b) * blend
-    uniforms.uDensity.value =
-      0.075 + 0.24 * Math.min(1, Math.max(0, -useJourney.getState().position))
+    uniforms.waterline.value = optics.waterline
+    uniforms.cloud.value = optics.cloud
+    uniforms.mist.value = optics.mist
+    uniforms.reef.value = optics.reef
   })
   return (
-    <>
-      <PerspectiveCamera makeDefault position={[0, 0, 6]} fov={50} />
-      <points>
-        <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[points, 3]} />
-        </bufferGeometry>
-        <shaderMaterial
-          ref={shader}
-          vertexShader={vertex}
-          fragmentShader={fragment}
-          uniforms={uniforms}
-          transparent
-          depthWrite={false}
-        />
-      </points>
-      {quality && (
-        <EffectComposer multisampling={0}>
-          <Vignette darkness={0.06} offset={0.18} />
-        </EffectComposer>
-      )}
-    </>
+    <mesh frustumCulled={false} renderOrder={0}>
+      <planeGeometry args={[2, 2]} />
+      <shaderMaterial
+        ref={material}
+        vertexShader={vertex}
+        fragmentShader={fragment}
+        depthTest={false}
+        depthWrite={false}
+        toneMapped={false}
+      />
+    </mesh>
   )
 }
-export default function Scene({
-  onUnavailable,
-}: {
-  onUnavailable: () => void
-}) {
-  const [high, setHigh] = useState(
-    () => window.devicePixelRatio < 2 && window.innerWidth > 850,
+function Scene(props: SceneProps) {
+  const [quality, setQuality] = useState(() =>
+    window.innerWidth < 750 || window.devicePixelRatio > 1.5 ? 1 : 2,
   )
+  const diving = useJourney((s) => s.position < 0)
   return (
     <Canvas
       className="webgl"
-      dpr={high ? [1, 1.5] : 1}
+      dpr={
+        quality === 2
+          ? Math.min(window.devicePixelRatio, 1.35)
+          : quality === 1
+            ? 1
+            : 0.72
+      }
       gl={{ alpha: true, antialias: false, powerPreference: 'low-power' }}
       fallback={null}
     >
       <PerformanceMonitor
-        bounds={() => [26, 48]}
-        iterations={3}
-        onDecline={() => (high ? setHigh(false) : onUnavailable())}
-        onFallback={onUnavailable}
+        ms={600}
+        iterations={5}
+        bounds={() => [23, 50]}
+        onDecline={() =>
+          quality === 0 ? props.onUnavailable() : setQuality(quality - 1)
+        }
+        onFallback={() => setQuality(0)}
       />
-      <SceneRig quality={high} onUnavailable={onUnavailable} />
+      <Landscape {...props} />
+      {diving && props.destination && <FishSchool dense={quality > 0} />}
     </Canvas>
   )
 }
+
+// Travel updates uniforms on the render loop without reconciling the canvas.
+export default memo(Scene)

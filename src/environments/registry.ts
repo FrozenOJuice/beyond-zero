@@ -8,22 +8,19 @@ export interface Environment {
   region: string
   description: string
   image: string
-  cameraY: number
-  light: readonly [number, number, number]
 }
 
 export const environments: readonly Environment[] = [
   {
-    id: 'deep',
+    id: 'reef',
     number: '03',
     anchor: -1,
-    meters: -1000,
-    title: 'Twilight zone',
-    region: 'Open ocean',
-    description: 'Follow the last traces of sunlight into the ocean interior.',
-    image: '/media/deep.webp',
-    cameraY: -1.5,
-    light: [0.3, 0.72, 0.89],
+    meters: -12,
+    title: 'Sunlit reef',
+    region: 'Sunlight zone',
+    description:
+      'Refracted sunlight moves across the coral as a school of chromis turns in the current.',
+    image: '/media/reef.webp',
   },
   {
     id: 'surface',
@@ -33,22 +30,18 @@ export const environments: readonly Environment[] = [
     title: 'Sea level',
     region: 'Ocean surface',
     description:
-      'Between ocean and atmosphere, a thin horizon marks the beginning of our journey.',
+      'First light breaks across the swell. From this horizon, travel up through the clouds or down into the reef.',
     image: '/media/surface.webp',
-    cameraY: 0,
-    light: [0.79, 0.89, 0.9],
   },
   {
     id: 'air',
     number: '02',
     anchor: 1,
     meters: 3000,
-    title: 'Troposphere',
+    title: 'Cloud sea',
     region: 'Lower atmosphere',
     description:
-      'Rise into the moving air where clouds gather and weather takes shape.',
+      'Above the marine cloud deck, warm light catches the cloud tops while their valleys linger in shadow.',
     image: '/media/atmosphere.webp',
-    cameraY: 1.8,
-    light: [1, 0.86, 0.72],
   },
 ]

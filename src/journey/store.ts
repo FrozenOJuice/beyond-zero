@@ -16,7 +16,7 @@ export const useJourney = create<JourneyState>((set, get) => ({
   position: 0,
   target: 0,
   reduced: false,
-  go(destination, duration = 1.25) {
+  go(destination, duration = 2.25) {
     if (!Number.isFinite(destination)) return
     const target = clampTravel(destination)
     transition?.kill()
@@ -29,7 +29,7 @@ export const useJourney = create<JourneyState>((set, get) => ({
     transition = gsap.to(cursor, {
       position: target,
       duration,
-      ease: 'power2.out',
+      ease: duration > 1 ? 'sine.inOut' : 'power2.out',
       onUpdate: () => set({ position: cursor.position }),
     })
   },

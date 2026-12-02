@@ -25,9 +25,17 @@ export function sampleJourney(
     Math.abs(lower.meters) > Math.abs(upper.meters)
       ? 1 - curve(1 - t)
       : curve(t)
-  const meters =
-    Math.round(lower.meters + (upper.meters - lower.meters) * fraction) || 0
-  return { lower, upper, blend, meters, active: t < 0.5 ? lower : upper }
+  const elevationMeters =
+    lower.meters + (upper.meters - lower.meters) * fraction
+  const meters = Math.round(elevationMeters) || 0
+  return {
+    lower,
+    upper,
+    blend,
+    elevationMeters,
+    meters,
+    active: t < 0.5 ? lower : upper,
+  }
 }
 
 export function nextAnchor(value: number, direction: 1 | -1) {

@@ -11,7 +11,7 @@ describe('journey mapping', () => {
   })
   it('compresses both branches with finer resolution near sea level', () => {
     expect(sampleJourney(0.5).meters).toBeLessThan(1500)
-    expect(sampleJourney(-0.5).meters).toBeGreaterThan(-500)
+    expect(sampleJourney(-0.5).meters).toBeGreaterThan(-6)
     expect(sampleJourney(-0.5).meters).toBeLessThan(0)
   })
   it('is monotonic and retraces identical measured positions', () => {
