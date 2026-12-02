@@ -1,3 +1,4 @@
+import { studies } from './studies'
 export interface Discovery {
   id: string
   environment: string
@@ -6,6 +7,13 @@ export interface Discovery {
   source: { name: string; url: string }
 }
 export const discoveries: readonly Discovery[] = [
+  {
+    id: 'wind-and-swell',
+    environment: 'surface',
+    title: studies['wind-and-swell'].title,
+    body: studies['wind-and-swell'].body,
+    source: studies['wind-and-swell'].source,
+  },
   {
     id: 'surface-light',
     environment: 'surface',

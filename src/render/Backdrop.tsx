@@ -9,6 +9,8 @@ import {
 import { useJourney } from '../journey/store'
 import { environments } from '../environments/registry'
 import { sampleJourney } from '../journey/model'
+import { useObservation } from '../discovery/observation'
+import { sampleLight } from '../discovery/studies'
 import { opticalFrame } from './optics'
 
 const Landscape = lazy(() => import('./Scene'))
@@ -33,6 +35,8 @@ export function Backdrop({ lowPower }: { lowPower: boolean }) {
   const { waterline, cloud, mist } = opticalFrame(position)
   const [sea, setSea] = useState<HTMLImageElement | null>(null)
   const [loaded, setLoaded] = useState<HTMLImageElement | null>(null)
+  const study = useObservation((s) => s.id)
+  const value = useObservation((s) => s.value)
   const [lost, setLost] = useState(false)
   const stopEffects = useCallback(() => setLost(true), [])
   const destination =
@@ -56,7 +60,16 @@ export function Backdrop({ lowPower }: { lowPower: boolean }) {
           onLoad={(e) => setLoaded(e.currentTarget)}
           style={
             position > 0
-              ? { opacity: cloud, objectPosition: '84% center' }
+              ? {
+                  opacity: Math.min(1, cloud * 2.1),
+                  objectPosition: '84% center',
+                  maskImage:
+                    'linear-gradient(170deg,transparent ' +
+                    (82 - 188 * cloud) +
+                    '%,black ' +
+                    (129 - 145 * cloud) +
+                    '%)',
+                }
               : {
                   objectPosition: '66% center',
                   maskImage:
@@ -72,6 +85,21 @@ export function Backdrop({ lowPower }: { lowPower: boolean }) {
       {position > 0 && destination && (
         <div className="mist" style={{ opacity: mist * 0.48 }} />
       )}
+      {study === 'fading-light' && (
+        <div
+          className="static-probe"
+          style={{
+            backgroundColor:
+              'rgb(' +
+              sampleLight(value)
+                .bands.map((b) =>
+                  Math.round(255 * Math.pow(b.transmission, 1 / 2.2)),
+                )
+                .join(' ') +
+              ')',
+          }}
+        />
+      )}
       {sea && !lost && !lowPower && !reduced && (
         <SceneBoundary>
           <Suspense fallback={null}>
@@ -83,6 +111,7 @@ export function Backdrop({ lowPower }: { lowPower: boolean }) {
           </Suspense>
         </SceneBoundary>
       )}
+
       <div className="scene-shade" />
     </div>
   )

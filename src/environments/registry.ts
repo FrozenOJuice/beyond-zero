@@ -1,7 +1,6 @@
 // Visual anchors are dimensionless. Meters are measured from mean sea level.
 export interface Environment {
   id: string
-  number: string
   anchor: number
   meters: number
   title: string
@@ -13,7 +12,6 @@ export interface Environment {
 export const environments: readonly Environment[] = [
   {
     id: 'reef',
-    number: '03',
     anchor: -1,
     meters: -12,
     title: 'Sunlit reef',
@@ -24,7 +22,6 @@ export const environments: readonly Environment[] = [
   },
   {
     id: 'surface',
-    number: '01',
     anchor: 0,
     meters: 0,
     title: 'Sea level',
@@ -35,7 +32,6 @@ export const environments: readonly Environment[] = [
   },
   {
     id: 'air',
-    number: '02',
     anchor: 1,
     meters: 3000,
     title: 'Cloud sea',

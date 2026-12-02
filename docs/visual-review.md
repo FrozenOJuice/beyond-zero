@@ -1,27 +1,43 @@
-# Phase 2 visual review
+# Phase 2B visual review
 
-These captures use the production build, live WebGL rendering and standard motion. The desktop viewport is 1440 × 900. The portrait viewport is 412 × 839 in Chromium with Pixel 7 touch emulation. Each JPEG is stored at its viewport's CSS resolution.
+The production build was captured in Chromium with WebGL2 on an Apple M1 using ANGLE Metal. Desktop frames are 1440 × 900. Portrait frames are 412 × 839 with Pixel 7 touch emulation. Both used a device scale factor of one, standard motion and the original local artwork. The live canvas remained mounted through the final sequences.
 
-| View                       | Desktop                                               | Mobile                                               |
-| -------------------------- | ----------------------------------------------------- | ---------------------------------------------------- |
-| Sunrise at sea level       | [Open sunrise](screenshots/desktop-surface.jpg)       | [Open sunrise](screenshots/mobile-surface.jpg)       |
-| Ascent through marine haze | [Open ascent](screenshots/desktop-ascent.jpg)         | [Open ascent](screenshots/mobile-ascent.jpg)         |
-| Cloud deck at +3,000 m     | [Open cloud deck](screenshots/desktop-atmosphere.jpg) | [Open cloud deck](screenshots/mobile-atmosphere.jpg) |
-| Crossing the waterline     | [Open crossing](screenshots/desktop-waterline.jpg)    | [Open crossing](screenshots/mobile-waterline.jpg)    |
-| Sunlit reef at −12 m       | [Open reef](screenshots/desktop-reef.jpg)             | [Open reef](screenshots/mobile-reef.jpg)             |
+## Recordings
 
-![Desktop waterline crossing with the sunrise above and reef below](screenshots/desktop-waterline.jpg)
+| Recording                                           | Duration | What to look for                                                                                                                                         |
+| --------------------------------------------------- | -------: | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Reversible journey](recordings/travel.mp4)         |     20 s | Watch the waterline rise, recede and rise again. The reef resolves through haze. On ascent, near vapor crosses the horizon before the cloud tops emerge. |
+| [Three field studies](recordings/field-studies.mp4) |     17 s | Compare wind chop against the long swell, move the sounding probe through the deck, and lower the spectral probe before opening its source.              |
+| [Mobile interaction](recordings/mobile.mp4)         |      9 s | Open the journey map, travel directly to the reef, sample the lens by touch, then hide and restore the interface.                                        |
 
-## Review findings
+## Captured views
 
-The first pass revealed a nearly black canvas over valid fallback imagery. Binding the live textures and time uniforms directly to the Three.js materials restored the rendered frames. The browser suite now samples the live GPU drawing buffer independently of the fallback art and checks spatial detail and chapter color.
+| View                         | Desktop                                                      | Mobile                                                      |
+| ---------------------------- | ------------------------------------------------------------ | ----------------------------------------------------------- |
+| Earth's surface              | [Sunrise](screenshots/desktop-surface.jpg)                   | [Sunrise](screenshots/mobile-surface.jpg)                   |
+| Entering the marine cloud    | [Cloud entrance](screenshots/desktop-ascent.jpg)             | [Cloud entrance](screenshots/mobile-ascent.jpg)             |
+| Emerging above the deck      | [Cloud break](screenshots/desktop-cloudbreak.jpg)            | [Cloud break](screenshots/mobile-cloudbreak.jpg)            |
+| Lower atmosphere at +3,000 m | [Cloud sea](screenshots/desktop-atmosphere.jpg)              | [Cloud sea](screenshots/mobile-atmosphere.jpg)              |
+| Crossing the waterline       | [Waterline](screenshots/desktop-waterline.jpg)               | [Waterline](screenshots/mobile-waterline.jpg)               |
+| Underwater reef at −12 m     | [Sunlit reef](screenshots/desktop-reef.jpg)                  | [Sunlit reef](screenshots/mobile-reef.jpg)                  |
+| Local wind at 12 m/s         | [Wave trace](screenshots/desktop-wind.jpg)                   | [Wave trace](screenshots/mobile-wind.jpg)                   |
+| Sounding at 3,000 m          | [Temperature and pressure](screenshots/desktop-sounding.jpg) | [Temperature and pressure](screenshots/mobile-sounding.jpg) |
+| Light path at 12 m           | [Three wavelengths](screenshots/desktop-spectrum.jpg)        | [Three wavelengths](screenshots/mobile-spectrum.jpg)        |
+| Destination selection        | [Vertical map](screenshots/desktop-map.jpg)                  | [Vertical map](screenshots/mobile-map.jpg)                  |
+| Unobstructed view            | [Reef](screenshots/desktop-unobstructed.jpg)                 | [Reef](screenshots/mobile-unobstructed.jpg)                 |
 
-The next pass showed a broad soft glint across the sea and competing highlights in the cloud transition. The final surface uses local wave crests to break the reflection. During ascent, the sun moves along a shared path across both images and a lighter fog allows cloud structure to remain visible. Shaft intensity falls away from the underwater light source. The mobile crop favors the sun path at sea level, the cloud tower aloft and branching coral underwater.
+## Changes made during review
 
-Narration changes to “Marine air” and “The waterline” within the two crossings. The altitude instrument keeps its measured position throughout.
+The previous scenes carried their strongest depth cues in the original illustrations. During ascent, blending the distant views moved the whole sky together. The revised camera passes through a bounded cloud bank whose near and far samples change at different rates. The first recording still showed large foreground waves at hundreds of meters and a uniformly pale cloud entrance. Compressing the projected sea toward the horizon and varying the bank's thickness and lighting gave the observer clearer cues on entry and exit.
 
-## Reviewing movement locally
+The first underwater capture showed sharply recognizable coral immediately under the crossing wave. The revised near-surface view introduces the reef through water-column haze, changes its apparent scale on approach and adds a thin reflected sky along the refracted waterline. Fish headings, suspended particles and crest lighting follow independent motions.
 
-Start the app using the [local review instructions](../README.md#local-review). From zero, scroll partway in each direction, stop and reverse. Watch the highlight move while the ocean horizon stays level. Pause halfway through immersion to see refraction at the waterline. At the reef, watch the school turn and the projected light move over the coral. Use **Home** to return to the opening view.
+On a portrait crop, the wind marker originally landed in the sky. It now sits on the water. The map has a darker local background across the bright cloud deck. The sounding identifies the sampled cloud band and avoids duplicate labels at either end of the scale. A separate 844 × 390 landscape check put the toolbar 103 pixels below the viewport in the first layout. The compact landscape rules now keep it at the bottom of the viewport and make long studies scroll internally. The toolbar also fit a 320 × 568 portrait window.
 
-Open the same route with OS reduced motion or low power enabled to inspect the still composition. Desktop and mobile screenshots verify framing. Physical-device GPU performance and mobile Safari behavior remain release checks.
+## Performance and access
+
+For each destination, browser animation-frame intervals were sampled over 1.1 seconds after settling. The median interval was 16.7 ms in all six hardware-rendered samples. The 95th percentile was 16.7–16.8 ms. Desktop and portrait canvas widths were 1,440 and 412 pixels respectively. The captures reported no browser exceptions or console errors. These are short browser-frame observations on the same Mac GPU. Phone thermal behavior, sustained GPU timings and mobile Safari still need physical-device review.
+
+An initial full-resolution desktop run on SwiftShader measured a 133 ms median at the surface and later dropped to still imagery. Recognized software rasterizers now start at a smaller live pixel budget. A repeat at a 1,440-pixel viewport confirmed a 633-pixel drawing buffer and arrival at +3,000 m after the normal travel interval. Adaptive quality can retain motion at a reduced resolution or retire it if the frame budget is still exhausted. Manual low power, reduced motion and missing WebGL retain the controls and the data visualizations.
+
+The production browser suite separately checks live drawing-buffer pixels, reversible navigation, scroll and touch, journal persistence and sources, the three probe readouts, reduced motion, keyboard focus and recall of a faded introduction. Follow the [local review instructions](../README.md#local-review) to try the same route.

@@ -58,8 +58,11 @@ test('reduced motion and static rendering preserve direct navigation', async ({
 }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
-  await page.getByRole('button', { name: 'Open journey profile' }).click()
-  await page.getByRole('button', { name: /Cloud sea/ }).click()
+  await page.getByRole('button', { name: 'Open journey map' }).click()
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: 'Travel to Cloud sea' })
+    .click()
   await expect(page.getByLabel('Elevation', { exact: true })).toHaveText(
     '+3,000',
   )
@@ -239,3 +242,133 @@ for (const view of [
     },
   )
 }
+
+test('explores all three probes, saves them, and replays a study from its journal source', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  for (const visit of [
+    {
+      anchor: 'Sea level',
+      point: 'Trace the swell',
+      control: 'Local wind',
+      unit: '12 m/s',
+    },
+    {
+      anchor: 'Cloud sea',
+      point: 'Sample the clouds',
+      control: 'Probe altitude',
+      unit: '3000 m',
+    },
+    {
+      anchor: 'Sunlit reef',
+      point: 'Follow the light',
+      control: 'Probe depth',
+      unit: '12 m',
+    },
+  ]) {
+    await page.getByRole('button', { name: 'Open journey map' }).click()
+    const map = page.getByRole('dialog')
+    await expect(map.getByRole('navigation').getByRole('button')).toHaveCount(3)
+    await map.getByRole('button', { name: 'Travel to ' + visit.anchor }).click()
+    await page.getByRole('button', { name: visit.point }).click()
+    const probe = page.getByRole('slider', { name: new RegExp(visit.control) })
+    await probe.press('End')
+    await expect(probe).toHaveAttribute('aria-valuetext', visit.unit)
+    if (visit.control === 'Probe altitude')
+      await expect(page.getByText('701 hPa')).toBeVisible()
+    if (visit.control === 'Probe depth')
+      await expect(page.getByText('88%', { exact: true })).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('button', { name: visit.point })).toBeFocused()
+  }
+  await page.reload()
+  await page.getByRole('button', { name: 'Field journal' }).click()
+  await page.getByRole('button', { name: 'Light beneath the surface' }).click()
+  await expect(page.getByRole('link', { name: /Ocean Optics/ })).toBeVisible()
+  await page.getByRole('button', { name: 'Follow the light' }).click()
+  await expect(page.getByRole('slider')).toBeVisible()
+  await expect(page.getByLabel('Elevation', { exact: true })).toHaveText('−12')
+  await expect(page.locator('canvas')).toHaveCount(0)
+})
+
+test('unobstructed view removes chrome, supports travel and restores keyboard focus', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Hide interface' }).click()
+  await expect(
+    page.getByRole('navigation', { name: 'Experience tools' }),
+  ).toHaveCount(0)
+  await expect(
+    page.getByRole('region', { name: 'Journey instruments' }),
+  ).toHaveCount(0)
+  await page.keyboard.press('ArrowUp')
+  await page.keyboard.press('Escape')
+  await expect(
+    page.getByRole('button', { name: 'Hide interface' }),
+  ).toBeFocused()
+  await expect(page.getByLabel('Elevation', { exact: true })).toHaveText(
+    '+3,000',
+  )
+  await page.getByRole('button', { name: 'Hide interface' }).click()
+  await page.getByRole('button', { name: 'Restore interface' }).click()
+  await expect(page.getByRole('heading', { name: 'Cloud sea.' })).toBeVisible()
+})
+
+test('a fading introduction can be recalled and kept visible for keyboard reading', async ({
+  page,
+}) => {
+  await page.clock.install()
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Adaptive quality' }).click()
+  await page.getByRole('checkbox', { name: 'Low power' }).check()
+  await page.getByRole('button', { name: 'Close panel' }).click()
+  await page.clock.fastForward(11000)
+  const recall = page.getByRole('button', { name: 'Show environment details' })
+  await expect(recall).toBeVisible()
+  await recall.focus()
+  await page.keyboard.press('Enter')
+  const title = page.getByRole('heading', { name: 'Sea level.' })
+  await expect(title).toBeFocused()
+  await page.clock.fastForward(15000)
+  await expect(title).toBeVisible()
+  await expect(recall).toHaveCount(0)
+})
+
+test('recovers a discovery when the page reloads before the database opens', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.addInitScript(() => {
+    if (sessionStorage.getItem('delayed-first-open')) return
+    sessionStorage.setItem('delayed-first-open', '1')
+    // Hold the first page's open request. Reloading restores the native database.
+    Object.defineProperty(window, 'indexedDB', {
+      value: { open: () => new EventTarget() },
+    })
+  })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Trace the swell' }).click()
+  await page.getByRole('button', { name: 'Journal & source' }).click()
+  await expect(page.getByText('Saving field note…')).toBeVisible()
+  await page.reload()
+  await page.getByRole('button', { name: 'Field journal' }).click()
+  await expect(
+    page.getByRole('button', { name: 'Wind and swell' }),
+  ).toBeVisible()
+  expect(
+    await page.evaluate(() =>
+      Object.keys(sessionStorage).filter((k) =>
+        k.startsWith('beyond-zero:pending:'),
+      ),
+    ),
+  ).toEqual([])
+  await page.reload()
+  await page.getByRole('button', { name: 'Field journal' }).click()
+  await expect(
+    page.getByRole('button', { name: 'Wind and swell' }),
+  ).toBeVisible()
+})

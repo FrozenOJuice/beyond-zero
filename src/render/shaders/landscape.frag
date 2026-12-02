@@ -1,7 +1,10 @@
 precision highp float;
 varying vec2 screen;
-uniform sampler2D seaPlate, destination;
-uniform float time, aspect, seaAspect, otherAspect, travel, waterline, cloud, mist, reef, otherReady, depthMeters;
+uniform sampler2D seaPlate, destination, relief, vapor;
+uniform vec2 eye;
+uniform vec3 spectrum;
+uniform float reliefReady, roll, wind, sounding, lightProbe;
+uniform float time, aspect, seaAspect, otherAspect, travel, waterline, cloud, reef, otherReady, depthMeters;
 const float horizon=.485;
 const float sunX=.688;
 
@@ -30,6 +33,14 @@ float noise(vec2 p) {
   return mix(mix(hash(cell),hash(cell+vec2(1,0)),f.x),
              mix(hash(cell+vec2(0,1)),hash(cell+1.),f.x),f.y);
 }
+// Reproject toward the near surface twice. Fine coral branches keep their
+// registered silhouette while open water and the sky approach zero disparity.
+vec2 reproject(vec2 uv,vec2 offset){
+ float d=texture2D(relief,uv).r*reliefReady;
+ vec2 first=uv+offset*d;
+ float second=texture2D(relief,first).r*reliefReady;
+ return uv+offset*mix(d,second,.65);
+}
 float swell(vec2 x,vec2 dir,float k,float amplitude,float phase,inout vec2 slope){
   float angle=dot(x,dir)*k-time*sqrt(9.81*k)+phase;
   slope+=amplitude*k*dir*cos(angle);
@@ -40,11 +51,13 @@ vec3 ocean(vec2 st){
   vec2 p=cover(travel>0. ? panToSun(st,false) : st,seaAspect,.68);
   // Tilt down into the receding ocean. The projected plane shares the plate horizon.
   p=(p-vec2(sunX,horizon))*(1.-.12*climb)+vec2(sunX,horizon);
-  p.y-=.11*climb*(1.-smoothstep(.02,horizon,p.y));
+  // The foreground wave field shrinks toward the horizon as eye height rises.
+  if(p.y<horizon)p.y=horizon-(horizon-p.y)*(1.-.88*smoothstep(0.,.62,climb));
+  p.y+=roll*(p.x-.5)+eye.y*.12;
   float below=horizon-p.y;
   if(below<=0.){
     float altitude=smoothstep(.012,.48,-below);
-    float drift=sin(time*.045)*.009;
+    float drift=(sin(time*.045)+.28*sin(time*.097+2.))*.009;
     p.x+=altitude*(drift+.002*sin(12.*p.y+time*.09));
     p.y+=altitude*.0018*sin(8.*p.x+time*.11);
     vec3 sky=texture2D(seaPlate,p).rgb;
@@ -53,14 +66,18 @@ vec3 ocean(vec2 st){
   }
   // Intersect the view ray with a horizontal plane, then sample a directional wave spectrum.
   float distanceToEye=1.65/max(.011,below);
-  vec2 world=vec2((p.x-.5)*seaAspect,1.)*distanceToEye;
+  vec2 world=vec2((p.x-.5)*seaAspect,1.)*distanceToEye+eye*16.;
+  float envelope=.85+.28*sin(world.x*.19+world.y*.12-time*.16);
+  float gust=.66+.55*texture2D(vapor,world*.024+time*.009).r;
   vec2 slope=vec2(0.);
-  float h=swell(world,vec2(.38,.925),.83,.074,.6,slope);
+  float h=swell(world,vec2(.38,.925),.04024,.31,.6,slope);
+  h+=swell(world,vec2(.43,.903),.76,.067*envelope,1.7,slope);
   h+=swell(world,vec2(-.72,.694),1.47,.041,2.4,slope);
-  h+=swell(world,vec2(.89,.456),2.67,.022,4.1,slope);
-  h+=swell(world,vec2(-.22,.975),5.12,.009,1.6,slope);
+  h+=swell(world,vec2(.89,.456),2.67,.048*wind*gust,4.1,slope);
+  h+=swell(world,vec2(-.22,.975),5.12,.028*wind*gust,1.6,slope);
   float near=smoothstep(.004,.21,below);
-  p+=near*vec2(slope.x*.027,(h*.10+slope.y*.024));
+  p+=near*(eye*vec2(.62,.80)+vec2(slope.x*.038,h*.052+slope.y*.033));
+  p.y=horizon+(p.y-horizon)*(1.+eye.y*.5);
   vec3 base=texture2D(seaPlate,p).rgb;
   vec3 sky=texture2D(seaPlate,vec2(p.x+slope.x*.18,horizon+below*.50+slope.y*.16)).rgb;
   vec3 normal=normalize(vec3(-slope.x,1.,-slope.y));
@@ -82,23 +99,52 @@ vec3 atmosphere(vec2 st){
   p=(p-vec2(.909,.587))*(1.-.12*(1.-cloud))+vec2(.909,.587);
   p.x+=(1.-cloud)*.04*near+sin(time*.035)*(.002+.011*near);
   p.y+=(1.-cloud)*.105*near+.002*near*sin(time*.10+6.*p.x);
+  p=reproject(p,eye*vec2(.8,1.3)+(1.-cloud)*vec2(-.055,.09));
   vec3 color=texture2D(destination,p).rgb;
+  if(sounding>=0.){
+    float d=texture2D(relief,p).r;
+    float selected=1.-smoothstep(.025,.075,abs(d-(1.-sounding)*.76));
+    color=mix(color,vec3(.91,.72,.40),selected*.16*reliefReady);
+  }
   float path=exp(-abs(p.y-.57)*7.);
   vec3 scatter=vec3(.78,.62,.45);
   return mix(color,scatter,(.022+.16*(1.-cloud))*path);
 }
-float snow(vec2 uv,float cells,float rate){
-  vec2 p=uv*vec2(aspect,1.)*cells+vec2(time*rate,time*rate*.47);
-  vec2 id=floor(p);
-  vec2 center=vec2(.20+.60*hash(id),.2+.6*hash(id+9.3));
-  float d=length(fract(p)-center);
-  return (1.-smoothstep(.012,.048,d))*step(.88,hash(id+2.))* (.4+.6*hash(id+6.));
+// Travel moves the eye through a bounded bank of vapor. Each ray samples
+// different distances; near lobes expand, obscure the horizon and pass below.
+vec3 cloudPassage(vec2 st){
+ float height=travel*6.;
+ vec3 ray=normalize(vec3((st.x-.5)*aspect,(st.y-.48)*.94,1.));
+ vec3 origin=vec3(eye.x*3.+travel*1.65,height,travel*5.9+time*.021);
+ float remaining=1.;
+ vec3 scatter=vec3(0.);
+ for(int i=0;i<6;i++){
+   float dist=.22+float(i)*.72;
+   vec3 p=origin+ray*dist;
+   float broad=texture2D(vapor,p.xz*.105+vec2(p.y*.045,time*.0005)).r;
+   float detail=texture2D(vapor,p.zy*.44+vec2(p.x*.29,0.)).r;
+   float curl=texture2D(vapor,p.xy*.65+vec2(p.z*.39,time*.0015)).r;
+   float middle=3.50+1.9*(broad-.5)-.27*p.x;
+   float extent=.22+.76*broad;
+   float shell=1.-smoothstep(extent*.3,extent,abs(p.y-middle));
+   float flecks=smoothstep(.24,.74,.49*broad+.35*detail+.16*curl);
+   float density=shell*flecks;
+   float opacity=1.-exp(-density*1.75);
+   float lit=clamp(.46+.40*(p.y-middle)/extent+.64*(detail-.5)+.36*ray.x+.22*curl,0.,1.);
+   scatter+=remaining*opacity*mix(vec3(.19,.21,.27),vec3(.92,.70,.49),lit);
+   remaining*=1.-opacity;
+ }
+ float exitBank=smoothstep(.51,.71,travel+.065*ray.y);
+ vec3 distant= exitBank<=.001 ? ocean(st) : exitBank>=.999 ? atmosphere(st) : mix(ocean(st),atmosphere(st),exitBank);
+ return scatter+remaining*distant;
 }
 vec3 underwater(vec2 st){
   vec2 p=cover(st,otherAspect,.66);
-  p=(p-vec2(.66,.54))*(.77+.23*reef)+vec2(.66,.54);
-  p.y+=(1.-reef)*.12;
-  float floorMask=1.-smoothstep(.14,.66,p.y);
+  p=(p-vec2(.66,.54))*(1.-.085*reef)+vec2(.66,.54);
+  p.y+=(1.-reef)*.045;
+  p=reproject(p,eye*vec2(1.1,1.4)+(1.-reef)*vec2(-.072,.10));
+  float depth=texture2D(relief,p).r*reliefReady;
+  float floorMask=mix(1.-smoothstep(.14,.66,p.y),depth,reliefReady);
   float flex=.0014*sin(time*.73+15.*p.y)*smoothstep(.50,.95,p.x);
   p.x+=flex+(1.-reef)*.0018*sin(p.y*38.+time*.9);
   vec3 substrate=texture2D(destination,p).rgb;
@@ -115,29 +161,40 @@ vec3 underwater(vec2 st){
   float path=depthMeters*.031+.17*(1.-p.y);
   vec3 transmission=exp(-vec3(.75,.24,.14)*path);
   vec3 waterColor=substrate*transmission+vec3(.013,.20,.26)*(1.-transmission);
-  waterColor=mix(vec3(.024,.19,.22),waterColor,.53+.47*reef);
+  waterColor=mix(vec3(.024,.19,.22),waterColor,.14+.86*reef);
   float aperture=exp(-1.9*beamX*beamX);
   waterColor+=vec3(.063,.12,.12)*shafts*(.2+.8*p.y)*aperture*(.55+.45*reef);
-  waterColor+=vec3(.12,.19,.18)*(snow(st,32.,.19)+.4*snow(st,55.,-.11))*reef;
+  // A local optical probe leaves the adjacent reef available for comparison.
+  vec2 lens=(st-vec2(.66,.65))*vec2(aspect,1.);
+  float sampleArea=(1.-smoothstep(.121,.130,length(lens)))*lightProbe;
+  waterColor=mix(waterColor,waterColor*spectrum,sampleArea);
   return waterColor;
 }
 void main(){
   vec2 st=screen;
   vec3 color;
   if(travel<0. && otherReady>0.){
-    float ripple=.013*sin(st.x*9.+time*.75)+.006*sin(st.x*23.-time*.50);
+    float x=st.x*aspect;
+    float longWave=sin(x*5.3-time*.73+.55*sin(x*2.3+time*.39));
+    float chop=sin(x*18.1+time*1.06)+.42*sin(x*31.5-time*1.61);
+    float ripple=.016*longWave+.0038*chop+eye.y;
     float edge=waterline+ripple-st.y;
-    float immersed=smoothstep(-.014,.014,edge)*otherReady;
-    float lens=exp(-abs(edge)*64.)*otherReady;
-    vec2 refractUv=st+vec2(.005*sin(20.*st.x+time),.024)*lens;
-    color=immersed>.999 ? underwater(refractUv) : mix(ocean(refractUv),underwater(refractUv),immersed);
-    color=mix(color,vec3(.50,.72,.63),lens*.22);
+    float immersed=smoothstep(-.004,.006,edge)*otherReady;
+    float lens=exp(-abs(edge)*43.)*otherReady;
+    float slope=.015*cos(5.3*x-time*.73)+.006*cos(x*18.1+time*1.06);
+    vec2 bent=st+vec2(slope,.036+.010*longWave)*lens;
+    vec2 submerged=(bent-vec2(.52,.58))*(1.-.075*lens)+vec2(.52,.58);
+    color=immersed>.999 ? underwater(submerged) : mix(ocean(bent),underwater(submerged),immersed);
+    // A thin grazing-angle reflection wraps the sky around the wet face of the lens.
+    float lip=exp(-abs(edge-.010)*115.)*otherReady;
+    color=mix(color,texture2D(seaPlate,vec2(sunX+(st.x-.68)*.45,.51+.09*lens)).rgb,lip*.26);
+    color=mix(color,vec3(.36,.57,.52),lens*.18);
+    color+=vec3(.11,.096,.068)*exp(-abs(edge+.001)*410.)*(.4+.6*longWave*longWave);
   }else if(travel>0. && otherReady>0.){
-    float turbulence=noise(vec2(st.x*3.+time*.018,st.y*3.5));
-    float opacity=smoothstep(.0,1.,cloud+(turbulence-.5)*mist*.85)*otherReady;
-    color=opacity>.999 ? atmosphere(st) : mix(ocean(st),atmosphere(st),opacity);
-    vec3 fog=vec3(.66,.59,.51)*(1.+.15*turbulence);
-    color=mix(color,fog,mist*otherReady*(.27+.28*turbulence));
+    if(travel<.075)color=ocean(st);
+    else if(travel>.94)color=atmosphere(st);
+    else color=cloudPassage(st);
+    if(otherReady<1.)color=mix(ocean(st),color,otherReady);
   }else{color=ocean(st);}
   gl_FragColor=vec4(color,1.);
   #include <colorspace_fragment>

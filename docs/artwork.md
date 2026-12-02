@@ -32,6 +32,10 @@ The local texture `public/media/chromis.webp` is a 256 × 118 pixel transparent 
 
 > A single living blue-green reef chromis (Chromis viridis), in exquisitely realistic underwater documentary detail, a cutout swimming straight RIGHT in full strict side profile. Natural deep oval laterally compressed silvery desaturated blue-green body, tiny scales, dark eye, translucent ray-finned dorsal fins and forked translucent tail. Neutral fins in a natural mid-swim pose, head on right, tail left, soft warm daylight from upper right, subtle cool underside, gently backlit. Whole fish centered and fully visible, no other objects, no text, no shadow, no water effects, entire background genuinely transparent with alpha. Intended for a small animated school sprite.
 
+## Depth guides
+
+The reef and cloud plates have original grayscale relief guides for near-field parallax. The register includes their dimensions, sizes, registration landmarks and authoring method. [Depth guide record](depth-assets.md)
+
 ## Other assets
 
 The shaders, interface icons, mark and synthesized ambience are original project work. The bundled typefaces are licensed under SIL Open Font License 1.1. Their copyright notices and full terms are distributed with the build. [Baskervville](../public/licenses/Baskervville-OFL.txt) · [DM Sans](../public/licenses/DM-Sans-OFL.txt) · [IBM Plex Mono](../public/licenses/IBM-Plex-Mono-OFL.txt)

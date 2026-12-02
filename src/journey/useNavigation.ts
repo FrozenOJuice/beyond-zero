@@ -22,9 +22,11 @@ export function useNavigation(
       type: 'wheel,touch',
       preventDefault: true,
       lockAxis: true,
+      allowClicks: true,
       ignoreCheck: (event) =>
         (event instanceof WheelEvent && event.ctrlKey) ||
         (event.target instanceof Element &&
+          !event.target.closest('.restore-view') &&
           !!event.target.closest('button, a, input, select, dialog')),
       onChangeY: (observer) => {
         // A downward wheel descends. Dragging the scene downward ascends.

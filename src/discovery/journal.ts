@@ -26,28 +26,66 @@ function database() {
   return connection
 }
 
-export async function readJournal(): Promise<string[]> {
-  const db = await database()
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction('entries')
-    const request = tx.objectStore('entries').getAll()
-    tx.oncomplete = () =>
-      resolve(
-        request.result.flatMap((row: unknown) => {
-          const parsed = recordSchema.safeParse(row)
-          return parsed.success ? [parsed.data.id] : []
-        }),
-      )
-    tx.onabort = () => reject(tx.error)
-  })
+// A tab can reload between a discovery gesture and IndexedDB's commit event.
+// Keep a tab-local receipt until the database confirms the idempotent upsert.
+const pendingPrefix = 'beyond-zero:pending:'
+
+function pendingIds(): string[] {
+  try {
+    return Object.keys(window.sessionStorage)
+      .filter((key) => key.startsWith(pendingPrefix))
+      .map((key) => key.slice(pendingPrefix.length))
+      .filter(Boolean)
+  } catch {
+    return []
+  }
 }
-export async function recordDiscovery(id: string) {
+
+async function persist(id: string) {
   const db = await database()
   const data = recordSchema.parse({ version: 1, id })
-  return new Promise<void>((resolve, reject) => {
+  await new Promise<void>((resolve, reject) => {
     const tx = db.transaction('entries', 'readwrite')
     tx.objectStore('entries').put(data)
     tx.oncomplete = () => resolve()
     tx.onabort = () => reject(tx.error)
+    tx.commit?.()
   })
+  try {
+    window.sessionStorage.removeItem(pendingPrefix + id)
+  } catch {
+    // The committed IndexedDB record is sufficient when session storage is blocked.
+  }
+}
+
+export async function recordDiscovery(id: string) {
+  try {
+    window.sessionStorage.setItem(pendingPrefix + id, '1')
+  } catch {
+    // Storage policies can permit IndexedDB independently of session storage.
+  }
+  await persist(id)
+}
+
+export async function readJournal() {
+  const pending = pendingIds()
+  try {
+    await Promise.all(pending.map(persist))
+    const db = await database()
+    const ids = await new Promise<string[]>((resolve, reject) => {
+      const tx = db.transaction('entries')
+      const request = tx.objectStore('entries').getAll()
+      tx.oncomplete = () =>
+        resolve(
+          request.result.flatMap((row: unknown) => {
+            const parsed = recordSchema.safeParse(row)
+            return parsed.success ? [parsed.data.id] : []
+          }),
+        )
+      tx.onabort = () => reject(tx.error)
+    })
+    return { ids, persistent: true }
+  } catch {
+    return { ids: pending, persistent: false }
+  }
 }

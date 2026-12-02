@@ -1,5 +1,33 @@
 import type { CSSProperties } from 'react'
 const symbols = {
+  map: (
+    <>
+      <path d="M7 3v18M11 5h7M11 12h4M11 19h7" />
+      <circle cx="7" cy="12" r="2.1" fill="currentColor" />
+    </>
+  ),
+  view: (
+    <>
+      <path d="M2 12s3.7-6.4 10-6.4S22 12 22 12s-3.7 6.4-10 6.4S2 12 2 12Z" />
+      <circle cx="12" cy="12" r="2.6" />
+    </>
+  ),
+  info: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5m0-9v.4" />
+    </>
+  ),
+  wave: (
+    <>
+      <path d="M2 10q3 0 5-4t5 1 5 2 5-3M2 16q4-4 7 0t7 0 6-1" />
+    </>
+  ),
+  spectrum: (
+    <>
+      <path d="m4 17 7-12 7 12H4Zm10-5 8-2m-7 4h7m-6 2 6 2" />
+    </>
+  ),
   book: (
     <>
       <path d="M5 4.5h12a2 2 0 0 1 2 2v13H7a2 2 0 0 1-2-2zM8.5 4.5v15M11.5 9h4M11.5 12h3" />

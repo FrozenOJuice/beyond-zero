@@ -1,0 +1,243 @@
+import { useEffect, useRef } from 'react'
+import { Icon } from '../interface/Icons'
+import { useJourney } from '../journey/store'
+import {
+  studies,
+  sampleWind,
+  sampleAir,
+  sampleLight,
+  cloudDeck,
+  type StudyId,
+} from './studies'
+import { useObservation } from './observation'
+
+export const pointLabels: Record<StudyId, string> = {
+  'wind-and-swell': 'Trace the swell',
+  'weather-layer': 'Sample the clouds',
+  'fading-light': 'Follow the light',
+}
+const symbols = {
+  'wind-and-swell': 'wave',
+  'weather-layer': 'layers',
+  'fading-light': 'spectrum',
+} as const
+
+export function ObservationPoint({
+  id,
+  onClick,
+}: {
+  id: StudyId
+  onClick: () => void
+}) {
+  return (
+    <button
+      className={'point point-' + id}
+      aria-label={pointLabels[id]}
+      onClick={onClick}
+    >
+      <span className="point-ring">
+        <Icon name={symbols[id]} size={16} />
+      </span>
+      <span className="point-name">{pointLabels[id]}</span>
+    </button>
+  )
+}
+
+function WaveTrace({ wind, still }: { wind: number; still: boolean }) {
+  const swell = useRef<SVGPathElement>(null),
+    sea = useRef<SVGPathElement>(null)
+  const phase = useRef(0)
+  useEffect(() => {
+    let raf = 0,
+      previous = 0
+    const render = (now: number) => {
+      if (now - previous > 40 || !previous) {
+        if (previous && !still)
+          phase.current += Math.min(now - previous, 100) / 1000
+        previous = now
+        const t = still ? 0 : phase.current
+        const strength = sampleWind(wind).chopStrength
+        const lower: string[] = [],
+          upper: string[] = []
+        for (let x = 0; x <= 320; x += 2) {
+          const long = 24 + 11 * Math.sin(x * 0.033 - (t * 2 * Math.PI) / 10)
+          const short =
+            strength *
+            (3.4 * Math.sin(0.28 * x - 3.7 * t) +
+              1.9 * Math.sin(0.47 * x - 5.2 * t))
+          const prefix = x ? 'L' : 'M'
+          lower.push(prefix + x + ' ' + long.toFixed(2))
+          upper.push(prefix + x + ' ' + (long + short).toFixed(2))
+        }
+        swell.current?.setAttribute('d', lower.join(''))
+        sea.current?.setAttribute('d', upper.join(''))
+      }
+      if (!still) raf = requestAnimationFrame(render)
+    }
+    render(performance.now())
+    return () => cancelAnimationFrame(raf)
+  }, [wind, still])
+  return (
+    <div className="wave-figure">
+      <svg
+        viewBox="0 0 320 48"
+        role="img"
+        aria-label="Long swell with shorter local wind waves superimposed"
+      >
+        <path ref={sea} stroke="var(--gold)" fill="none" strokeWidth="2" />
+        <path
+          ref={swell}
+          stroke="#ecf0e8"
+          fill="none"
+          strokeWidth="1.2"
+          strokeDasharray="4 4"
+        />
+      </svg>
+      <div className="figure-legend">
+        <span>─ Wind sea + swell</span>
+        <span>┄ 10 s swell</span>
+      </div>
+    </div>
+  )
+}
+function Sounding({ height }: { height: number }) {
+  const air = sampleAir(height)
+  return (
+    <div className="sounding">
+      <div
+        className="sounding-bar"
+        role="img"
+        aria-label={'Probe ' + air.layer.toLowerCase()}
+      >
+        <span
+          style={{
+            left: cloudDeck.baseMeters / 30 + '%',
+            width: (cloudDeck.topMeters - cloudDeck.baseMeters) / 30 + '%',
+          }}
+        />
+        <i style={{ left: height / 30 + '%' }} />
+      </div>
+      <div className="air-values">
+        <span>{air.temperatureC.toFixed(1)} °C</span>
+        <span>{Math.round(air.pressureHpa)} hPa</span>
+        <small>{air.layer}</small>
+      </div>
+    </div>
+  )
+}
+function Spectrum({ depth }: { depth: number }) {
+  return (
+    <div className="spectrum">
+      {sampleLight(depth).bands.map((b) => (
+        <div
+          key={b.name}
+          className={'spectral-band band-' + b.name.toLowerCase()}
+        >
+          <span>{b.wavelengthNm} nm</span>
+          <i>
+            <b style={{ width: 100 * b.transmission + '%' }} />
+          </i>
+          <strong>{Math.round(100 * b.transmission)}%</strong>
+        </div>
+      ))}
+    </div>
+  )
+}
+const instructions: Record<StudyId, string> = {
+  'wind-and-swell': 'Change the local wind over a persistent offshore swell.',
+  'weather-layer': 'Move a probe through a model of the lower atmosphere.',
+  'fading-light': 'Compare three wavelengths along a pure-water light path.',
+}
+export function FieldStudy({
+  id,
+  still,
+  onClose,
+  onSource,
+}: {
+  id: StudyId
+  still: boolean
+  onClose: () => void
+  onSource: () => void
+}) {
+  const value = useObservation((s) => s.value),
+    adjust = useObservation((s) => s.adjust)
+  const model = studies[id]
+  const reduced = useJourney((s) => s.reduced)
+  const slider = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    slider.current?.focus({ preventScroll: true })
+  }, [id])
+  return (
+    <section className="study" aria-labelledby="study-title">
+      <div className="study-top">
+        <span className="eyebrow mono">
+          <Icon name={symbols[id]} size={15} />
+          Field study
+        </span>
+        <button
+          aria-label="Close study"
+          className="round-button"
+          onClick={onClose}
+        >
+          <Icon name="close" size={15} />
+        </button>
+      </div>
+      <h2 id="study-title">{model.title}</h2>
+      <p>{instructions[id]}</p>
+      {id === 'wind-and-swell' ? (
+        <WaveTrace wind={value} still={reduced || still} />
+      ) : id === 'weather-layer' ? (
+        <Sounding height={value} />
+      ) : (
+        <Spectrum depth={value} />
+      )}
+      <label className="probe-label" htmlFor="probe">
+        {model.label}
+        <strong>
+          {value.toLocaleString('en-US')} {model.unit}
+        </strong>
+      </label>
+      <input
+        ref={slider}
+        id="probe"
+        className="probe"
+        type="range"
+        min={model.min}
+        max={model.max}
+        step={model.step}
+        value={value}
+        aria-valuetext={value + ' ' + model.unit}
+        onChange={(e) => adjust(e.currentTarget.valueAsNumber)}
+      />
+      <button className="study-source" onClick={onSource}>
+        <Icon name="book" size={14} />
+        Journal &amp; source
+      </button>
+    </section>
+  )
+}
+
+export function ProbeProjection({ id }: { id: StudyId }) {
+  const value = useObservation((s) => s.value)
+  if (id === 'wind-and-swell') return null
+  if (id === 'fading-light')
+    return (
+      <div aria-hidden="true" className="optical-probe">
+        <span>{value} m light path</span>
+      </div>
+    )
+  const air = sampleAir(value)
+  return (
+    <div aria-hidden="true" className="sky-probe">
+      <div className="sky-deck">
+        <span>Cloud deck</span>
+      </div>
+      {value < 2850 && <span className="sky-top">3,000 m</span>}
+      {value > 150 && <span className="sky-base">Sea level</span>}
+      <div className="probe-pin" style={{ bottom: value / 30 + '%' }}>
+        <b />
+        {air.altitudeMeters.toLocaleString('en-US')} m
+      </div>
+    </div>
+  )
+}

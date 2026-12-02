@@ -15,18 +15,21 @@ import { opticalFrame } from './optics'
 
 const swimVertex = `
 attribute vec4 school;
-uniform float time, aspect;
+uniform float time, aspect, approach;
 varying vec2 fin;
 varying float distanceTint;
 void main(){
  fin=uv;
  float group=step(.65,school.z);
- float cycle=time*(.095+.015*group)+group*3.2;
+ float lead=time*(.095+.015*group)+group*3.2;
+ float cycle=lead+.32*school.x+.15*sin(lead*.73+school.w);
  vec2 center=vec2(.58+.18*sin(cycle),.58+.045*sin(cycle*.8+group));
  center+=vec2(school.x*.22,school.y*.092+school.x*.026);
- center.y+=.0035*sin(time*.8+school.w);
+ center.y+=.0075*sin(time*.58+school.w)+.008*sin(cycle*2.1+school.y);
+ center+=(1.-approach)*vec2(.08,-.09)*(school.z+.3);
+ center.x+=sin(time*.17+school.y)*.006*(1.+school.z);
  float turn=cos(cycle);
- float breadth=.011+.013*school.z;
+ float breadth=(.011+.013*school.z)*(.79+.21*approach);
  float side=turn<0.?-1.:1.;
  float beat=sin(time*(5.5+school.z)+school.w);
  vec2 fish=vec2(position.x*breadth*side*mix(.28,1.,abs(turn)),position.y*breadth*.46*1.777);
@@ -93,6 +96,7 @@ export function FishSchool({ dense }: { dense: boolean }) {
       skin: { value: skin },
       time: { value: 0 },
       aspect: { value: 1 },
+      approach: { value: 0 },
       visibility: { value: 0 },
     }),
     [skin],
@@ -108,6 +112,7 @@ export function FishSchool({ dense }: { dense: boolean }) {
     uniforms.visibility.value = opticalFrame(
       useJourney.getState().position,
     ).reef
+    uniforms.approach.value = uniforms.visibility.value
   })
   useEffect(() => () => geometry.dispose(), [geometry])
   if (!skin) return null

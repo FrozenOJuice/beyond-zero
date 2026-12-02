@@ -8,10 +8,22 @@ import {
   useRef,
   useState,
 } from 'react'
-import { SRGBColorSpace, Texture, ShaderMaterial } from 'three'
+import {
+  SRGBColorSpace,
+  Texture,
+  ShaderMaterial,
+  TextureLoader,
+  Vector2,
+  Vector3,
+} from 'three'
 import { useJourney } from '../journey/store'
 import { sampleJourney } from '../journey/model'
 import { opticalFrame } from './optics'
+import { WaterColumn } from './WaterColumn'
+import { cameraDrift } from './camera'
+import { cloudNoise } from './cloudNoise'
+import { useObservation } from '../discovery/observation'
+import { sampleLight, sampleWind } from '../discovery/studies'
 import { FishSchool } from './FishSchool'
 import vertex from './shaders/landscape.vert?raw'
 import fragment from './shaders/landscape.frag?raw'
@@ -29,6 +41,8 @@ function textureFrom(image: HTMLImageElement) {
 }
 function Landscape({ sea, destination, onUnavailable }: SceneProps) {
   const gl = useThree((s) => s.gl)
+  const pointer = useRef(new Vector2())
+  const look = useRef(new Vector2())
   const readiness = useRef(0)
   const material = useRef<ShaderMaterial>(null)
   const uniforms = useMemo(
@@ -39,11 +53,19 @@ function Landscape({ sea, destination, onUnavailable }: SceneProps) {
       otherAspect: { value: 1 },
       aspect: { value: 1 },
       time: { value: 0 },
+      relief: { value: null as Texture | null },
+      reliefReady: { value: 0 },
+      vapor: { value: null as Texture | null },
+      eye: { value: new Vector2() },
+      roll: { value: 0 },
+      wind: { value: 0.34 },
+      sounding: { value: -1 },
+      spectrum: { value: new Vector3(1, 1, 1) },
+      lightProbe: { value: 0 },
       depthMeters: { value: 0 },
       travel: { value: 0 },
       waterline: { value: 0 },
       cloud: { value: 0 },
-      mist: { value: 0 },
       reef: { value: 0 },
       otherReady: { value: 0 },
     }),
@@ -61,6 +83,54 @@ function Landscape({ sea, destination, onUnavailable }: SceneProps) {
     canvas.addEventListener('webglcontextlost', lost)
     return () => canvas.removeEventListener('webglcontextlost', lost)
   }, [gl, onUnavailable])
+  useEffect(() => {
+    const view = gl.domElement.closest('.viewport')
+    if (!view) return
+    const move = (event: Event) => {
+      const e = event as PointerEvent
+      if (e.pointerType !== 'mouse') return
+      const box = view.getBoundingClientRect()
+      pointer.current.set(
+        (e.clientX - box.left) / box.width - 0.5,
+        0.5 - (e.clientY - box.top) / box.height,
+      )
+    }
+    const reset = () => {
+      pointer.current.set(0, 0)
+    }
+    view.addEventListener('pointermove', move)
+    view.addEventListener('pointerleave', reset)
+    return () => {
+      view.removeEventListener('pointermove', move)
+      view.removeEventListener('pointerleave', reset)
+    }
+  }, [gl])
+  useLayoutEffect(() => {
+    const texture = cloudNoise()
+    uniforms.vapor.value = texture
+    return () => texture.dispose()
+  }, [uniforms])
+  useEffect(() => {
+    uniforms.reliefReady.value = 0
+    if (!destination) return
+    let current = true
+    const source = useJourney.getState().position < 0 ? 'reef' : 'cloud'
+    const texture = new TextureLoader().load(
+      '/media/' + source + '-depth.webp',
+      (map) => {
+        if (current) {
+          uniforms.relief.value = map
+          uniforms.reliefReady.value = 1
+        }
+      },
+    )
+    return () => {
+      current = false
+      uniforms.reliefReady.value = 0
+      uniforms.relief.value = null
+      texture.dispose()
+    }
+  }, [destination, uniforms])
   useLayoutEffect(() => {
     const texture = textureFrom(sea)
     uniforms.seaPlate.value = texture
@@ -86,6 +156,26 @@ function Landscape({ sea, destination, onUnavailable }: SceneProps) {
       : 0
     uniforms.otherReady.value = readiness.current
     uniforms.aspect.value = size.width / size.height
+    const drift = cameraDrift(uniforms.time.value, position)
+    look.current.lerp(pointer.current, 1 - Math.exp(-dt * 3))
+    uniforms.eye.value.set(
+      drift.x + 0.023 * look.current.x,
+      drift.y + 0.013 * look.current.y,
+    )
+    uniforms.roll.value = drift.roll
+    const obs = useObservation.getState()
+    uniforms.wind.value =
+      obs.id === 'wind-and-swell' ? sampleWind(obs.value).chopStrength : 0.34
+    uniforms.sounding.value = obs.id === 'weather-layer' ? obs.value / 3000 : -1
+    uniforms.lightProbe.value = obs.id === 'fading-light' ? 1 : 0
+    if (obs.id === 'fading-light') {
+      const { bands } = sampleLight(obs.value)
+      uniforms.spectrum.value.set(
+        bands[0]!.transmission,
+        bands[1]!.transmission,
+        bands[2]!.transmission,
+      )
+    }
     uniforms.travel.value = position
     uniforms.depthMeters.value = Math.max(
       0,
@@ -93,7 +183,6 @@ function Landscape({ sea, destination, onUnavailable }: SceneProps) {
     )
     uniforms.waterline.value = optics.waterline
     uniforms.cloud.value = optics.cloud
-    uniforms.mist.value = optics.mist
     uniforms.reef.value = optics.reef
   })
   return (
@@ -112,33 +201,47 @@ function Landscape({ sea, destination, onUnavailable }: SceneProps) {
 }
 function Scene(props: SceneProps) {
   const [quality, setQuality] = useState(() =>
-    window.innerWidth < 750 || window.devicePixelRatio > 1.5 ? 1 : 2,
+    window.innerWidth < 750 || window.devicePixelRatio > 1.5 ? 2 : 3,
   )
   const diving = useJourney((s) => s.position < 0)
   return (
     <Canvas
       className="webgl"
       dpr={
-        quality === 2
+        quality === 3
           ? Math.min(window.devicePixelRatio, 1.35)
-          : quality === 1
-            ? 1
-            : 0.72
+          : [0.44, 0.7, 1][quality]!
       }
       gl={{ alpha: true, antialias: false, powerPreference: 'low-power' }}
+      onCreated={({ gl }) => {
+        // CPU rasterizers can take seconds on the first full-size optical frame.
+        const context = gl.getContext()
+        const info = context.getExtension('WEBGL_debug_renderer_info')
+        if (
+          info &&
+          /swiftshader|llvmpipe|software rasterizer/i.test(
+            String(context.getParameter(info.UNMASKED_RENDERER_WEBGL)),
+          )
+        )
+          setQuality(0)
+      }}
       fallback={null}
     >
       <PerformanceMonitor
         ms={600}
-        iterations={5}
-        bounds={() => [23, 50]}
+        iterations={quality === 0 ? 9 : 5}
+        bounds={() => [quality === 0 ? 13 : 23, 50]}
         onDecline={() =>
           quality === 0 ? props.onUnavailable() : setQuality(quality - 1)
         }
-        onFallback={() => setQuality(0)}
       />
       <Landscape {...props} />
-      {diving && props.destination && <FishSchool dense={quality > 0} />}
+      {diving && props.destination && (
+        <>
+          <FishSchool dense={quality >= 2} />
+          <WaterColumn dense={quality >= 2} />
+        </>
+      )}
     </Canvas>
   )
 }

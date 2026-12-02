@@ -14,6 +14,8 @@ The animated school represents blue-green chromis (_Chromis viridis_). These fis
 
 Sources reviewed December 2, 2026. All scene images are generated scientific illustrations. See the [artwork and license register](artwork.md).
 
+The three interactive probes have separate measurement models. Constants, units, primary sources and the limits of each model are recorded in the [field study reference](studies.md).
+
 ## Extending the evidence
 
 Record the primary institution or research paper, URL, review date, units, reference frame, and uncertainty or natural variability with each new claim. Distinguish an authored camera position from a measured boundary. Include a readable citation in each field note and retain its stable journal ID across editorial updates.

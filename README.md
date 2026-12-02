@@ -1,6 +1,6 @@
 # Beyond Zero
 
-A browser-based vertical science documentary. Each visit opens at mean sea level. Phase 2 follows a sunrise from rolling ocean swells to a marine cloud deck at +3,000 m or a sunlit tropical reef at −12 m. Three original scene illustrations, custom optical shaders and a swimming chromis school share one reversible journey.
+A browser-based vertical science documentary. Each visit opens at mean sea level. Follow a sunrise from the ocean surface to a marine cloud deck at +3,000 m or a tropical reef at −12 m. Along the way, adjust the local wind, sound the atmosphere and measure how light attenuates underwater.
 
 ## Local review
 
@@ -15,8 +15,11 @@ Open the local URL Vite prints, usually [localhost on port 5173](http://localhos
 
 1. Watch the sunrise reflection move across the swell. Use **Ascend** to pass through haze and reach the cloud deck. Press **↓** twice to travel back through the surface and into the ocean. **Home** returns to zero.
 2. Try scrolling over the scene for intermediate positions. A downward wheel or an upward touch swipe descends. Reverse direction during a transition and watch the waterline recede across the lens. At the reef, look for passing fish and moving caustics across the coral.
-3. Open **Field note**, follow its scientific citation, then reopen the collected observation from **Field journal**. Reloading begins at the surface and preserves the journal in the current browser.
-4. Use **Journey profile** for direct travel. The quality control in the footer offers low-power rendering. Enabling reduced motion in the OS makes travel immediate. Sound starts with an explicit click.
+3. Select **Trace the swell**, **Sample the clouds** or **Follow the light** at its destination. Drag or tap the slider, or use the arrow keys, Home and End while it has focus. Compare the instrument with the scene. **Journal & source** opens the cited note. Revisit the study from the field journal after a reload.
+4. Open **Journey map** for direct travel to any of the three viewpoints. On a wide screen, the map beside the scene is interactive too. Use the eye icon for an unobstructed view. Tap the scene or press Escape to restore the interface.
+5. Let an introduction fade, then use **Show environment details** to bring it back. The settings button at the right of the toolbar can keep introductions visible or enable low power. OS reduced motion also provides still compositions and immediate navigation.
+
+[View screenshots, short recordings and performance observations](docs/visual-review.md).
 
 ## Verification
 
@@ -39,7 +42,7 @@ Vercel can import this repository as a Vite project. The checked-in configuratio
 ## Project guide
 
 - [Architecture and extension points](docs/architecture.md)
-- [Desktop and mobile screenshot review](docs/visual-review.md)
+- [Desktop and mobile visual review](docs/visual-review.md)
 - [Artwork and licenses](docs/artwork.md)
 - [Visual and interaction standards](docs/visual-standards.md)
 - [Scientific evidence and asset provenance](docs/science.md)

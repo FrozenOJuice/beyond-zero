@@ -4,7 +4,18 @@ export default defineConfig({
   fullyParallel: true,
   // Each animated scene owns a WebGL context. Isolate GPU timing across projects.
   workers: 1,
-  use: { baseURL: 'http://127.0.0.1:4173', trace: 'retain-on-failure' },
+  use: {
+    baseURL: 'http://127.0.0.1:4173',
+    trace: 'retain-on-failure',
+    // Exercise the same Mac graphics path as the captures. CI on other platforms
+    // keeps Chromium's platform default, including software WebGL.
+    launchOptions: {
+      args:
+        process.platform === 'darwin'
+          ? ['--enable-gpu', '--use-angle=metal']
+          : [],
+    },
+  },
   projects: [
     {
       name: 'desktop',

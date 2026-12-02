@@ -11,6 +11,8 @@ interface JourneyState {
   move: (distance: number) => void
   setReduced: (value: boolean) => void
 }
+// Navigation follows elapsed time even when a slow compositor drops frames.
+gsap.ticker.lagSmoothing(0)
 let transition: gsap.core.Tween | undefined
 export const useJourney = create<JourneyState>((set, get) => ({
   position: 0,

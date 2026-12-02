@@ -1,6 +1,6 @@
 # Working on Beyond Zero
 
-Read [architecture](docs/architecture.md) before changing travel, persistence or rendering, [visual standards](docs/visual-standards.md) before changing the interface, and [scientific sourcing](docs/science.md) before changing measurements or discoveries. The [roadmap](docs/roadmap.md) defines the phase scope. Record new visual assets in the [artwork register](docs/artwork.md) and use the [visual review](docs/visual-review.md) when inspecting scene changes.
+Read [architecture](docs/architecture.md) before changing travel, persistence or rendering, [visual standards](docs/visual-standards.md) before changing the interface, and [scientific sourcing](docs/science.md) before changing measurements or discoveries. The [roadmap](docs/roadmap.md) defines the phase scope. Record new visual assets in the [artwork register](docs/artwork.md) and use the [visual review](docs/visual-review.md) when inspecting scene changes. Consult the [field study models](docs/studies.md) for probe units and assumptions and the [depth guides](docs/depth-assets.md) for plate registration.
 
 Maintain a static React/Vite application with strict TypeScript. Keep physical measurements, compressed travel anchors and camera coordinates independent. Preserve a reversible route through the zero anchor. Extend the environment registry and discovery catalog independently. Preserve published discovery IDs for existing local journals.
 
