@@ -1,8 +1,8 @@
 import { useEffect, type RefObject } from 'react'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { Observer } from 'gsap/Observer'
 import gsap from 'gsap'
 import { useJourney } from './store'
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(Observer)
 
 export function useNavigation(
   view: RefObject<HTMLElement | null>,
@@ -17,7 +17,7 @@ export function useNavigation(
   }, [])
   useEffect(() => {
     if (paused || !view.current) return
-    const input = ScrollTrigger.observe({
+    const input = Observer.create({
       target: view.current,
       type: 'wheel,touch',
       preventDefault: true,

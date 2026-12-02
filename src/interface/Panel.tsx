@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { Icon } from './Icons'
 export function Panel({
   title,
@@ -12,10 +12,15 @@ export function Panel({
   children: ReactNode
 }) {
   const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = ref.current!
+    const opener = document.activeElement
     dialog.showModal()
-    return () => dialog.close()
+    return () => {
+      dialog.close()
+      if (opener instanceof HTMLElement && opener.isConnected)
+        opener.focus({ preventScroll: true })
+    }
   }, [])
   useEffect(() => {
     const dialog = ref.current!
@@ -42,7 +47,6 @@ export function Panel({
             {title}
           </h2>
           <button
-            autoFocus
             className="round-button"
             aria-label="Close panel"
             onClick={onClose}

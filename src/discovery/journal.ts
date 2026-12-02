@@ -1,6 +1,10 @@
-import { z } from 'zod'
+import { z } from 'zod/mini'
 
-const recordSchema = z.object({ version: z.literal(1), id: z.string().min(1) })
+z.config({ jitless: true })
+const recordSchema = z.object({
+  version: z.literal(1),
+  id: z.string().check(z.minLength(1)),
+})
 let connection: Promise<IDBDatabase> | undefined
 function database() {
   if (connection) return connection

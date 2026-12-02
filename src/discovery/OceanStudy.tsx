@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Icon } from '../interface/Icons'
 import { useObservation } from './observation'
-import { studies } from './studies'
+import { studies, type OceanStudyId } from './studies'
 import {
   sampleMigration,
   sampleOcean,
@@ -12,12 +12,6 @@ import {
   CHALLENGER_DEPTH_METERS,
 } from './oceanModels'
 
-export type OceanStudyId =
-  'night-migration' | 'living-light' | 'whale-fall' | 'trench-pressure'
-export const isOceanStudy = (id: string): id is OceanStudyId =>
-  ['night-migration', 'living-light', 'whale-fall', 'trench-pressure'].includes(
-    id,
-  )
 const number = (value: number) => Math.round(value).toLocaleString('en-US')
 const timeLabel = (v: number) =>
   String(Math.floor(v) % 24).padStart(2, '0') + ':' + (v % 1 ? '30' : '00')

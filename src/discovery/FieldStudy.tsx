@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { isSpaceStudy } from './spaceStudies'
-import { isOceanStudy } from './OceanStudy'
 import { Icon } from '../interface/Icons'
 import { useJourney } from '../journey/store'
 import {
   studies,
+  isOceanStudy,
   sampleWind,
   sampleAir,
   sampleLight,

@@ -1,5 +1,5 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { PerformanceMonitor } from '@react-three/drei'
+import { PerformanceMonitor } from '@react-three/drei/core/PerformanceMonitor.js'
 import {
   memo,
   useEffect,
@@ -270,6 +270,9 @@ function Scene(props: SceneProps) {
       }
       gl={{ alpha: true, antialias: false, powerPreference: 'low-power' }}
       onCreated={({ gl }) => {
+        // Synchronous program diagnostics stall a cold pass on Metal. Development
+        // retains compiler diagnostics; production tests sample the drawn pixels.
+        gl.debug.checkShaderErrors = import.meta.env.DEV
         // CPU rasterizers can take seconds on the first full-size optical frame.
         const context = gl.getContext()
         const info = context.getExtension('WEBGL_debug_renderer_info')

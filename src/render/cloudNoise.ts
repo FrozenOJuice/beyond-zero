@@ -1,8 +1,9 @@
 import { DataTexture, RedFormat, RepeatWrapping, LinearFilter } from 'three'
 // Periodic, deterministic density field. Shared by all cloud samples in one draw.
-export function cloudNoise() {
-  const size = 128,
-    data = new Uint8Array(size * size)
+const size = 128
+let density: Uint8Array<ArrayBuffer> | undefined
+function sampleDensity() {
+  const data = new Uint8Array(size * size)
   const lattice = (x: number, y: number, grid: number) => {
     const v =
       Math.sin((x % grid) * 127.1 + (y % grid) * 311.7 + 19.3) * 43758.5453
@@ -30,7 +31,12 @@ export function cloudNoise() {
             0.14 * sample(x, y, 16) +
             0.06 * sample(x, y, 32)),
       )
-  const texture = new DataTexture(data, size, size, RedFormat)
+  return data
+}
+export function cloudNoise() {
+  // Only the 16 KiB scalar field survives travel. Each pass owns its GPU texture.
+  density ??= sampleDensity()
+  const texture = new DataTexture(density, size, size, RedFormat)
   texture.wrapS = texture.wrapT = RepeatWrapping
   texture.minFilter = texture.magFilter = LinearFilter
   texture.needsUpdate = true

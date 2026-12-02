@@ -17,7 +17,9 @@ let transition: gsap.core.Tween | undefined
 export const useJourney = create<JourneyState>((set, get) => ({
   position: 0,
   target: 0,
-  reduced: false,
+  reduced:
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   go(destination, duration) {
     if (!Number.isFinite(destination)) return
     const target = clampTravel(destination)

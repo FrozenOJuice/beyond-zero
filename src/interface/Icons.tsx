@@ -12,6 +12,11 @@ const symbols = {
       <circle cx="12" cy="12" r="2.6" />
     </>
   ),
+  lamp: (
+    <>
+      <path d="m3 16 6-6 5 5-6 6zM9 10l2-4 7 7-4 2M16 3l-1 4m6-1-3 3m4 1-3 1" />
+    </>
+  ),
   info: (
     <>
       <circle cx="12" cy="12" r="9" />

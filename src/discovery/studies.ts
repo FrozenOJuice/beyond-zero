@@ -169,3 +169,10 @@ export function sampleLight(input: number) {
     })),
   }
 }
+
+export type OceanStudyId =
+  'night-migration' | 'living-light' | 'whale-fall' | 'trench-pressure'
+export const isOceanStudy = (id: string): id is OceanStudyId =>
+  ['night-migration', 'living-light', 'whale-fall', 'trench-pressure'].includes(
+    id,
+  )

@@ -725,18 +725,6 @@ header button {
 .journey-map {
   color: #edf0e9;
 }
-.map-compact {
-  position: absolute;
-  right: var(--gutter);
-  top: 44%;
-  transform: translateY(-50%);
-  text-align: left;
-  width: 134px;
-  text-shadow: 0 1px 6px #0b1721;
-  background: linear-gradient(90deg, #102029b8, #14232b86);
-  border-radius: 4px;
-  padding: 10px 8px;
-}
 .map-label {
   font-size: 0.67rem;
   letter-spacing: 0.12em;
@@ -751,12 +739,17 @@ header button {
   margin: 0 0 0 7px;
   border-left: 1px solid #e0e5db89;
 }
-.map-stop {
+.map-row {
   position: absolute;
   left: 0;
   width: 100%;
-  gap: 10px;
+  display: flex;
+  align-items: center;
   transform: translateY(-50%);
+}
+.map-stop {
+  gap: 10px;
+  flex: 1;
   white-space: nowrap;
   min-height: 40px;
   text-align: left;
@@ -804,7 +797,8 @@ header button {
   gap: 20px;
 }
 .map-expanded .map-meter {
-  margin-left: auto;
+  text-align: right;
+  padding-left: 6px;
   font:
     0.78rem 'IBM Plex Mono',
     monospace;
@@ -969,10 +963,6 @@ header button {
   color: #e6ceaa;
 }
 @media (max-width: 800px) {
-  .map-compact {
-    right: 20px;
-    width: 108px;
-  }
   .point {
     left: 61%;
   }
@@ -980,9 +970,6 @@ header button {
 @media (max-width: 640px) {
   .observatory {
     grid-template-rows: minmax(410px, 1fr) auto;
-  }
-  .map-compact {
-    display: none;
   }
   .instruments {
     grid-template-columns: 1fr auto auto;
@@ -1105,9 +1092,6 @@ header button {
   .study-top .eyebrow {
     display: none;
   }
-  .map-compact {
-    top: 54%;
-  }
   .narrative {
     margin-bottom: 20px;
   }
@@ -1201,11 +1185,6 @@ header button {
   top: 50%;
   transform: translateY(-50%);
 }
-.map-compact .map-scroll {
-  max-height: min(44svh, 420px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
 
 @media (max-width: 640px) and (max-height: 650px) {
   .point-wind-and-swell {
@@ -1250,9 +1229,6 @@ header button {
     overflow-y: auto;
     overscroll-behavior: contain;
     touch-action: pan-y;
-  }
-  .map-compact {
-    display: none;
   }
 }
 
@@ -1349,15 +1325,9 @@ header button {
 .survey-lamp[aria-pressed='true'] {
   border-color: var(--gold);
 }
-.map-compact {
-  width: 150px;
-}
 .map-stop .map-name {
   white-space: normal;
   line-height: 1.1;
-}
-.map-compact .map-label {
-  min-height: 24px;
 }
 .map-label span {
   color: var(--gold);
@@ -1941,7 +1911,7 @@ header button {
   display: block;
   color: #bcc8c8;
   font:
-    0.63rem 'DM Sans',
+    0.75rem 'DM Sans',
     sans-serif;
   text-align: right;
   margin-top: 2px;
@@ -2335,18 +2305,8 @@ dialog:has(.journal-leaf) .panel-heading {
 
 /* Leave the main sightline clear. The full map is always in the instrument strip. */
 @media (min-width: 641px) and (max-width: 1050px) {
-  .map-compact {
-    display: none;
-  }
   .narrative {
     max-width: min(76%, 660px);
-  }
-}
-@media (min-width: 1051px) {
-  .map-compact {
-    top: 29%;
-    right: max(22px, calc(var(--gutter) * 0.65));
-    background: linear-gradient(110deg, #0b171db8, #15222963);
   }
 }
 .header-actions {
@@ -2427,4 +2387,96 @@ button:active:not(:disabled) {
   .travel-buttons button {
     transition: none;
   }
+}
+
+/* The portable survey lamp belongs to the observer. Keep its switch
+   distinct from the naturally luminous lure in the water column. */
+.midnight-lamp {
+  min-height: 44px;
+  min-width: 170px;
+  padding-inline: 14px;
+  font-size: 0.9rem;
+  color: #fff1da;
+  background: #172329;
+  border: 1px solid #b69872;
+  margin: 0 0 8px;
+}
+.midnight-lamp svg,
+.midnight-lamp b {
+  color: #f5c88f;
+}
+.midnight-lamp[aria-pressed='true'] {
+  background: #41382e;
+}
+@media (min-width: 900px) and (min-height: 600px) {
+  .observatory[data-environment='hadal'] .narrative {
+    margin-bottom: clamp(28px, 3.8svh, 62px);
+    max-width: 46%;
+  }
+  .observatory[data-environment='hadal'] h1 {
+    font-size: clamp(4.1rem, 6.8vw, 8rem);
+  }
+  .observatory[data-environment='moon'] .narrative {
+    margin-left: calc(var(--gutter) * 1.35);
+  }
+}
+@media (max-width: 640px) {
+  .water-heading,
+  .instrument-caption,
+  .eyebrow,
+  .terminal-sounding {
+    font-size: 0.73rem;
+  }
+  .image-credit {
+    font-size: 0.72rem;
+    min-height: 24px;
+  }
+  .point-name {
+    font-size: 0.81rem;
+  }
+}
+
+@media (orientation: portrait) and (max-height: 700px) {
+  .viewport:has(.arrival) {
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: stretch;
+  }
+  .viewport:has(.arrival) .point {
+    position: relative;
+    inset: auto;
+    transform: none;
+    align-self: flex-end;
+    margin: 0 var(--gutter) 2px;
+  }
+  .viewport:has(.arrival) .narrative {
+    order: 1;
+    margin-top: 0;
+    max-width: calc(100% - 2 * var(--gutter));
+  }
+  .viewport:has(.arrival) h1 {
+    font-size: clamp(2.5rem, 10vw, 3.45rem);
+    margin-block: 6px;
+  }
+}
+
+/* A feathered backing follows the copy across bright coral, clouds and Webb imagery. */
+.narrative {
+  position: relative;
+  isolation: isolate;
+}
+.narrative::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -52px -68px -48px calc(-1 * var(--gutter) - 16px);
+  background: linear-gradient(90deg, #07131bc2 calc(100% - 76px), transparent);
+  mask-image: linear-gradient(
+    180deg,
+    transparent,
+    #000 50px,
+    #000 calc(100% - 48px),
+    transparent
+  );
 }

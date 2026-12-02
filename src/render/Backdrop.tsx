@@ -2,7 +2,6 @@ import {
   lazy,
   Suspense,
   Component,
-  useCallback,
   useEffect,
   useState,
   type ReactNode,
@@ -29,18 +28,27 @@ import { oceanStops, reefDeparture, stationVisibility } from './deepWater'
 import { MigrationSchool } from './MigrationSchool'
 import { opticalFrame } from './optics'
 
-const Landscape = lazy(() => import('./Scene'))
+import { retryImage } from './retryImage'
+
+class SceneDownloadError extends Error {}
+const Landscape = lazy(() =>
+  import('./Scene').catch((cause: unknown) => {
+    throw new SceneDownloadError('The live renderer could not load', { cause })
+  }),
+)
 const surface = environments.find((e) => e.anchor === 0)!
 class SceneBoundary extends Component<
-  { children: ReactNode; onFailure: () => void },
+  { children: ReactNode; onFailure: (reason: 'download' | 'context') => void },
   { failed: boolean }
 > {
   state = { failed: false }
   static getDerivedStateFromError() {
     return { failed: true }
   }
-  componentDidCatch() {
-    this.props.onFailure()
+  componentDidCatch(error: Error) {
+    this.props.onFailure(
+      error instanceof SceneDownloadError ? 'download' : 'context',
+    )
   }
   render() {
     return this.state.failed ? null : this.props.children
@@ -48,6 +56,7 @@ class SceneBoundary extends Component<
 }
 export function Backdrop({
   lowPower,
+  onUnavailable,
   web,
   sight,
   lamp,
@@ -55,6 +64,7 @@ export function Backdrop({
   sight: Sightline
   web: boolean
   lowPower: boolean
+  onUnavailable: (reason?: 'download' | 'context') => void
   lamp: boolean
 }) {
   const position = useJourney((s) => s.position)
@@ -101,8 +111,6 @@ export function Backdrop({
             : '/media/abyss-enrichment.webp',
         )
       : undefined
-  const [lost, setLost] = useState(false)
-  const stopEffects = useCallback(() => setLost(true), [])
   const destination =
     next && loaded?.getAttribute('src') === next.image ? loaded : null
   const edge = (1 - waterline) * 100
@@ -111,12 +119,14 @@ export function Backdrop({
       <img
         className="scene-plate"
         alt=""
+        ref={retryImage}
         src={surface.image}
         style={{ objectPosition: '68% center' }}
         onLoad={(e) => setSea(e.currentTarget)}
       />
       {next && (
         <img
+          ref={retryImage}
           key={next.id}
           className="scene-plate"
           alt=""
@@ -200,7 +210,7 @@ export function Backdrop({
           style={{ opacity: skyDarkness(position, web) }}
         />
       )}
-      {(lowPower || reduced || lost) &&
+      {(lowPower || reduced) &&
         structures.map((kind) => {
           const strength = structureWeight(kind, position, web)
           return strength > 0 ? (
@@ -232,8 +242,8 @@ export function Backdrop({
           />
         )
       })}
-      {sea && !lost && !lowPower && !reduced && (
-        <SceneBoundary onFailure={stopEffects}>
+      {sea && !lowPower && !reduced && (
+        <SceneBoundary onFailure={onUnavailable}>
           <Suspense fallback={null}>
             <Landscape
               sight={sight}
@@ -248,17 +258,14 @@ export function Backdrop({
               plates={plates}
               abyssStage={abyssStage}
               lamp={lamp}
-              onUnavailable={stopEffects}
+              onUnavailable={onUnavailable}
             />
           </Suspense>
         </SceneBoundary>
       )}
 
       {Math.abs(position + 2) < 0.92 && (
-        <MigrationSchool
-          position={position}
-          still={lowPower || lost || reduced}
-        />
+        <MigrationSchool position={position} still={lowPower || reduced} />
       )}
       <div className="scene-shade" />
     </div>

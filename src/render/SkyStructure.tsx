@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import {
   AdditiveBlending,
   BufferGeometry,
-  Float32BufferAttribute,
+  BufferAttribute,
   ShaderMaterial,
 } from 'three'
 import { useJourney } from '../journey/store'
@@ -46,9 +46,9 @@ export function SkyStructure({
   const geometry = useMemo(() => {
     const data = makeStructure(kind, dense),
       g = new BufferGeometry()
-    g.setAttribute('position', new Float32BufferAttribute(data.positions, 3))
-    g.setAttribute('color', new Float32BufferAttribute(data.colors, 3))
-    g.setAttribute('diameter', new Float32BufferAttribute(data.diameters, 1))
+    g.setAttribute('position', new BufferAttribute(data.positions, 3))
+    g.setAttribute('color', new BufferAttribute(data.colors, 3))
+    g.setAttribute('diameter', new BufferAttribute(data.diameters, 1))
     return g
   }, [kind, dense])
   const u = useMemo(

@@ -21,6 +21,17 @@ export function OceanReadout({
       className={'water-readout' + (study ? ' sampling' : '')}
       aria-label="Modeled ocean conditions"
     >
+      {midnight && (
+        <button
+          className="survey-lamp midnight-lamp"
+          onClick={onLamp}
+          title="Illuminate the animal with a survey lamp"
+          aria-pressed={lamp}
+        >
+          <Icon name="lamp" size={18} />
+          Observation light <b>{lamp ? 'on' : 'off'}</b>
+        </button>
+      )}
       {!study && (
         <details className="water-conditions">
           <summary className="water-heading">
@@ -40,12 +51,6 @@ export function OceanReadout({
               : 'Illustrative reconstruction'}
           </small>
         </details>
-      )}
-      {midnight && (
-        <button className="survey-lamp" onClick={onLamp} aria-pressed={lamp}>
-          <Icon name="view" size={15} />
-          Observation light <b>{lamp ? 'on' : 'off'}</b>
-        </button>
       )}
     </aside>
   )

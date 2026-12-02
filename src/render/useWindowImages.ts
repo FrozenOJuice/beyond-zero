@@ -1,9 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 
+import { retryImage } from './retryImage'
+
+interface LoadingPlate {
+  image: HTMLImageElement
+  release: () => void
+}
+
 // The key is the ordered URL set. Scrolling within the same window does not
 // restart loads. Leaving a window detaches pending callbacks and releases images.
 export function useWindowImages(key: string) {
-  const pool = useRef(new Map<string, HTMLImageElement>())
+  const pool = useRef(new Map<string, LoadingPlate>())
   const [ready, setReady] = useState<ReadonlyMap<string, HTMLImageElement>>(
     new Map(),
   )
@@ -12,17 +19,30 @@ export function useWindowImages(key: string) {
     const wanted = key ? key.split('|') : []
     const publish = () =>
       setReady(
-        new Map([...images].filter(([, i]) => i.complete && i.naturalWidth)),
+        new Map(
+          [...images]
+            .filter(
+              ([, plate]) => plate.image.complete && plate.image.naturalWidth,
+            )
+            .map(([url, plate]) => [url, plate.image]),
+        ),
       )
-    for (const [url, image] of images)
+    for (const [url, plate] of images)
       if (!wanted.includes(url)) {
-        image.onload = null
+        plate.release()
         images.delete(url)
       }
     for (const url of wanted)
       if (!images.has(url)) {
         const image = new Image()
-        images.set(url, image)
+        const cancelRetry = retryImage(image)
+        images.set(url, {
+          image,
+          release: () => {
+            cancelRetry?.()
+            image.onload = null
+          },
+        })
         image.onload = publish
         image.src = url
       }
@@ -31,7 +51,7 @@ export function useWindowImages(key: string) {
   useEffect(() => {
     const images = pool.current
     return () => {
-      for (const img of images.values()) img.onload = null
+      for (const plate of images.values()) plate.release()
       images.clear()
     }
   }, [])

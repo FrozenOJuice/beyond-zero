@@ -48,6 +48,11 @@ void main() {
     float bank=d*(.10+.12*d);
     uv.x-=bank*(.12+.68*relief);
     uv.y+=bank*(uv.x-.45)*.25;
+    // At the floor, lower the lens toward the sediment. The near shelf
+    // moves below the distant ridge as the camera rounds the escarpment.
+    float settle=1.-smoothstep(.0,.65,d);
+    uv.y+=settle*(.019-.045*pow(1.-uv.y,2.));
+    uv.x+=settle*(uv.x-.58)*.05*relief;
   }
   uv=(uv-center)*(1.-.033+.11*d*relief)+center;
   uv+=relief*(eye+vec2(d*(station>4.5?-.20:.10),d*(station<3.5?.39:.21)));
@@ -78,9 +83,11 @@ void main() {
     float ridge=.76-.62*wall+.10*uv.y-.09*clamp(dot(color,vec3(.25,.65,.10))*3.,0.,1.);
     terrain=smoothstep(ridge-.13,ridge+.13,arrival);
     // Grazing survey light follows the flank down to the final floor sounding.
-    vec2 beam=(uv-vec2(.57+.27*d,.36+.23*d))*vec2(2.6,3.8);
+    vec2 beam=(uv-vec2(.63+.21*d,.30+.29*d))*vec2(3.8,6.0);
     float pool=exp(-dot(beam,beam));
-    color*=mix(vec3(.62,.73,.80),vec3(1.38,1.32,1.16),pool);
+    float distant=smoothstep(.34,.84,uv.y)*(1.-wall*.6);
+    color*=mix(vec3(.49,.61,.70),vec3(1.50,1.41,1.24),pool);
+    color=mix(color,vec3(.002,.006,.010),.35*distant);
   } else if(station>3.5 && d<0.){
     color*=1.-smoothstep(.02,.68,-d)*(.55+.38*smoothstep(.25,.83,uv.x));
   }

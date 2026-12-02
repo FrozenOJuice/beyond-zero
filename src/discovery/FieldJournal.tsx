@@ -104,12 +104,7 @@ export function FieldJournal({
               <span className="journal-kicker">{place.region}</span>
               <h3>{place.title}</h3>
             </div>
-            <button
-              onClick={() => onVisit(place)}
-              aria-label={'Visit ' + place.title}
-            >
-              Visit scene
-            </button>
+            <button onClick={() => onVisit(place)}>Visit {place.title}</button>
           </div>
           {(place.id === 'stellar' || place.id === 'cosmos') && (
             <a

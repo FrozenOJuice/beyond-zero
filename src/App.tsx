@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { useJourney } from './journey/store'
 import { narrationAt } from './environments/narration'
 import { useNavigation } from './journey/useNavigation'
@@ -9,6 +10,8 @@ import {
   FieldNote,
   type JournalMode,
 } from './discovery/FieldJournal'
+import { OceanStudy } from './discovery/OceanStudy'
+import { SpaceStudy } from './discovery/SpaceStudy'
 import { discoveries, type Discovery } from './discovery/catalog'
 import { readJournal, recordDiscovery } from './discovery/journal'
 import { useAmbience } from './audio/useAmbience'
@@ -22,9 +25,8 @@ import {
 } from './discovery/FieldStudy'
 import { studyByEnvironment, type StudyId } from './discovery/studies'
 import { useObservation } from './discovery/observation'
-import { OceanStudy, isOceanStudy } from './discovery/OceanStudy'
+import { isOceanStudy } from './discovery/studies'
 import type { Sightline } from './render/worldFrame'
-import { SpaceStudy } from './discovery/SpaceStudy'
 import { isSpaceStudy } from './discovery/spaceStudies'
 import { SkyReadout } from './interface/SkyReadout'
 import { OceanReadout } from './interface/OceanReadout'
@@ -45,6 +47,15 @@ export default function App() {
   const [saved, setSaved] = useState<string[]>([])
   const [temporary, setTemporary] = useState(false)
   const [lowPower, setLowPower] = useState(false)
+  const [renderFailure, setRenderFailure] = useState<
+    'download' | 'context' | null
+  >(null)
+  const renderLost = renderFailure !== null
+  const stopRenderer = useCallback(
+    (reason: 'download' | 'context' = 'context') => setRenderFailure(reason),
+    [],
+  )
+  const still = lowPower || reduced || renderLost
   const [sight, setSight] = useState<Sightline>('Nebula')
   const inStellarView = useJourney((s) => Math.abs(s.position - 6) < 0.01)
   const alternate = inStellarView && sight !== 'Nebula'
@@ -85,6 +96,9 @@ export default function App() {
           ? 'Space score'
           : 'Ambience silent'
         : 'Sound on'
+  const soundAction = ambience.enabled ? 'Turn sound off' : 'Turn sound on'
+  const showSoundMode =
+    soundLabel === 'Space score' || soundLabel === 'Ambience silent'
   const fieldNote = discoveries.find(
     (entry) => entry.environment === active.id && entry.id !== currentStudy,
   )
@@ -220,11 +234,13 @@ export default function App() {
                 : soundLabel
             }
             aria-description={soundLabel}
-            aria-label={ambience.enabled ? 'Turn sound off' : 'Turn sound on'}
+            aria-label={
+              showSoundMode ? soundLabel + ' · ' + soundAction : soundAction
+            }
             onClick={() => void ambience.toggle()}
           >
             <Icon name="audio" size={19} />
-            <span>{soundLabel}</span>
+            <span>{showSoundMode ? soundLabel : soundAction}</span>
           </button>
           <button
             ref={viewingButton}
@@ -246,7 +262,8 @@ export default function App() {
         aria-label="Interactive environment"
       >
         <Backdrop
-          lowPower={lowPower}
+          lowPower={lowPower || renderLost}
+          onUnavailable={stopRenderer}
           lamp={lamp}
           web={cosmicWeb}
           sight={sight}
@@ -342,21 +359,17 @@ export default function App() {
                   <button
                     className="recall"
                     onClick={() => {
-                      setFaded(false)
-                      setPinned(true)
-                      requestAnimationFrame(() =>
-                        heading.current?.focus({ preventScroll: true }),
-                      )
+                      flushSync(() => {
+                        setFaded(false)
+                        setPinned(true)
+                      })
+                      heading.current?.focus({ preventScroll: true })
                     }}
                   >
                     <Icon name="info" size={16} />
                     Show environment details
                   </button>
                 )}
-                <JourneyMap
-                  onTravel={travel}
-                  onExpand={() => setPanel('atlas')}
-                />
                 {currentStudy && atAnchor && settled && (
                   <ObservationPoint
                     id={currentStudy}
@@ -372,7 +385,7 @@ export default function App() {
                   <SpaceStudy
                     key={study}
                     id={study}
-                    still={lowPower || reduced}
+                    still={still}
                     onClose={closeStudy}
                     onSource={() =>
                       openNote(discoveries.find((n) => n.id === study)!)
@@ -383,7 +396,7 @@ export default function App() {
                     key={study}
                     id={study}
                     onClose={closeStudy}
-                    still={lowPower || reduced}
+                    still={still}
                     onSource={() =>
                       openNote(discoveries.find((n) => n.id === study)!)
                     }
@@ -391,7 +404,7 @@ export default function App() {
                 ) : (
                   <FieldStudy
                     id={study}
-                    still={lowPower}
+                    still={still}
                     onClose={closeStudy}
                     onSource={() =>
                       openNote(discoveries.find((n) => n.id === study)!)
@@ -469,7 +482,7 @@ export default function App() {
               onVisit={(env) => travel(env.anchor)}
             />
           )}
-          {panel === 'atlas' && <JourneyMap expanded onTravel={travel} />}
+          {panel === 'atlas' && <JourneyMap onTravel={travel} />}
           {panel === 'settings' && (
             <>
               <p>
@@ -484,6 +497,19 @@ export default function App() {
                   onChange={(e) => setLowPower(e.target.checked)}
                 />
               </label>
+              {renderLost && !lowPower && !reduced && (
+                <button
+                  className="study-source"
+                  onClick={() => {
+                    if (renderFailure === 'download') window.location.reload()
+                    else setRenderFailure(null)
+                  }}
+                >
+                  {renderFailure === 'download'
+                    ? 'Reload at sea level to download live graphics'
+                    : 'Retry live rendering'}
+                </button>
+              )}
               <label className="setting score-setting">
                 <span>
                   Original space score

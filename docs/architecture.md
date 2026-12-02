@@ -2,7 +2,7 @@
 
 ## Travel coordinates
 
-The Zustand store owns two dimensionless values. `target` accumulates user intent and `position` represents the current rendered position. A new command interrupts the previous GSAP tween and starts from the current position. Wheel and touch use small continuous deltas through ScrollTrigger Observer. Buttons and keys step to adjacent anchors. Modal dialogs suspend journey input and reduced motion settles the current target immediately.
+The Zustand store owns two dimensionless values. `target` accumulates user intent and `position` represents the current rendered position. A new command interrupts the previous GSAP tween and starts from the current position. Wheel and touch use small continuous deltas through GSAP Observer. Buttons and keys step to adjacent anchors. Modal dialogs suspend journey input and reduced motion settles the current target immediately.
 
 The pure sampler in `src/journey/model.ts` finds the two enclosing anchors. Across the ocean and up to the marine cloud deck, scientific distance grows exponentially away from the endpoint nearer the surface. The normalized curve is `expm1(3t) / expm1(3)`. Endpoints reproduce the authored signed meters exactly. Measurements increase monotonically in the ascent direction. The same position always yields the same reading and reference frame in either direction. Above the marine cloud deck, the space scale below supplies the appropriate distance.
 
@@ -10,7 +10,7 @@ The live optical sampler in `src/render/optics.ts` maps the same position to sub
 
 ## Rendering and resource ownership
 
-The preloaded surface illustration provides the first frame. Entering a branch loads its destination image. Once decoded, the browser image supplies the GPU color texture. Each destination also has a small, registered depth guide loaded as linear data. Leaving the branch releases its textures, particles and fish resources. Late texture callbacks ignore disposed branches. A short ramp introduces a newly loaded destination into the optical composition.
+The HTML shell paints the preloaded sea-level illustration before React starts. A reduced-motion visit can use the static compositions without importing the graphics runtime. Entering a branch loads its destination image. Once decoded, the browser image supplies the GPU color texture. Each destination also has a small, registered depth guide loaded as linear data. Leaving the branch releases its textures, particles and fish resources. Late texture callbacks ignore disposed branches. A short ramp introduces a newly loaded destination into the optical composition. Surface and windowed image requests retry once after failure and can retry on browser reconnection. Unmounting releases their retry timers and listeners.
 
 The optical camera has two independent inputs. Journey position advances the camera through the cloud bank or reef approach. Time adds roll and heave at sea, ambient drift below and a damped pointer offset on mouse devices. Source-registered depth guides displace foreground coral and cloud shoulders more than the horizon. They encode relative depth for a small viewing range. The scientific meter reading comes exclusively from the journey model.
 
@@ -45,7 +45,7 @@ Reduced motion and low power keep interactive DOM figures and globe portraits. S
 ## Adding content
 
 1. Author a calibrated viewpoint in `src/environments/registry.ts` with a stable ID, independently chosen visual anchor, signed physical elevation, narration and a local plate. Keep the anchors sorted and preserve the zero origin. The surface, cloud and reef optics share the original landscape material. Each deep stop has its own source-space focal point and relief treatment. Review the retained media window and both approaches when extending the route.
-2. The journey map takes only its selectable stops from the environment registry. It opens with sea level centered in a three-stop window. The compact rail follows the observer while the expanded transect shows every station and its signed elevation. Both interpolate the position marker between adjacent stops.
+2. The journey map takes only its selectable stops from the environment registry. It scrolls to the current destination. The toolbar opens one full transect on all layouts. The current marker interpolates between stations. Each destination has a focusable travel button and a separately described measurement.
 3. Append discoveries independently to `src/discovery/catalog.ts`. Provide a stable ID, environment ID, observation and primary-source link. Related notes appear in the note panel. The `fading-light` ID remains readable for journals created during Phase 1.
 4. An interactive study adds a model to `src/discovery/studies.ts`, an environment association, an in-scene control and the corresponding visual response. `observation.ts` holds the active study and probe value for the current visit. Entering a study pauses travel input while leaving the environmental render loop active. Replaying from a journal entry navigates back to its environment.
 5. Record measurements and sources in the science guide, and add art provenance and licenses to the artwork register. Exercise both directions and both rendering modes before publishing a new sequence.

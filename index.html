@@ -8,12 +8,60 @@
       name="description"
       content="Begin at sea level. Descend to Challenger Deep or rise through Earth orbit, distant stars and galaxies in an interactive science documentary."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Beyond Zero" />
+    <meta property="og:title" content="Beyond Zero — A vertical journey" />
+    <meta
+      property="og:description"
+      content="Start at the ocean horizon. Follow thirteen field studies from Challenger Deep to the cosmic frontier."
+    />
+    <meta property="og:image" content="/social-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Beyond Zero above an ocean horizon at sunrise"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/social-preview.jpg" />
     <link rel="icon" type="image/svg+xml" href="/mark.svg" />
-    <link rel="preload" as="image" href="/media/surface.webp" />
+    <link
+      rel="preload"
+      as="image"
+      fetchpriority="high"
+      href="/media/surface.webp"
+    />
     <title>Beyond Zero — A vertical journey</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <img
+        alt=""
+        src="/media/surface.webp"
+        style="
+          position: fixed;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: 68% center;
+        "
+      />
+    </div>
+    <noscript
+      ><p
+        style="
+          position: relative;
+          background: #101719;
+          color: white;
+          padding: 1em;
+        "
+      >
+        Beyond Zero begins at sea level. Enable JavaScript to travel to
+        Challenger Deep and the cosmic frontier and explore the thirteen field
+        studies.
+      </p></noscript
+    >
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

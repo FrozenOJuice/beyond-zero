@@ -1,8 +1,8 @@
-import { useMemo, useRef, useLayoutEffect } from 'react'
+import { useEffect, useMemo, useRef, useLayoutEffect } from 'react'
 import { useFrame } from '@react-three/fiber'
-import { ShaderMaterial, Vector2 } from 'three'
+import { BufferAttribute, BufferGeometry, ShaderMaterial, Vector2 } from 'three'
 import { useJourney } from '../journey/store'
-import { opticalFrame } from './optics'
+import { opticalFrame, smoothRange } from './optics'
 import { cameraDrift } from './camera'
 
 const vertex = `
@@ -50,7 +50,7 @@ export function WaterColumn({
 }) {
   const ref = useRef<ShaderMaterial>(null)
   const count = dense ? 200 : 85
-  const [coords, seeds] = useMemo(() => {
+  const geometry = useMemo(() => {
     let state = 901
     const random = () => {
       state = (state * 48271) % 2147483647
@@ -65,8 +65,13 @@ export function WaterColumn({
       xyz[i * 3 + 2] = z
       s[i] = random()
     }
-    return [xyz, s]
+    // Keep the attributes registered until disposal so Three can free both GL buffers.
+    const particles = new BufferGeometry()
+    particles.setAttribute('position', new BufferAttribute(xyz, 3))
+    particles.setAttribute('seed', new BufferAttribute(s, 1))
+    return particles
   }, [count])
+  useEffect(() => () => geometry.dispose(), [geometry])
   const u = useMemo(
     () => ({
       time: { value: 0 },
@@ -93,16 +98,13 @@ export function WaterColumn({
     u.waterline.value = optics.waterline
     u.descent.value = Math.max(0, -position - 1)
     u.exposure.value =
-      1 - Math.max(0, 1 - Math.abs(position + 3)) * (lamp ? 0.4 : 0.91)
+      (1 - Math.max(0, 1 - Math.abs(position + 3)) * (lamp ? 0.4 : 0.91)) *
+      (1 - 0.65 * smoothRange(4, 5, -position))
     u.aspect.value = size.width / size.height
     u.pixels.value = gl.getPixelRatio()
   })
   return (
-    <points frustumCulled={false} renderOrder={20}>
-      <bufferGeometry>
-        <bufferAttribute attach="attributes-position" args={[coords, 3]} />
-        <bufferAttribute attach="attributes-seed" args={[seeds, 1]} />
-      </bufferGeometry>
+    <points geometry={geometry} frustumCulled={false} renderOrder={20}>
       <shaderMaterial
         ref={ref}
         vertexShader={vertex}

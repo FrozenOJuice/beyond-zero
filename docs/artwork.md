@@ -51,3 +51,7 @@ The [near-space register](near-space-art.md) records the reconstructed aurora, I
 ## Audio in the journey films
 
 The Phase 6 films capture the app’s original stereo synthesis. The environmental textures, score and interface tap are documented in the [audio register](sound-design.md#synthesis-and-rights).
+
+## Portfolio and sharing imagery
+
+The sharing card uses the project's original sea-level illustration, mark and bundled typefaces. The portfolio frames and demonstration capture the running application. The [portfolio register](portfolio-media.md) lists the source frames, film credits, dimensions and embedded audio.

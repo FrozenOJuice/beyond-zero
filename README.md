@@ -1,35 +1,38 @@
 # Beyond Zero
 
-A browser-based vertical science documentary. Each visit opens at mean sea level. Ascend through Earth orbit and the Moon to the planets, nearby stars and distant galaxies, or descend through a sunlit reef, migrating midwater schools and an abyssal whale fall to Challenger Deep at approximately −10,935 m. Each habitat has a field study and a cited, browser-local journal.
+An interactive science documentary that starts at the ocean horizon. Descend **10,935 metres** to Challenger Deep or ascend through Earth orbit, the Moon and nearby stars to the cosmic frontier. Reverse direction anywhere. Each of the thirteen destinations has an independent field study, a source note and a place in the journal.
 
-## Local review
+![Sea-level opening of Beyond Zero, with the sun reflected on the moving water](docs/screenshots/portfolio/sea-level.jpg)
 
-Use Node.js 22.13+ on the 22.x line, or Node.js 24+ and npm. From the repository root run
+[Watch the portfolio film](docs/recordings/portfolio-ocean-and-space.mp4) · [Technical case study](docs/case-study.md) · [Production acceptance and checklist](docs/acceptance.md)
+
+| Challenger Deep                                                                               | Earthrise                                                                      |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| ![Survey light grazing the near trench floor](docs/screenshots/portfolio/challenger-deep.jpg) | ![Earth above a sunlit lunar crater](docs/screenshots/portfolio/earthrise.jpg) |
+
+## Explore locally
+
+Use Node 22.13+ on the 22.x line or Node 24+. From the checkout run
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the local URL Vite prints, usually [localhost on port 5173](http://localhost:5173).
+Open the local URL printed by Vite. Scroll or swipe over the scene, use **Ascend** and **Descend**, or press the arrow keys. **Home** returns to sea level. **Journey map** opens every destination. The eye control clears the interface. Tap the scene or press **Escape** to restore it.
 
-1. Watch the sunrise reflection move across the swell. Use **Ascend** to pass through haze and reach the cloud deck. Press **↓** twice to travel back through the surface and into the ocean. **Home** returns to zero.
-2. Try scrolling over the scene for intermediate positions. A downward wheel or an upward touch swipe descends. Reverse direction during a transition and watch the waterline recede across the lens. At the reef, look for passing fish and moving caustics across the coral.
-3. Select **Trace the swell**, **Sample the clouds** or **Follow the light** at its destination. Drag or tap the slider, or use the arrow keys, Home and End while it has focus. Compare the instrument with the scene. **Journal & source** opens the evidence for the study. Close the note to resume at the same reading. The journal lets you browse every place or revisit your reading history after a reload.
-4. Open **Journey map** for direct travel to any of the thirteen viewpoints. On a wide screen, the map beside the scene is interactive too. Use the eye icon for an unobstructed view. Tap the scene or press Escape to restore the interface.
-5. Let an introduction fade, then use **Show environment details** to bring it back. The settings button at the right of the toolbar can keep introductions visible or enable low power. OS reduced motion also provides still compositions and immediate navigation.
-6. Below the reef, choose **Track the migration** and scrub across 18:00. At midnight, toggle **Observation light** and compare the three living-light behaviors. At the whale fall, move between the three time intervals. At Challenger Deep, sound the water column and compare its depth with Everest. Your probe and the camera have separate readings.
-7. Above the cloud deck, trace the polar aurora and set a circular orbit. At **Earthrise**, compare the overhead geometry with the Moon seen from Earth. Open **Explore the worlds** at Jupiter, select Saturn, and switch between radius, orbital distance and period.
-8. At **Between stars**, change the sightline from the Webb nebula to Proxima b or TRAPPIST-1 e. Follow a star through its life cycle. At **Cosmic frontier**, switch between the Webb telescope field and the cosmic web, then compare lookback time and present-day distance.
-9. Open **Field journal → By place** on a fresh visit. Choose **Cloud sea**, read **A sky in motion**, then select **Sample the clouds**. Drag the probe in the scene or use the slider to compare the mass in one cubic meter of air. At either end of the journey, return to sea level or continue into the other branch using the links beneath the final sounding.
+- At the **reef**, lower the spectrum probe and compare how much red, green and blue light survives the same water path. At **midnight**, switch on the observation lamp to see the animal around its glowing lure.
+- At **Earthrise**, change the Sun–Earth–Moon geometry and inspect the illuminated disk. At the **cosmic frontier**, compare a galaxy’s lookback time with its present-day distance.
+- Open **Field journal** to visit a place directly or revisit a study. **Journal & source** explains the evidence and artwork and returns you to the same sample.
+- Sound starts muted. Enable listening in the header. The sliders button opens **Experience settings**, including low power, persistent introductions and the separate original space score. Reduced motion and the still renderer retain the science controls.
 
-10. Select **Turn sound on** in the header. Descend through the waterline to hear the high surf give way to reef crackles and then the quieter deep current. For the ascent, open **Experience settings** (sliders icon) and enable **Original space score**. On a later visit, your first tap or key press resumes listening.
+The cinematography review includes all thirteen destinations and both uninterrupted journeys. [Ocean contact sheet](docs/screenshots/cinematography/ocean-contact-sheet.png) · [Space contact sheet](docs/screenshots/cinematography/space-contact-sheet.png) · [Desktop and portrait gallery and full journey films](docs/cinematography-review.md)
 
-[Phase 6 gallery, frame timings and both films with sound](docs/cinematography-review.md) · [Sound design and licensing](docs/sound-design.md).
+The release portfolio includes four updated desktop stills and a 35-second cut. [Portfolio media and credits](docs/portfolio-media.md)
 
-[Discovery review and screenshots](docs/discovery-review.md) · [Science audit of the thirteen studies](docs/discovery-science-audit.md).
+## Technology
 
-[Space journey screenshots and recording](docs/space-review.md) · [Ocean journey screenshots and recordings](docs/ocean-review.md) · [Previous three-environment review](docs/visual-review.md).
+React, strict TypeScript and Vite serve a static application. Tailwind CSS and custom styles provide the responsive instruments. Zustand and GSAP drive interruptible travel. Three.js, React Three Fiber, Drei and custom GLSL combine registered artwork with procedural water, atmosphere, particles and planetary surfaces. Web Audio synthesizes the stereo mix after a gesture. IndexedDB and Zod handle local journal records. Production requires no backend, account or API keys.
 
 ## Verification
 
@@ -39,23 +42,18 @@ npm run lint
 npm run typecheck
 npm test
 npm run build
-npx playwright install chromium
+npm run check:release
+npx playwright install chromium firefox webkit
 npm run test:e2e
+npm run test:acceptance
 ```
 
-Playwright serves the built `dist/` on loopback port 4173 and checks desktop Chromium and touch-emulated Chromium. Rebuild before running it after edits. To inspect this same production build yourself, run `npm run preview` after the tests finish. `npm run format` applies the shared Prettier rules.
+The main regression suite serves the production build on port 4173. The three-engine acceptance suite uses port 4187. To explore the production build manually, run `npm run preview`. Frame distributions and repeated-traversal measurements have a separate [profiling procedure](docs/performance.md).
 
-## Deployment
+## Release and provenance
 
-Vercel can import this repository as a Vite project. The checked-in configuration uses `npm run build` and serves `dist/`. All imagery and fonts ship with the static app. Runtime services and environment variables are unnecessary.
+Vercel’s Vite configuration builds `dist/`. The HTML, social image and favicon ship with the application. Hashed assets can be cached immutably. Named media uses a shorter cache lifetime. Vercel’s production project URL supplies the absolute social image at build time. To use a custom public origin, set `SITE_ORIGIN` to its HTTPS origin before building. Local builds use a relative image URL.
 
-## Project guide
-
-- [Architecture and extension points](docs/architecture.md)
-- [Ocean journey visual review](docs/ocean-review.md)
-- [Surface, atmosphere and reef visual review](docs/visual-review.md)
-- [Artwork and licenses](docs/artwork.md)
-- [Visual and interaction standards](docs/visual-standards.md)
-- [Scientific evidence and asset provenance](docs/science.md)
-- [Development roadmap](docs/roadmap.md)
-- [Contributor instructions](AGENTS.md)
+- [Architecture](docs/architecture.md) · [Visual standards](docs/visual-standards.md) · [Roadmap](docs/roadmap.md)
+- [Science audit of all thirteen studies](docs/discovery-science-audit.md) · [Ocean references](docs/ocean-science.md) · [Space references](docs/space-science.md)
+- [Image provenance and licenses](docs/artwork.md) · [Original sound design and rights](docs/sound-design.md) · [Accessibility and compatibility](docs/accessibility-review.md)

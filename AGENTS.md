@@ -15,3 +15,5 @@ For space work, read the [astronomy references](docs/space-science.md), [visual 
 For discovery changes, consult the [thirteen-study science audit](docs/discovery-science-audit.md) and [discovery interaction review](docs/discovery-review.md). Verify that a fresh visitor can browse every place, a source detour preserves the active probe, and existing journal records still open the corresponding studies.
 
 For cinematography and audio work, review the [Phase 6 films and captures](docs/cinematography-review.md) and [sound design and rights](docs/sound-design.md). Check both ends of the journey, the return passage, a fresh muted visit and a restored listening preference.
+
+For release changes, use the [acceptance checklist](docs/acceptance.md), [cross-browser results](docs/accessibility-review.md) and [repeat traversal profile](docs/performance.md). Inspect the built artifact and exercise the still, live and context-retry paths after graphics or dependency changes.
