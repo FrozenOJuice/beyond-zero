@@ -41,3 +41,7 @@ Preserve the right-side horizon and generous shadow through the upper air. Check
 Keep a study invitation near its subject. While an instrument is open, retain space for the phenomenon itself. Check the matched reference and filtered halves of the reef lens, the draggable cloud marker, and the Moon’s overhead geometry at phone widths. The pressure, temperature and light readout in the deep ocean expands on request. A native range or phase preset provides a keyboard alternative to direct manipulation.
 
 The journal uses the existing serif titles, slate surfaces and warm instrument accents. Group reading history by place and show the scientific sources in the note. Label measurements, calculations and reconstructed scenery in ordinary language. At the two terminal stations, place onward routes inside the recallable introduction so the unobstructed view stays available.
+
+## Camera and listening review
+
+Check the horizon, foreground silhouette and brightest subject at each station in landscape and portrait. Review the actual crossing at normal speed and in reverse. The abyssal jaw should leave the survey light as the trench wall passes it. Saturn should grow and recede in open space. Preserve relative star and galaxy positions inside telescope imagery when reframing it. Keep the compact map on the edge of wide views and place it behind the map control on tablets. When the optional score plays, keep its name visible on small screens. [Phase 6 gallery and films](cinematography-review.md)

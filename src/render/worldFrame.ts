@@ -50,13 +50,14 @@ export function worldFrame(
       atlas: false,
     }
   }
-  if (p > 5.04 && p < 5.26) {
-    const t = (p - 5.04) / 0.22
+  if (p > 5.084 && p < 5.29) {
+    const t = (p - 5.084) / 0.206
+    const encounter = Math.sin(t * Math.PI)
     return {
       index: 6,
-      weight: smoothRange(0, 0.34, t) * (1 - smoothRange(0.68, 1, t)),
-      radius: 0.2 + 0.16 * (1 - t),
-      x: 0.59 + 0.12 * t,
+      weight: smoothRange(0, 0.11, t) * (1 - smoothRange(0.86, 1, t)),
+      radius: 0.04 + 0.21 * encounter ** 1.45,
+      x: 0.74 - 0.29 * t,
       y: 0.55,
       atlas: false,
     }
@@ -66,8 +67,10 @@ export function worldFrame(
     return {
       index: t < 0.52 ? 9 : 10,
       weight: Math.sin((t < 0.52 ? t / 0.52 : (t - 0.52) / 0.48) * Math.PI),
-      radius: 0.26 + 0.05 * t,
-      x: 0.67 - 0.15 * t,
+      radius:
+        0.075 +
+        0.18 * Math.sin((t < 0.52 ? t / 0.52 : (t - 0.52) / 0.48) * Math.PI),
+      x: 0.72 - 0.19 * t,
       y: 0.54,
       atlas: false,
     }

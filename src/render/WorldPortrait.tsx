@@ -102,7 +102,11 @@ export function WorldPortrait({
     uniforms.aspect.value = aspect
     uniforms.body.value = f.index
     uniforms.center.value.set(
-      narrow ? 0.51 : f.x,
+      narrow && !transfer
+        ? 0.51 + (f.atlas ? 0 : (f.x - 0.6) * 0.55)
+        : narrow
+          ? 0.51
+          : f.x,
       narrow && !transfer ? (f.atlas ? 0.72 : 0.63) : f.y,
     )
     uniforms.settings.value.set(

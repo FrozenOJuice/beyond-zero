@@ -14,12 +14,14 @@ export function structureWeight(kind: Structure, p: number, hold: boolean) {
 // The lunar landscape leaves the lens before the Jovian disk enters it.
 export function surfaceVisibility(station: number, p: number) {
   if (station === 4 && p > 4) return 1 - smoothRange(4.07, 4.42, p)
-  if (station === 5 && p < 5) return smoothRange(4.48, 4.89, p)
+  if (station === 5)
+    return smoothRange(4.48, 4.89, p) * (1 - smoothRange(5, 5.082, p))
+  if (station === 6 && p < 6) return smoothRange(5.82, 5.98, p)
   return 1
 }
 export function skyDarkness(p: number, hold: boolean) {
   const deepSpace =
-    smoothRange(5.16, 5.31, p) * (1 - smoothRange(5.78, 5.97, p))
+    smoothRange(5.002, 5.084, p) * (1 - smoothRange(5.78, 5.97, p))
   const outside =
     smoothRange(6.015, 6.18, p) * (hold ? 1 : 1 - smoothRange(6.89, 6.999, p))
   const innerSolar =
@@ -69,10 +71,16 @@ export function makeStructure(kind: Structure, dense: boolean) {
         r = core
           ? Math.sqrt(-Math.log(Math.max(0.00001, random()))) * 0.12
           : Math.sqrt(random()) * 0.98
+      const arm = i % 4
+      const spur = !core && random() < 0.18
       const phi = core
         ? random() * 6.283
-        : (i % 4) * 1.571 + r * 5.6 + normal() * (0.085 + r * 0.15)
-      const u = r * Math.cos(phi),
+        : arm * 1.571 +
+          r * (5.35 + 0.38 * Math.sin(arm * 2.1)) +
+          0.17 * Math.sin(r * 8 + arm) +
+          normal() * (0.1 + r * 0.22) +
+          (spur ? 0.32 + 0.28 * Math.sin(r * 9 + arm) : 0)
+      const u = r * Math.cos(phi) * (core ? 1.35 : 1),
         v = r * Math.sin(phi),
         height = normal() * (core ? 0.058 : 0.016) * (1.1 - r * 0.5)
       const x = (u * cs - v * squash * sn) * size,

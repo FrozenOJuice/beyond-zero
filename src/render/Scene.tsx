@@ -83,6 +83,7 @@ function Landscape({ sea, destination }: SceneProps) {
       lightProbe: { value: 0 },
       depthMeters: { value: 0 },
       departure: { value: 0 },
+      upperClimb: { value: 0 },
       travel: { value: 0 },
       waterline: { value: 0 },
       cloud: { value: 0 },
@@ -188,6 +189,7 @@ function Landscape({ sea, destination }: SceneProps) {
       )
     }
     uniforms.departure.value = Math.min(1, Math.max(0, (-position - 1) / 0.85))
+    uniforms.upperClimb.value = Math.min(1, Math.max(0, position - 1))
     uniforms.travel.value = Math.max(-1, Math.min(1, position))
     uniforms.depthMeters.value = Math.max(
       0,
@@ -243,7 +245,7 @@ function Scene(props: SceneProps) {
     ),
   )
   const beyond = useJourney(
-    (s) => (s.position > 4.1 && s.position < 4.9) || s.position > 5.14,
+    (s) => (s.position > 4.1 && s.position < 4.9) || s.position > 5.001,
   )
   const structureMask = useJourney((s) =>
     structures.reduce(

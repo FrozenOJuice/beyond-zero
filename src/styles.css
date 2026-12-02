@@ -101,14 +101,6 @@ header {
   text-transform: uppercase;
   white-space: nowrap;
 }
-.brand-caption {
-  margin-left: 25px;
-  border-left: 1px solid #475052;
-  padding: 6px 0 6px 23px;
-  color: #e1e7e7;
-  font-size: 0.63rem;
-  letter-spacing: 0.16em;
-}
 .header-actions {
   margin-left: auto;
   text-shadow: 0 1px 5px #1017196b;
@@ -408,9 +400,6 @@ dialog small {
   }
 }
 @media (max-width: 800px) {
-  .brand-caption {
-    display: none;
-  }
   .header-actions {
     gap: 17px;
   }
@@ -551,9 +540,6 @@ header[hidden] {
 }
 button:active:not(:disabled) {
   filter: brightness(1.2);
-}
-.brand-caption {
-  font-size: 0.71rem;
 }
 header button {
   font-size: 0.89rem;
@@ -986,9 +972,6 @@ header button {
   .map-compact {
     right: 20px;
     width: 108px;
-  }
-  .brand-caption {
-    display: none;
   }
   .point {
     left: 61%;
@@ -1873,32 +1856,57 @@ header button {
   width: min(48vh, 48vw);
   aspect-ratio: 1;
   transform: translate(-50%, -50%) rotate(-9deg);
+}
+.still-world[data-passage='true'] .static-globe {
+  left: var(--globe-x);
+  top: var(--globe-y);
+  width: var(--diameter);
+}
+.globe-surface {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   border-radius: 100%;
   background-position: center;
   background-size: cover;
   box-shadow: inset 2px 1px 5px #f2dcc332;
 }
-.ringed .static-globe:after {
+.ringed .static-globe::before,
+.ringed .static-globe::after {
   content: '';
   position: absolute;
-  left: -56%;
-  right: -56%;
-  top: 16%;
-  bottom: 16%;
+  inset: -58%;
   border-radius: 50%;
-  border: clamp(8px, 2vw, 26px) solid #cbbda6ab;
-  border-left-color: #978871;
-  border-bottom-color: #ac9f8b;
-  transform: rotate(-16deg) scaleY(0.48);
-  box-shadow:
-    0 1px 0 #f4e5c6,
-    inset 0 -2px 0 #201e1b;
+  background: radial-gradient(
+    circle closest-side,
+    transparent 54%,
+    #94867565 56%,
+    #c1b095b3 60%,
+    #9a8971 64%,
+    #d8c7a8 73%,
+    #ae9b80 77%,
+    #443f35 79%,
+    #baa98f 81%,
+    #978a79 90%,
+    #a69c889e 95%,
+    transparent 100%
+  );
+  transform: rotate(21deg) scaleY(0.32);
+}
+.ringed .static-globe::after {
+  clip-path: inset(50% 0 0 0);
+  z-index: 2;
 }
 @media (max-width: 700px) {
   .static-globe {
     left: 50%;
     top: 36%;
     width: 44vw;
+  }
+  .still-world[data-passage='true'] .static-globe {
+    left: 51%;
+    top: 37%;
+    width: var(--portrait-diameter);
   }
   .still-world.atlas .static-globe {
     top: 27%;
@@ -2322,5 +2330,101 @@ dialog:has(.journal-leaf) .panel-heading {
   .phase-presets button {
     flex: 1 1 auto;
     min-height: 44px;
+  }
+}
+
+/* Leave the main sightline clear. The full map is always in the instrument strip. */
+@media (min-width: 641px) and (max-width: 1050px) {
+  .map-compact {
+    display: none;
+  }
+  .narrative {
+    max-width: min(76%, 660px);
+  }
+}
+@media (min-width: 1051px) {
+  .map-compact {
+    top: 29%;
+    right: max(22px, calc(var(--gutter) * 0.65));
+    background: linear-gradient(110deg, #0b171db8, #15222963);
+  }
+}
+.header-actions {
+  border-radius: 25px;
+  background: linear-gradient(90deg, #0d182300, #0d182380 26%, #0d18236e);
+  padding: 2px 5px 2px 12px;
+}
+.header-actions button,
+.study-source,
+.map-label {
+  border-radius: 5px;
+}
+.header-actions .view-mode {
+  border-radius: 50%;
+}
+.header-actions button:hover,
+.toolbar-tools button:hover,
+.study-source:hover {
+  background-color: #dce7d61a;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid #ffdcaa;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px #0e1a21;
+}
+button:active:not(:disabled) {
+  filter: brightness(0.87);
+}
+.travel-buttons button:active:not(:disabled),
+.point:active .point-ring {
+  background: #46504c;
+}
+.score-setting small {
+  display: block;
+  margin-top: 3px;
+  font:
+    0.81rem/1.4 'DM Sans',
+    sans-serif;
+  max-width: 29ch;
+}
+.score-setting input {
+  flex-shrink: 0;
+}
+@media (max-width: 640px) {
+  .header-actions {
+    gap: 2px;
+    padding: 1px 2px 1px 8px;
+  }
+  .header-actions button {
+    min-height: 44px;
+  }
+  .sound-button,
+  .header-actions .view-mode {
+    min-width: 42px;
+  }
+}
+@media (max-width: 640px) {
+  .sound-button[data-score='true'] span {
+    display: inline;
+  }
+}
+@media (max-width: 420px) {
+  .header-actions:has(.sound-button[data-score='true']) .journal-button span {
+    display: none;
+  }
+  .header-actions:has(.sound-button[data-score='true']) .journal-button {
+    min-width: 42px;
+    justify-content: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header-actions button,
+  .point-ring,
+  .travel-buttons button {
+    transition: none;
   }
 }

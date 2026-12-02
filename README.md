@@ -21,8 +21,11 @@ Open the local URL Vite prints, usually [localhost on port 5173](http://localhos
 6. Below the reef, choose **Track the migration** and scrub across 18:00. At midnight, toggle **Observation light** and compare the three living-light behaviors. At the whale fall, move between the three time intervals. At Challenger Deep, sound the water column and compare its depth with Everest. Your probe and the camera have separate readings.
 7. Above the cloud deck, trace the polar aurora and set a circular orbit. At **Earthrise**, compare the overhead geometry with the Moon seen from Earth. Open **Explore the worlds** at Jupiter, select Saturn, and switch between radius, orbital distance and period.
 8. At **Between stars**, change the sightline from the Webb nebula to Proxima b or TRAPPIST-1 e. Follow a star through its life cycle. At **Cosmic frontier**, switch between the Webb telescope field and the cosmic web, then compare lookback time and present-day distance.
-
 9. Open **Field journal → By place** on a fresh visit. Choose **Cloud sea**, read **A sky in motion**, then select **Sample the clouds**. Drag the probe in the scene or use the slider to compare the mass in one cubic meter of air. At either end of the journey, return to sea level or continue into the other branch using the links beneath the final sounding.
+
+10. Select **Turn sound on** in the header. Descend through the waterline to hear the high surf give way to reef crackles and then the quieter deep current. For the ascent, open **Experience settings** (sliders icon) and enable **Original space score**. On a later visit, your first tap or key press resumes listening.
+
+[Phase 6 gallery, frame timings and both films with sound](docs/cinematography-review.md) · [Sound design and licensing](docs/sound-design.md).
 
 [Discovery review and screenshots](docs/discovery-review.md) · [Science audit of the thirteen studies](docs/discovery-science-audit.md).
 

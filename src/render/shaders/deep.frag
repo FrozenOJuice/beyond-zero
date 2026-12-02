@@ -23,7 +23,10 @@ void main() {
     float train=softRegion(uv,vec2(.59,.46),vec2(.32,.29));
     relief=.12+.78*bell+.38*train;
     uv.x+=train*.007*sin(uv.y*18.-time*.62);
-    uv.y+=bell*.005*sin(time*1.15+uv.x*11.);
+    float pulse=sin(time*.74+.22*sin(time*.31));
+    uv+=(uv-vec2(.75,.73))*bell*vec2(.029,-.021)*pulse;
+    uv.y+=bell*.003*sin(time*1.15+uv.x*11.);
+    uv.y+=train*.004*sin(time*.52-uv.y*8.);
     uv.x+=.006*sin(time*.12)*relief;
   } else if(station<3.5) {
     float fish=softRegion(uv,vec2(.66,.5),vec2(.36,.33));
@@ -36,6 +39,16 @@ void main() {
     float wall=station>4.5 ? smoothstep(.44,.94,uv.x)*.48 : 0.;
     relief=.04+floorDepth*.91+wall;
   }
+  if(station>3.5 && station<4.5 && d<0.){
+    uv.x+=d*(.10+.17*relief);
+    uv.y+=.06*d*relief;
+  }
+  if(station>4.5){
+    // Bank around the near wall, then level off just above the sediment.
+    float bank=d*(.10+.12*d);
+    uv.x-=bank*(.12+.68*relief);
+    uv.y+=bank*(uv.x-.45)*.25;
+  }
   uv=(uv-center)*(1.-.033+.11*d*relief)+center;
   uv+=relief*(eye+vec2(d*(station>4.5?-.20:.10),d*(station<3.5?.39:.21)));
   float edgeDistance=min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y));
@@ -47,7 +60,9 @@ void main() {
   if(station>2.5 && station<3.5) {
     float lure=softRegion(uv,vec2(.416,.645),vec2(.010,.017));
     float emission=smoothstep(.04,.27,color.b)*lure;
-    color*=mix(.17,1.75,lamp)+.85*emission;
+    vec2 spot=(uv-vec2(.63+.018*sin(time*.19),.49))*vec2(2.2,3.1);
+    float lit=exp(-dot(spot,spot));
+    color*=.17+lamp*(.55+1.24*lit)+.85*emission;
     color+=vec3(.10,.52,.78)*lure*(.52+.14*sin(time*.91));
   }
   if(station>3.5) {
@@ -56,9 +71,22 @@ void main() {
     vec2 beam=uv-vec2(.61-.12*d+.022*sin(time*.13),.46-.07*d);
     color*=.76+.46*exp(-dot(beam*vec2(1.7,2.),beam*vec2(1.7,2.)));
   }
+  float terrain=1.;
+  if(station>4.5){
+    float arrival=1.-clamp(d,0.,1.);
+    float wall=smoothstep(.16,.87,uv.x)*(.77+.23*(1.-uv.y));
+    float ridge=.76-.62*wall+.10*uv.y-.09*clamp(dot(color,vec3(.25,.65,.10))*3.,0.,1.);
+    terrain=smoothstep(ridge-.13,ridge+.13,arrival);
+    // Grazing survey light follows the flank down to the final floor sounding.
+    vec2 beam=(uv-vec2(.57+.27*d,.36+.23*d))*vec2(2.6,3.8);
+    float pool=exp(-dot(beam,beam));
+    color*=mix(vec3(.62,.73,.80),vec3(1.38,1.32,1.16),pool);
+  } else if(station>3.5 && d<0.){
+    color*=1.-smoothstep(.02,.68,-d)*(.55+.38*smoothstep(.25,.83,uv.x));
+  }
   float distanceFog=smoothstep(.16,1.,abs(d));
   color=mix(color,vec3(.001,.005,.010),distanceFog*.70);
   float occlusion=1.-smoothstep(.24,.91,abs(d)+.12*(1.-relief));
-  gl_FragColor=vec4(color,opacity*mix(.55,1.,occlusion)*border);
+  gl_FragColor=vec4(color,opacity*mix(.55,1.,occlusion)*border*terrain);
   #include <colorspace_fragment>
 }

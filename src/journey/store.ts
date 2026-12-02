@@ -21,8 +21,15 @@ export const useJourney = create<JourneyState>((set, get) => ({
   go(destination, duration) {
     if (!Number.isFinite(destination)) return
     const target = clampTravel(destination)
-    const longPassage = Math.min(target, get().position) >= 4
-    const pace = longPassage ? 5.8 : 2.25
+    const lower = Math.min(target, get().position)
+    const adjacent = Math.abs(target - get().position) <= 1.01
+    // Let the survey lamp round the escarpment and the galactic survey pull back
+    // before settling. Direct jumps retain their shorter navigation timing.
+    let pace = lower >= 4 ? 5.8 : 2.25
+    if (adjacent && lower <= -4.5) pace = 4.8
+    else if (adjacent && lower <= -2.5) pace = 3.35
+    else if (adjacent && lower >= 5.95) pace = 7.2
+    else if (adjacent && lower >= 1 && lower < 4) pace = 3.25
     duration ??= pace * Math.max(1, Math.abs(target - get().position) ** 0.74)
     transition?.kill()
     if (get().reduced || duration === 0) {

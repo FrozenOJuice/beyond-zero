@@ -30,8 +30,19 @@ void main() {
     uv.y+=ground*(.15*offset+.003*drift);
     uv.x+=ground*(.12*offset+.004*sin(time*.21));
     uv=(uv-focus)*(1.-.085*offset)+focus;
+  }else if(station>6.5){
+    // Rack outward from the group to its observed surroundings. Preserve the
+    // relative positions and photometry in the registered telescope field.
+    float approach=smoothstep(-.25,0.,offset);
+    vec2 nucleus=vec2(.64,.52);
+    uv=(uv-nucleus)*mix(.64,.985,approach)+nucleus;
+    uv.x+=.014*(1.-approach)+.0014*sin(time*.048);
+  }else if(station>5.5){
+    vec2 ridge=vec2(.59,.45);
+    uv=(uv-ridge)*(.97+.34*offset)+ridge;
+    uv.y-=.035*offset;
   }else{
-    uv=(uv-focus)*(1.+offset*(station>6.5?.36:.24))+focus;
+    uv=(uv-focus)*(1.+offset*.24)+focus;
     uv.x+=.024*offset+.0025*drift;
   }
   float boundary=min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y));
@@ -42,8 +53,10 @@ void main() {
     float rays=.5+.5*sin(uv.x*85.+sin(uv.x*12.+time*.25)*2.-time*.32);
     c+=gas*vec3(.008,.13,.065)*(activity*.65+rays*.25);
     // A grazing meteor in the mesosphere below the high-altitude viewpoint.
-    float flight=fract(time/13.+.18);
-    vec2 a=vec2(.53+.40*flight,.58-.20*flight);
+    float cycle=floor(time/17.5+.18);
+    float flight=fract(time/17.5+.18);
+    float track=fract(sin(cycle*13.73)*1737.1);
+    vec2 a=vec2(.49+.29*track+.40*flight,.59+.12*track-.20*flight);
     vec2 line=uv-a;
     float trail=exp(-abs(line.y+.5*line.x)*1350.)*smoothstep(-.055,0.,line.x)*(1.-smoothstep(0.,.002,line.x));
     c+=vec3(.9,.74,.52)*trail*(1.-smoothstep(.29,.44,flight))*smoothstep(.02,.07,flight);

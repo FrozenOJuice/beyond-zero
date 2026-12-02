@@ -78,7 +78,7 @@ export function Instruments({
                 ? 'Low power'
                 : 'Adaptive quality'
           }
-          title="Display settings"
+          title="Experience settings"
         >
           <Icon name="adjust" />
         </button>

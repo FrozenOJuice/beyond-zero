@@ -30,7 +30,7 @@ export function SkyReadout({
   const observed = nebula || galaxies
   const mappedWorld =
     (p > 3.08 && p < 3.9) ||
-    (p > 5.04 && p < 5.26) ||
+    (p > 5.084 && p < 5.29) ||
     (p > 5.56 && p < 5.83) ||
     localStar
   const credit = nebula ? 'weic2205a' : 'weic2208a'

@@ -5,7 +5,7 @@ uniform vec2 eye;
 uniform vec3 spectrum;
 uniform float reliefReady, roll, wind, sounding, lightProbe;
 uniform float time, aspect, seaAspect, otherAspect, travel, waterline, cloud, reef, otherReady, depthMeters;
-uniform float departure;
+uniform float departure, upperClimb;
 const float horizon=.485;
 const float sunX=.688;
 
@@ -101,7 +101,15 @@ vec3 atmosphere(vec2 st){
   p.x+=(1.-cloud)*.04*near+sin(time*.035)*(.002+.011*near);
   p.y+=(1.-cloud)*.105*near+.002*near*sin(time*.10+6.*p.x);
   p=reproject(p,eye*vec2(.8,1.3)+(1.-cloud)*vec2(-.055,.09));
-  vec3 color=texture2D(destination,p).rgb;
+  // As the horizon falls away, near banks recede faster than the far deck.
+  float climb=smoothstep(0.,.95,upperClimb);
+  vec2 horizonPoint=vec2(.77,.56);
+  p+=(p-horizonPoint)*vec2(.28,.53)*climb;
+  p.y+=climb*(.055+.075*near);
+  p.x+=climb*(.018+.040*near);
+  vec3 color=texture2D(destination,clamp(p,.001,.999)).rgb;
+  color*=mix(vec3(1.),vec3(.34,.51,.76),climb);
+  color=mix(color,vec3(.046,.092,.16),climb*(.2+.18*near));
   if(sounding>=0.){
     float d=texture2D(relief,p).r;
     float selected=1.-smoothstep(.025,.075,abs(d-(1.-sounding)*.76));
@@ -152,8 +160,10 @@ vec3 underwater(vec2 st){
   // Sunlight converges into moving filaments on the near reef.
   vec2 c=p*vec2(62.,39.);
   c+=vec2(sin(c.y*.41+time*.45),cos(c.x*.34-time*.36))*1.7;
-  float crossing=abs(sin(c.x+time*.52)+.75*sin(c.y-time*.61));
-  float caustic=1.-smoothstep(.01,.20,crossing);
+  vec2 drift=texture2D(vapor,p*2.6+vec2(time*.014,-time*.008)).rg;
+  c+=2.3*(drift-.5);
+  float crossing=abs(sin(c.x+time*.52)+.75*sin(c.y-time*.61)+.38*sin(dot(c,vec2(.41,.78))+time*.23));
+  float caustic=(1.-smoothstep(.02,.22,crossing))*(.40+.60*drift.x);
   substrate*=1.+caustic*floorMask*.24;
   float beamX=(p.x-.78)/(.52+1.-p.y);
   float shafts=pow(noise(vec2(beamX*42.+time*.09,3.4)),3.);

@@ -20,7 +20,11 @@ Below the surface, a depth-weighted caustic pattern lights the near substrate. A
 
 A high-density or small display starts at 1× resolution. A larger display can start at up to 1.35×. Recognized software rasterizers start at the lowest live tier. Journey tweens use elapsed time so a slow frame cannot indefinitely delay arrival. Drei samples five windows of at least 600 ms per quality decision, extending to nine windows at the lowest tier to absorb cold asset and shader startup. Sustained rates below 23 fps progressively lower the pixel ratio through 1×, 0.70× and 0.44×. The two lower tiers use 16 fish and 85 suspended particles instead of 32 and 200. A sustained rate below 13 fps at the lowest tier retires the GPU scene. WebGL context loss, OS reduced motion and manual low power also have DOM compositions. The spectrum lens, sounding diagram, wave comparison, signed readout and journal remain available. Reduced motion freezes the wave trace and removes travel interpolation.
 
-Travel reshapes the cutoff of a synthesized noise bed and the amplitude of a slow swell. Sound starts with a user gesture. Closing the audio context releases its nodes.
+## Sound and camera timing
+
+Travel position drives the environmental mix and score independently of the frame rate. The audio hook subscribes to position changes and slews the gain, filters and envelopes of a fixed Web Audio graph. Muting disconnects the graph, stops its sources and closes its context. A hidden document suspends playback. The master switch and separate score choice are stored locally under `beyond-zero:audio`. Both default to off. Restoring an enabled preference waits for a trusted pointer or keyboard gesture before allocating audio. [Mix and rights](sound-design.md)
+
+Adjacent travel has a longer settling time on the final descent and the galactic pullback. Wheel and touch retain their short interruptible response. Terrain-dependent opacity and a moving light separate the whale fall from the incoming escarpment. An empty stretch of star field separates the outgoing Jupiter from the approaching Saturn. The galaxy disk, clusters and web still use bounded local coordinates and the existing point budget.
 
 ## Below the reef
 
@@ -58,7 +62,7 @@ The native `beyond-zero-journal` IndexedDB database stores versioned records key
 | `src/environments` | Ordered authored scene definitions                               |
 | `src/render`       | Plate lifecycle, GPU scene, camera, lighting and quality         |
 | `src/discovery`    | Editorial content and browser-local journal                      |
-| `src/audio`        | Gesture-initiated ambient sound                                  |
+| `src/audio`        | Environmental mix, optional score and listening preferences      |
 | `src/interface`    | Readouts, vertical map, navigation, icons and accessible dialogs |
 | `tests/e2e`        | Browser-level checks against the production build                |
 

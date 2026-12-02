@@ -76,8 +76,17 @@ export default function App() {
   const [fullMessage, setFullMessage] = useState('')
   const ambience = useAmbience()
   const silentSky = useJourney((s) => s.position >= 1.8)
-  const localNotes = discoveries.filter(
-    (item) => item.environment === active.id,
+  const soundLabel = !ambience.enabled
+    ? 'Sound off'
+    : !ambience.playing
+      ? 'Sound ready'
+      : silentSky
+        ? ambience.spaceScore
+          ? 'Space score'
+          : 'Ambience silent'
+        : 'Sound on'
+  const fieldNote = discoveries.find(
+    (entry) => entry.environment === active.id && entry.id !== currentStudy,
   )
 
   const arrival =
@@ -148,7 +157,10 @@ export default function App() {
     setPanel(null)
     if (id === 'stellar-lives') setSight('Nebula')
     if (useJourney.getState().position !== env.anchor) go(env.anchor)
-    if (useObservation.getState().id !== id) useObservation.getState().open(id)
+    if (useObservation.getState().id !== id) {
+      useObservation.getState().open(id)
+      ambience.cue()
+    }
     collect(id)
   }
   const closeStudy = () => {
@@ -188,7 +200,6 @@ export default function App() {
           <Emblem />
           <span>Beyond Zero</span>
         </div>
-        <div className="brand-caption mono">Interactive documentary</div>
         <nav className="header-actions" aria-label="Experience tools">
           <button
             className="journal-button"
@@ -202,15 +213,18 @@ export default function App() {
           <button
             className={'sound-button ' + (ambience.enabled ? 'on' : '')}
             aria-pressed={ambience.enabled}
+            data-score={soundLabel === 'Space score'}
+            title={
+              soundLabel === 'Sound ready'
+                ? 'Sound resumes on your next interaction'
+                : soundLabel
+            }
+            aria-description={soundLabel}
             aria-label={ambience.enabled ? 'Turn sound off' : 'Turn sound on'}
             onClick={() => void ambience.toggle()}
           >
             <Icon name="audio" size={19} />
-            <span>
-              {silentSky && ambience.enabled
-                ? 'Vacuum · silent'
-                : 'Sound ' + (ambience.enabled ? 'on' : 'off')}
-            </span>
+            <span>{soundLabel}</span>
           </button>
           <button
             ref={viewingButton}
@@ -312,15 +326,10 @@ export default function App() {
                       </div>
                     </div>
                   )}
-                  {localNotes.length > 0 && (
+                  {fieldNote && (
                     <button
                       className="field-note"
-                      onClick={() =>
-                        openNote(
-                          localNotes.find((n) => n.id !== currentStudy) ??
-                            localNotes[0]!,
-                        )
-                      }
+                      onClick={() => openNote(fieldNote)}
                     >
                       <span className="note-icon">
                         <Icon name="book" size={16} />
@@ -425,7 +434,7 @@ export default function App() {
                 ? 'Field journal'
                 : panel === 'atlas'
                   ? 'Journey map'
-                  : 'Display settings'
+                  : 'Experience settings'
           }
           onClose={() => setPanel(null)}
         >
@@ -473,6 +482,19 @@ export default function App() {
                   type="checkbox"
                   checked={lowPower}
                   onChange={(e) => setLowPower(e.target.checked)}
+                />
+              </label>
+              <label className="setting score-setting">
+                <span>
+                  Original space score
+                  <small>
+                    Optional music for the journey beyond the atmosphere.
+                  </small>
+                </span>
+                <input
+                  type="checkbox"
+                  checked={ambience.spaceScore}
+                  onChange={(e) => ambience.setSpaceScore(e.target.checked)}
                 />
               </label>
               <label className="setting">

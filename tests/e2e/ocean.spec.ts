@@ -34,10 +34,12 @@ test('descends through the live ocean, reaches the floor and retraces the statio
   await expect(page.locator('.webgl canvas')).toBeVisible()
   expect(media.some((m) => /twilight|midnight|abyss|hadal/.test(m))).toBe(false)
   const elevation = page.getByLabel('Elevation', { exact: true })
+  // The escarpment passage takes 4.8 s in either direction, before assertion polling.
+  const arrival = expect.configure({ timeout: 8000 })
   const readings = ['−12', '−600', '−2,200', '−4,500', '−10,935']
   for (const meters of readings) {
     await page.getByRole('button', { name: 'Descend', exact: true }).click()
-    await expect(elevation).toHaveText(meters)
+    await arrival(elevation).toHaveText(meters)
     // Read actual GPU pixels. HTML illustration fallback cannot conceal a failed optical pass.
     await expect
       .poll(() =>
@@ -64,7 +66,7 @@ test('descends through the live ocean, reaches the floor and retraces the statio
   ).toBeDisabled()
   for (const meters of [...readings.slice(0, -1)].reverse().concat('0')) {
     await page.keyboard.press('ArrowUp')
-    await expect(elevation).toHaveText(meters)
+    await arrival(elevation).toHaveText(meters)
   }
   expect(issues).toEqual([])
 })

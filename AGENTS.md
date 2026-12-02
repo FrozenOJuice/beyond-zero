@@ -13,3 +13,5 @@ After completing repository changes, end the response with a copyable, one-line 
 For space work, read the [astronomy references](docs/space-science.md), [visual review](docs/space-review.md) and both artwork registers. Preserve the distinction between optical coordinates, the camera’s named distance reference and the selected study parameter. Verify the complete ascent, static planetary and cosmic-web views, and ocean regressions.
 
 For discovery changes, consult the [thirteen-study science audit](docs/discovery-science-audit.md) and [discovery interaction review](docs/discovery-review.md). Verify that a fresh visitor can browse every place, a source detour preserves the active probe, and existing journal records still open the corresponding studies.
+
+For cinematography and audio work, review the [Phase 6 films and captures](docs/cinematography-review.md) and [sound design and rights](docs/sound-design.md). Check both ends of the journey, the return passage, a fresh muted visit and a restored listening preference.

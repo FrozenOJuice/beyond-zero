@@ -47,3 +47,7 @@ The shaders, interface icons, mark and synthesized ambience are original project
 ## Space journey assets
 
 The [near-space register](near-space-art.md) records the reconstructed aurora, ISS pass and lunar Earthrise, including prompts and portrait crops. The [outer-space register](deep-space-art.md) covers the Jupiter and Io reconstruction, the two observed Webb fields and the Solar System Scope texture maps. The Milky Way, galaxy groups and cosmic web use original seeded geometry. Their paths and densities are illustrative.
+
+## Audio in the journey films
+
+The Phase 6 films capture the app’s original stereo synthesis. The environmental textures, score and interface tap are documented in the [audio register](sound-design.md#synthesis-and-rights).
