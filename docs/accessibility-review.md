@@ -4,7 +4,7 @@ Beyond Zero targets WCAG 2.2 AA for its navigation, educational text, instrument
 
 ## Repeat the checks
 
-Build once, then run the Chromium desktop, Firefox tablet-layout and WebKit phone-layout projects against the local production files. The suite runs its own preview on port 4187. Set `BZ_ACCEPTANCE_ORIGIN` to an already-running local production preview to examine a frozen build separately.
+Build once, then run the Chromium desktop, Firefox tablet-layout and WebKit phone-layout projects against the local production files. The suite runs its own preview on port 4187. Set `BZ_ACCEPTANCE_ORIGIN` to a running production preview or the public deployment to exercise that build directly.
 
 ```sh
 npx playwright install chromium firefox webkit

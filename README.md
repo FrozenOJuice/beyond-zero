@@ -4,7 +4,7 @@ An interactive science documentary that starts at the ocean horizon. Descend **1
 
 ![Sea-level opening of Beyond Zero, with the sun reflected on the moving water](docs/screenshots/portfolio/sea-level.jpg)
 
-[Watch the portfolio film](docs/recordings/portfolio-ocean-and-space.mp4) · [Technical case study](docs/case-study.md) · [Production acceptance and checklist](docs/acceptance.md)
+[Explore Beyond Zero live](https://beyond-zero-lyart.vercel.app/) · [Watch the portfolio film](docs/recordings/portfolio-ocean-and-space.mp4) · [Technical case study](docs/case-study.md) · [v1.0.0 deployment report](docs/release-v1.md)
 
 | Challenger Deep                                                                               | Earthrise                                                                      |
 | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
@@ -28,7 +28,7 @@ Open the local URL printed by Vite. Scroll or swipe over the scene, use **Ascend
 
 The cinematography review includes all thirteen destinations and both uninterrupted journeys. [Ocean contact sheet](docs/screenshots/cinematography/ocean-contact-sheet.png) · [Space contact sheet](docs/screenshots/cinematography/space-contact-sheet.png) · [Desktop and portrait gallery and full journey films](docs/cinematography-review.md)
 
-The release portfolio includes four updated desktop stills and a 35-second cut. [Portfolio media and credits](docs/portfolio-media.md)
+The release portfolio includes four updated desktop stills and a 33-second cut from the live site. [Portfolio media and credits](docs/portfolio-media.md)
 
 ## Technology
 
@@ -48,7 +48,7 @@ npm run test:e2e
 npm run test:acceptance
 ```
 
-The main regression suite serves the production build on port 4173. The three-engine acceptance suite uses port 4187. To explore the production build manually, run `npm run preview`. Frame distributions and repeated-traversal measurements have a separate [profiling procedure](docs/performance.md).
+To run either browser suite against the live site, set `BZ_ACCEPTANCE_ORIGIN=https://beyond-zero-lyart.vercel.app` for that command. With the variable unset the main regression suite serves the local production build on port 4173. The three-engine acceptance suite uses port 4187. To explore the production build manually, run `npm run preview`. Frame distributions and repeated-traversal measurements have a separate [profiling procedure](docs/performance.md).
 
 ## Release and provenance
 

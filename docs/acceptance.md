@@ -1,6 +1,6 @@
 # Production acceptance
 
-**GO for production deployment following owner approval.** Both complete journeys, all thirteen studies, the still presentation and the recovery paths passed on the release build. The remaining visual performance risk is a perceptible hitch during rapid desktop traversal. Physical-device, spoken screen-reader and final-domain checks remain open. The review was local and the site has not been published.
+**GO for production deployment following owner approval.** Both complete journeys, all thirteen studies, the still presentation and the recovery paths passed on the release build. The remaining visual performance risk is a perceptible hitch during rapid desktop traversal. Physical-device, spoken screen-reader and final-domain checks remain open. This report records the pre-deployment review. The [v1.0.0 deployment report](release-v1.md) records the subsequent approval, release and public-domain checks.
 
 ## Scope
 
@@ -49,4 +49,4 @@ Chromium exercised reading, IndexedDB, Web Audio and a live descent with those h
 - [ ] From the map, visit Earthrise and change a lunar phase. At the cosmic frontier, compare the observed field and reconstructed web. Open a source, close it with **Escape**, and confirm the same reading.
 - [ ] With a physical phone, rotate while a study is open. Check safe areas, browser chrome, target reach and interruption/resumption of audio. Repeat a longer trip on battery.
 - [ ] With a screen reader, navigate the map, adjust a study and return from its source. Confirm the destination announcements, descriptions, controls and focus order using actual spoken output.
-- [ ] After deployment approval, inspect the root and one missing asset on the final domain, test the link preview, and verify content encoding, caching, security headers and a cold-network first visit.
+- [x] On the public domain, verify a fresh browser visit, the root and missing-asset responses, social crawler metadata, content encoding, caching and security headers. See the [deployment report](release-v1.md). Physical mobile-network testing remains open.
