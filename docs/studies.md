@@ -2,6 +2,8 @@
 
 The instruments sample a selected wind speed, altitude or optical path. The journey's elevation readout always belongs to the camera. Review date: December 2, 2026.
 
+The [ocean field references](ocean-science.md) cover the four deeper studies, including the comparative organisms and the evidence behind the whale-fall time intervals.
+
 ## Wind and swell
 
 The wind probe varies local short-wave roughness from calm to 12 m/s. An incoming swell with an illustrative 10 s crest-to-crest period continues across the view. A wave buoy can distinguish higher-period swell generated outside the local wind field from shorter-period wind sea. The selected swell period is held constant to isolate the effect of local wind. [NOAA National Data Buoy Center, wave observations](https://www.ndbc.noaa.gov/waveobs.shtml)

@@ -1,6 +1,6 @@
 # Beyond Zero
 
-A browser-based vertical science documentary. Each visit opens at mean sea level. Follow a sunrise from the ocean surface to a marine cloud deck at +3,000 m or a tropical reef at −12 m. Along the way, adjust the local wind, sound the atmosphere and measure how light attenuates underwater.
+A browser-based vertical science documentary. Each visit opens at mean sea level. Rise to a marine cloud deck at +3,000 m, or descend through a sunlit reef, migrating midwater schools and an abyssal whale fall to Challenger Deep at approximately −10,935 m. Each habitat has a field study and a cited, browser-local journal.
 
 ## Local review
 
@@ -16,10 +16,11 @@ Open the local URL Vite prints, usually [localhost on port 5173](http://localhos
 1. Watch the sunrise reflection move across the swell. Use **Ascend** to pass through haze and reach the cloud deck. Press **↓** twice to travel back through the surface and into the ocean. **Home** returns to zero.
 2. Try scrolling over the scene for intermediate positions. A downward wheel or an upward touch swipe descends. Reverse direction during a transition and watch the waterline recede across the lens. At the reef, look for passing fish and moving caustics across the coral.
 3. Select **Trace the swell**, **Sample the clouds** or **Follow the light** at its destination. Drag or tap the slider, or use the arrow keys, Home and End while it has focus. Compare the instrument with the scene. **Journal & source** opens the cited note. Revisit the study from the field journal after a reload.
-4. Open **Journey map** for direct travel to any of the three viewpoints. On a wide screen, the map beside the scene is interactive too. Use the eye icon for an unobstructed view. Tap the scene or press Escape to restore the interface.
+4. Open **Journey map** for direct travel to any of the seven viewpoints. On a wide screen, the map beside the scene is interactive too. Use the eye icon for an unobstructed view. Tap the scene or press Escape to restore the interface.
 5. Let an introduction fade, then use **Show environment details** to bring it back. The settings button at the right of the toolbar can keep introductions visible or enable low power. OS reduced motion also provides still compositions and immediate navigation.
+6. Below the reef, choose **Track the migration** and scrub across 18:00. At midnight, toggle **Observation light** and compare the three living-light behaviors. At the whale fall, move between the three time intervals. At Challenger Deep, sound the water column and compare its depth with Everest. Your probe and the camera have separate readings.
 
-[View screenshots, short recordings and performance observations](docs/visual-review.md).
+[Ocean journey screenshots and recordings](docs/ocean-review.md) · [Previous three-environment review](docs/visual-review.md).
 
 ## Verification
 
@@ -42,7 +43,8 @@ Vercel can import this repository as a Vite project. The checked-in configuratio
 ## Project guide
 
 - [Architecture and extension points](docs/architecture.md)
-- [Desktop and mobile visual review](docs/visual-review.md)
+- [Ocean journey visual review](docs/ocean-review.md)
+- [Surface, atmosphere and reef visual review](docs/visual-review.md)
 - [Artwork and licenses](docs/artwork.md)
 - [Visual and interaction standards](docs/visual-standards.md)
 - [Scientific evidence and asset provenance](docs/science.md)

@@ -12,6 +12,10 @@ describe('field studies', () => {
   it('pairs each environment with a cited study and retains existing journal keys', () => {
     expect(studyByEnvironment).toEqual({
       surface: 'wind-and-swell',
+      twilight: 'night-migration',
+      midnight: 'living-light',
+      abyss: 'whale-fall',
+      hadal: 'trench-pressure',
       air: 'weather-layer',
       reef: 'fading-light',
     })

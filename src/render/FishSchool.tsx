@@ -113,6 +113,10 @@ export function FishSchool({ dense }: { dense: boolean }) {
       useJourney.getState().position,
     ).reef
     uniforms.approach.value = uniforms.visibility.value
+    uniforms.visibility.value *= Math.min(
+      1,
+      Math.max(0, (useJourney.getState().position + 1.65) / 0.65),
+    )
   })
   useEffect(() => () => geometry.dispose(), [geometry])
   if (!skin) return null

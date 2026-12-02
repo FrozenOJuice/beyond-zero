@@ -1,6 +1,51 @@
+import { oceanSources } from './oceanModels'
 import type { Discovery } from './catalog'
 
 export const studies = {
+  'night-migration': {
+    title: 'The daily ascent',
+    label: 'Local solar time',
+    unit: 'h',
+    min: 0,
+    max: 24,
+    step: 0.5,
+    initial: 12,
+    body: 'Many lanternfish spend daylight hours at depth, then rise to feed after dusk. Follow one illustrative migrating cohort through a day. Individuals and species take different routes.',
+    source: oceanSources.migration,
+  },
+  'living-light': {
+    title: 'Signals in the dark',
+    label: 'Light behavior',
+    unit: '',
+    min: 0,
+    max: 2,
+    step: 1,
+    initial: 0,
+    body: 'Compare three uses of biological light across deep pelagic habitats. These field sketches bring together organisms observed at different depths and locations.',
+    source: oceanSources.bioluminescence,
+  },
+  'whale-fall': {
+    title: 'After the fall',
+    label: 'Community stage',
+    unit: '',
+    min: 0,
+    max: 2,
+    step: 1,
+    initial: 2,
+    body: 'Follow the transfer of energy from whale tissue to enriched sediment and oil-rich bones. The pictured fall at 4,500 m is a reconstruction. Stages can overlap and their duration varies.',
+    source: oceanSources.whaleFall,
+  },
+  'trench-pressure': {
+    title: 'The weight of water',
+    label: 'Probe depth',
+    unit: 'm',
+    min: 0,
+    max: 10935,
+    step: 1,
+    initial: 10935,
+    body: 'Set a pressure probe anywhere in the water column. Place Mount Everest on the trench floor at the same vertical scale to find how much water would cover its summit.',
+    source: oceanSources.challenger,
+  },
   'wind-and-swell': {
     title: 'Wind and swell',
     label: 'Local wind',
@@ -57,6 +102,10 @@ export const studies = {
 
 export type StudyId = keyof typeof studies
 export const studyByEnvironment: Readonly<Partial<Record<string, StudyId>>> = {
+  twilight: 'night-migration',
+  midnight: 'living-light',
+  abyss: 'whale-fall',
+  hadal: 'trench-pressure',
   surface: 'wind-and-swell',
   air: 'weather-layer',
   reef: 'fading-light',

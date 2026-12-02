@@ -15,7 +15,7 @@ describe('journey mapping', () => {
     expect(sampleJourney(-0.5).meters).toBeLessThan(0)
   })
   it('is monotonic and retraces identical measured positions', () => {
-    const points = Array.from({ length: 201 }, (_, i) => (i - 100) / 100)
+    const points = Array.from({ length: 601 }, (_, i) => (i - 500) / 100)
     const forward = points.map((p) => sampleJourney(p).meters)
     expect(forward).toEqual([...forward].sort((a, b) => a - b))
     expect(
@@ -26,9 +26,9 @@ describe('journey mapping', () => {
     ).toEqual(forward)
   })
   it('clamps travel and steps to the nearest anchor in either direction', () => {
-    expect([clampTravel(-9), clampTravel(12)]).toEqual([-1, 1])
+    expect([clampTravel(-9), clampTravel(12)]).toEqual([-5, 1])
     expect([nextAnchor(-0.1, 1), nextAnchor(0.4, -1)]).toEqual([0, 0])
-    expect([nextAnchor(-1, -1), nextAnchor(1, 1)]).toEqual([-1, 1])
+    expect([nextAnchor(-1, -1), nextAnchor(1, 1)]).toEqual([-2, 1])
   })
   it('keeps stable content ids and ordered reference points', () => {
     expect(new Set(environments.map((e) => e.id)).size).toBe(

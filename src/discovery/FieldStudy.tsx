@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { isOceanStudy } from './OceanStudy'
 import { Icon } from '../interface/Icons'
 import { useJourney } from '../journey/store'
 import {
@@ -12,11 +13,19 @@ import {
 import { useObservation } from './observation'
 
 export const pointLabels: Record<StudyId, string> = {
+  'night-migration': 'Track the migration',
+  'living-light': 'Observe living light',
+  'whale-fall': 'Revisit the whale fall',
+  'trench-pressure': 'Sound the trench',
   'wind-and-swell': 'Trace the swell',
   'weather-layer': 'Sample the clouds',
   'fading-light': 'Follow the light',
 }
 const symbols = {
+  'night-migration': 'wave',
+  'living-light': 'spectrum',
+  'whale-fall': 'layers',
+  'trench-pressure': 'map',
   'wind-and-swell': 'wave',
   'weather-layer': 'layers',
   'fading-light': 'spectrum',
@@ -143,7 +152,7 @@ function Spectrum({ depth }: { depth: number }) {
     </div>
   )
 }
-const instructions: Record<StudyId, string> = {
+const instructions: Partial<Record<StudyId, string>> = {
   'wind-and-swell': 'Change the local wind over a persistent offshore swell.',
   'weather-layer': 'Move a probe through a model of the lower atmosphere.',
   'fading-light': 'Compare three wavelengths along a pure-water light path.',
@@ -219,7 +228,7 @@ export function FieldStudy({
 
 export function ProbeProjection({ id }: { id: StudyId }) {
   const value = useObservation((s) => s.value)
-  if (id === 'wind-and-swell') return null
+  if (id === 'wind-and-swell' || isOceanStudy(id)) return null
   if (id === 'fading-light')
     return (
       <div aria-hidden="true" className="optical-probe">

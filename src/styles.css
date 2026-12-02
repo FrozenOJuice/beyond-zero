@@ -1272,3 +1272,418 @@ header button {
     display: none;
   }
 }
+
+/* Ocean transect. Photographs and field instruments share the existing editorial palette. */
+.deep-medium,
+.migration-school {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.deep-medium {
+  background: #041222;
+}
+.school-lane {
+  position: absolute;
+  transition: top 1.7s cubic-bezier(0.35, 0, 0.18, 1);
+}
+.school-lane img {
+  max-width: none;
+  animation: drift-school 12s ease-in-out infinite alternate;
+  filter: brightness(0.72) saturate(0.64);
+}
+@keyframes drift-school {
+  from {
+    transform: translate(-22px, 3px) rotate(2deg);
+  }
+  to {
+    transform: translate(25px, -5px) rotate(-3deg);
+  }
+}
+.still *,
+.still *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.water-readout {
+  position: absolute;
+  top: 100px;
+  left: var(--gutter);
+  color: #d1dcd9;
+  text-shadow: 0 1px 6px #07131a;
+}
+.water-heading {
+  font:
+    0.67rem 'IBM Plex Mono',
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  color: #d9c7aa;
+}
+.water-heading span {
+  width: 20px;
+  height: 1px;
+  background: var(--gold);
+}
+.water-values {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font:
+    0.78rem 'IBM Plex Mono',
+    monospace;
+  margin: 9px 0 3px;
+}
+.water-values span + span {
+  border-left: 1px solid #c7d1d355;
+  padding-left: 10px;
+}
+.water-readout small {
+  font-size: 0.75rem;
+  color: #bccacb;
+}
+.survey-lamp {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #e4ece8;
+  border: 1px solid #a7b8ba68;
+  border-radius: 20px;
+  background: #102026b3;
+  margin-top: 8px;
+  padding: 7px 13px;
+  min-height: 36px;
+  font-size: 0.82rem;
+}
+.survey-lamp b {
+  font-size: 0.73rem;
+  color: var(--gold);
+  font-weight: 500;
+}
+.survey-lamp[aria-pressed='true'] {
+  border-color: var(--gold);
+}
+.map-compact {
+  width: 150px;
+}
+.map-stop .map-name {
+  white-space: normal;
+  line-height: 1.1;
+}
+.map-compact .map-label {
+  min-height: 24px;
+}
+.map-label span {
+  color: var(--gold);
+}
+.point-night-migration {
+  left: 49%;
+  top: 41%;
+}
+.point-living-light {
+  left: 50%;
+  top: 42%;
+}
+.point-whale-fall {
+  left: 62%;
+  top: 40%;
+}
+.point-trench-pressure {
+  left: 63%;
+  top: 57%;
+}
+.ocean-study {
+  width: min(386px, calc(100% - 32px));
+  max-height: calc(100% - 100px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+.ocean-study h2 {
+  margin-bottom: 12px;
+}
+.ocean-study .study-source {
+  margin-top: 8px;
+}
+.migration-plot,
+.specimen,
+.trench-section {
+  background: linear-gradient(140deg, #22323880, #12252c22);
+  border-block: 1px solid #a5c2c331;
+  margin: 12px 0;
+  padding: 6px 0;
+}
+.migration-plot svg,
+.signal-sketch,
+.trench-section {
+  display: block;
+  width: 100%;
+}
+.migration-plot text,
+.trench-section text {
+  fill: #d1ded8;
+  font:
+    10px 'IBM Plex Mono',
+    monospace;
+}
+.plot-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-right: 16%;
+  font:
+    0.66rem 'IBM Plex Mono',
+    monospace;
+  color: #c9d3cf;
+}
+.study-result,
+.specimen-caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.86rem;
+  margin-block: 8px;
+}
+.study-result strong {
+  font:
+    0.82rem 'IBM Plex Mono',
+    monospace;
+  color: #efce9f;
+}
+.study-options,
+.succession-options {
+  display: flex;
+  margin: 12px 0;
+  gap: 4px;
+}
+.study-options button,
+.succession-options button {
+  flex: 1;
+  border: 1px solid #8294966b;
+  border-radius: 4px;
+  padding: 5px 4px;
+  font-size: 0.8rem;
+  min-height: 40px;
+}
+.study-options button[aria-pressed='true'],
+.succession-options button[aria-pressed='true'] {
+  border-color: #e9c99a;
+  background: #b09a682b;
+  color: #f4d7ac;
+}
+.specimen {
+  padding: 0 10px;
+}
+.signal-sketch {
+  height: 110px;
+}
+.specimen-caption {
+  border-top: 1px solid #d6e3e023;
+  padding-top: 7px;
+}
+.specimen-caption span {
+  font-size: 0.7rem;
+  color: #b5c8c9;
+}
+.signal-glow {
+  filter: drop-shadow(0 0 4px #a5e7dc);
+  animation: glow-signal 3s ease-in-out both;
+}
+.prey {
+  animation: approach-lure 3s ease-in-out both;
+}
+.worm-swim {
+  animation: leave-decoy 3s ease-out both;
+}
+.decoy {
+  animation: detach-decoy 3s ease-out both;
+}
+@keyframes glow-signal {
+  0% {
+    opacity: 0.12;
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.82;
+  }
+}
+@keyframes approach-lure {
+  from {
+    transform: translateX(-14px);
+  }
+  to {
+    transform: translateX(17px);
+  }
+}
+@keyframes leave-decoy {
+  to {
+    transform: translate(23px, -9px);
+  }
+}
+@keyframes detach-decoy {
+  to {
+    transform: translate(-18px, 8px);
+  }
+}
+.repeat-signal {
+  font-size: 0.81rem;
+  color: #c2e2dc;
+  min-height: 34px;
+}
+.repeat-signal span {
+  margin-left: 5px;
+}
+.succession-options {
+  gap: 0;
+  position: relative;
+}
+.succession-options:before {
+  content: '';
+  position: absolute;
+  top: 11px;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: #b0c1b372;
+}
+.succession-options button {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  border: 0;
+  background: transparent !important;
+  font-size: 0.78rem;
+  z-index: 0;
+}
+.succession-options i {
+  border: 1px solid #adbdb5;
+  background: #223234;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.succession-options [aria-pressed='true'] i {
+  background: var(--gold);
+  outline: 1px solid var(--gold);
+  outline-offset: 3px;
+}
+.trench-section {
+  height: 142px;
+}
+.compare-everest {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  min-height: 34px;
+}
+.compare-everest input {
+  accent-color: var(--gold);
+}
+.observatory[data-environment='hadal'] h1 {
+  font-size: clamp(3.6rem, 7.6vw, 8rem);
+}
+@media (max-width: 640px) {
+  .water-readout {
+    top: 77px;
+    left: 20px;
+  }
+  .water-values {
+    font-size: 0.71rem;
+    gap: 7px;
+  }
+  .water-values span + span {
+    padding-left: 7px;
+  }
+  .water-readout small {
+    font-size: 0.69rem;
+  }
+  .point-night-migration {
+    left: 46%;
+    top: 37%;
+  }
+  .point-living-light {
+    left: 47%;
+    top: 42%;
+  }
+  .point-whale-fall {
+    left: 54%;
+    top: 39%;
+  }
+  .point-trench-pressure {
+    left: 58%;
+    top: 43%;
+  }
+  .ocean-study {
+    max-height: calc(100% - 110px);
+  }
+  .ocean-study .signal-sketch {
+    height: 94px;
+  }
+  .observatory[data-environment='hadal'] h1 {
+    font-size: clamp(3.1rem, 11.5vw, 4.3rem);
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .water-readout {
+    left: auto;
+    right: var(--gutter);
+    top: 64px;
+  }
+  .ocean-study {
+    max-height: calc(100% - 65px);
+  }
+}
+.terminal-sounding {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  margin-top: 16px;
+  padding-top: 10px;
+  border-top: 1px solid #d4c9af5c;
+  font-size: 0.78rem;
+  color: #f0d6af;
+  animation: sounding-arrival 1.4s ease-out both;
+}
+.terminal-sounding i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  box-shadow: 0 0 0 3px #f0c99122;
+}
+.terminal-sounding span {
+  color: #d2dad5;
+  font:
+    0.69rem 'IBM Plex Mono',
+    monospace;
+}
+@keyframes sounding-arrival {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.specimen.quiet .signal-glow {
+  opacity: 0.08;
+}
+.still .specimen.signaled .prey {
+  transform: translateX(17px);
+}
+.still .specimen.signaled .worm-swim {
+  transform: translate(23px, -9px);
+}
+.still .specimen.signaled .decoy {
+  transform: translate(-18px, 8px);
+}

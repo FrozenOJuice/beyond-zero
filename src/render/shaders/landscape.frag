@@ -5,6 +5,7 @@ uniform vec2 eye;
 uniform vec3 spectrum;
 uniform float reliefReady, roll, wind, sounding, lightProbe;
 uniform float time, aspect, seaAspect, otherAspect, travel, waterline, cloud, reef, otherReady, depthMeters;
+uniform float departure;
 const float horizon=.485;
 const float sunX=.688;
 
@@ -195,7 +196,8 @@ void main(){
     else if(travel>.94)color=atmosphere(st);
     else color=cloudPassage(st);
     if(otherReady<1.)color=mix(ocean(st),color,otherReady);
-  }else{color=ocean(st);}
+  }else{color=travel < -.48 ? vec3(.022,.14,.18) : ocean(st);}
+  color=mix(color,vec3(.0012,.006,.016),smoothstep(0.,1.,departure));
   gl_FragColor=vec4(color,1.);
   #include <colorspace_fragment>
 }

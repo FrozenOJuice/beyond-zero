@@ -19,6 +19,9 @@ import {
 import { useJourney } from '../journey/store'
 import { sampleJourney } from '../journey/model'
 import { opticalFrame } from './optics'
+import { TransitWater } from './TransitWater'
+import { DeepPlate } from './DeepPlate'
+import { oceanStops } from './deepWater'
 import { WaterColumn } from './WaterColumn'
 import { cameraDrift } from './camera'
 import { cloudNoise } from './cloudNoise'
@@ -29,6 +32,9 @@ import vertex from './shaders/landscape.vert?raw'
 import fragment from './shaders/landscape.frag?raw'
 
 interface SceneProps {
+  plates: ReadonlyMap<string, HTMLImageElement>
+  abyssStage?: HTMLImageElement
+  lamp: boolean
   sea: HTMLImageElement
   destination: HTMLImageElement | null
   onUnavailable: () => void
@@ -39,7 +45,7 @@ function textureFrom(image: HTMLImageElement) {
   texture.needsUpdate = true
   return texture
 }
-function Landscape({ sea, destination, onUnavailable }: SceneProps) {
+function Landscape({ sea, destination }: SceneProps) {
   const gl = useThree((s) => s.gl)
   const pointer = useRef(new Vector2())
   const look = useRef(new Vector2())
@@ -63,6 +69,7 @@ function Landscape({ sea, destination, onUnavailable }: SceneProps) {
       spectrum: { value: new Vector3(1, 1, 1) },
       lightProbe: { value: 0 },
       depthMeters: { value: 0 },
+      departure: { value: 0 },
       travel: { value: 0 },
       waterline: { value: 0 },
       cloud: { value: 0 },
@@ -74,15 +81,6 @@ function Landscape({ sea, destination, onUnavailable }: SceneProps) {
   useLayoutEffect(() => {
     if (material.current) material.current.uniforms = uniforms
   }, [uniforms])
-  useEffect(() => {
-    const canvas = gl.domElement
-    const lost = (event: Event) => {
-      event.preventDefault()
-      onUnavailable()
-    }
-    canvas.addEventListener('webglcontextlost', lost)
-    return () => canvas.removeEventListener('webglcontextlost', lost)
-  }, [gl, onUnavailable])
   useEffect(() => {
     const view = gl.domElement.closest('.viewport')
     if (!view) return
@@ -156,7 +154,7 @@ function Landscape({ sea, destination, onUnavailable }: SceneProps) {
       : 0
     uniforms.otherReady.value = readiness.current
     uniforms.aspect.value = size.width / size.height
-    const drift = cameraDrift(uniforms.time.value, position)
+    const drift = cameraDrift(uniforms.time.value, Math.max(-1, position))
     look.current.lerp(pointer.current, 1 - Math.exp(-dt * 3))
     uniforms.eye.value.set(
       drift.x + 0.023 * look.current.x,
@@ -176,10 +174,11 @@ function Landscape({ sea, destination, onUnavailable }: SceneProps) {
         bands[2]!.transmission,
       )
     }
-    uniforms.travel.value = position
+    uniforms.departure.value = Math.min(1, Math.max(0, (-position - 1) / 0.85))
+    uniforms.travel.value = Math.max(-1, position)
     uniforms.depthMeters.value = Math.max(
       0,
-      -sampleJourney(position).elevationMeters,
+      -sampleJourney(Math.max(-1, position)).elevationMeters,
     )
     uniforms.waterline.value = optics.waterline
     uniforms.cloud.value = optics.cloud
@@ -199,10 +198,32 @@ function Landscape({ sea, destination, onUnavailable }: SceneProps) {
     </mesh>
   )
 }
+function ContextEvents({ onUnavailable }: { onUnavailable: () => void }) {
+  const gl = useThree((s) => s.gl)
+  useEffect(() => {
+    const canvas = gl.domElement
+    const lost = (event: Event) => {
+      event.preventDefault()
+      onUnavailable()
+    }
+    canvas.addEventListener('webglcontextlost', lost)
+    return () => canvas.removeEventListener('webglcontextlost', lost)
+  }, [gl, onUnavailable])
+  return null
+}
 function Scene(props: SceneProps) {
   const [quality, setQuality] = useState(() =>
     window.innerWidth < 750 || window.devicePixelRatio > 1.5 ? 2 : 3,
   )
+  const visiblePlates = useJourney((s) =>
+    oceanStops.reduce(
+      (mask, env, i) =>
+        Math.abs(s.position - env.anchor) < 0.96 ? mask | (1 << i) : mask,
+      0,
+    ),
+  )
+  const inOcean = useJourney((s) => s.position < -1)
+  const shallow = useJourney((s) => s.position > -1.98)
   const diving = useJourney((s) => s.position < 0)
   return (
     <Canvas
@@ -227,6 +248,7 @@ function Scene(props: SceneProps) {
       }}
       fallback={null}
     >
+      <ContextEvents onUnavailable={props.onUnavailable} />
       <PerformanceMonitor
         ms={600}
         iterations={quality === 0 ? 9 : 5}
@@ -235,11 +257,22 @@ function Scene(props: SceneProps) {
           quality === 0 ? props.onUnavailable() : setQuality(quality - 1)
         }
       />
-      <Landscape {...props} />
-      {diving && props.destination && (
+      <color attach="background" args={['#041222']} />
+      {shallow && <Landscape {...props} />}
+      {inOcean && <TransitWater />}
+      {oceanStops.map((env, i) => {
+        if (!(visiblePlates & (1 << i))) return null
+        const img =
+          (env.id === 'abyss' && props.abyssStage) ||
+          props.plates.get(env.image)
+        return img ? (
+          <DeepPlate key={env.id} env={env} image={img} lamp={props.lamp} />
+        ) : null
+      })}
+      {diving && (
         <>
-          <FishSchool dense={quality >= 2} />
-          <WaterColumn dense={quality >= 2} />
+          {shallow && props.destination && <FishSchool dense={quality >= 2} />}
+          <WaterColumn dense={quality >= 2} lamp={props.lamp} />
         </>
       )}
     </Canvas>

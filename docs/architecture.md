@@ -22,10 +22,18 @@ A high-density or small display starts at 1× resolution. A larger display can s
 
 Travel reshapes the cutoff of a synthesized noise bed and the amplitude of a slow swell. Sound starts with a user gesture. Closing the audio context releases its nodes.
 
+## Below the reef
+
+The same journey coordinate continues from −1 at the reef to −5 at the trench floor. The ecology labels change at physical zone boundaries. Direct navigation scales duration with visual distance and accepts a new destination during the trip.
+
+The deep-water renderer uses the existing WebGL context. It retains the reef optics until the reef recedes, then releases that material, relief texture and fish school. The decoded plate window reaches about one visual interval on either side of the camera. Only stations within 0.96 of the camera upload a color texture, bounding deep station geometry to two layers at a time. Adjacent layers share a suspended-particle field. A four-sample water-volume pass changes from diffuse blue water to darkness and then a sediment-filled pool of survey light. Subject masks and floor perspective displace close anatomy and terrain independently from distant water. Eye motion and survey composition are illustrative.
+
+The migration study moves transparent fish at different apparent distances. The lamp controls a localized midnight exposure while leaving the anglerfish lure luminous. An abyssal stage change loads its requested image and blends registered exposures, disposing the outgoing GPU texture after the blend. Removing an image from the window releases its application reference and callback. The browser manages its HTTP cache. All four experiments remain legible with still imagery, including static signal states, a trace of the migrating cohort and a pressure probe drawn to vertical scale.
+
 ## Adding content
 
-1. Author a calibrated viewpoint in `src/environments/registry.ts` with a stable ID, independently chosen visual anchor, signed physical elevation, narration and a local plate. Keep the anchors sorted and preserve the zero origin. The current three-scene optical sequence is authored specifically for these views. A future chapter needs its own camera path, optical treatment and transition review.
-2. The journey map takes only its selectable stops from the environment registry. It gives each side of sea level half the rail, spaces its registered stops by rank and interpolates the position marker between adjacent stops. Additional stops extend the scrollable rail.
+1. Author a calibrated viewpoint in `src/environments/registry.ts` with a stable ID, independently chosen visual anchor, signed physical elevation, narration and a local plate. Keep the anchors sorted and preserve the zero origin. The surface, cloud and reef optics share the original landscape material. Each deep stop has its own source-space focal point and relief treatment. Review the retained media window and both approaches when extending the route.
+2. The journey map takes only its selectable stops from the environment registry. It opens with sea level centered in a three-stop window. The compact rail follows the observer while the expanded transect shows every station and its signed elevation. Both interpolate the position marker between adjacent stops.
 3. Append discoveries independently to `src/discovery/catalog.ts`. Provide a stable ID, environment ID, observation and primary-source link. Related notes appear in the note panel. The `fading-light` ID remains readable for journals created during Phase 1.
 4. An interactive study adds a model to `src/discovery/studies.ts`, an environment association, an in-scene control and the corresponding visual response. `observation.ts` holds the active study and probe value for the current visit. Entering a study pauses travel input while leaving the environmental render loop active. Replaying from a journal entry navigates back to its environment.
 5. Record measurements and sources in the science guide, and add art provenance and licenses to the artwork register. Exercise both directions and both rendering modes before publishing a new sequence.

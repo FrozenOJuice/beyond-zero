@@ -5,8 +5,39 @@ export interface Discovery {
   title: string
   body: string
   source: { name: string; url: string }
+  references?: readonly { name: string; url: string }[]
 }
 export const discoveries: readonly Discovery[] = [
+  ...(
+    [
+      ['night-migration', 'twilight'],
+      ['living-light', 'midnight'],
+      ['whale-fall', 'abyss'],
+      ['trench-pressure', 'hadal'],
+    ] as const
+  ).map(([id, environment]) => ({
+    id,
+    environment,
+    title: studies[id].title,
+    body: studies[id].body,
+    source: studies[id].source,
+  })),
+  {
+    id: 'hadal-amphipods',
+    environment: 'hadal',
+    title: 'Life below the fish record',
+    body: 'Hirondellea gigas amphipods have been collected at 10,929 m in the Mariana Trench. The deepest filmed fish was a snailfish at 8,336 m in a different trench. The Challenger Deep scene depicts invertebrate habitat.',
+    source: {
+      name: 'Lan and colleagues · Challenger Deep amphipods',
+      url: 'https://pubmed.ncbi.nlm.nih.gov/28429829/',
+    },
+    references: [
+      {
+        name: 'NOAA · Deepest observed fish',
+        url: 'https://oceanexplorer.noaa.gov/ocean-fact/what-is-the-deepest-living-fish/',
+      },
+    ],
+  },
   {
     id: 'wind-and-swell',
     environment: 'surface',

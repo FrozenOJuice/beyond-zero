@@ -1,0 +1,44 @@
+# Ocean journey field references
+
+Reviewed December 2, 2026. The descent connects four reconstructed habitats. Its route compresses horizontal geography and travel time. The organism arrangements, camera exposures, migration clock and whale-fall timeline are illustrative. The measured Challenger Deep depth, published species records and reference elevations below have independent origins.
+
+| Habitat  | Depth range below mean sea level | Authored viewpoint                        | Model temperature | Model absolute pressure |
+| -------- | -------------------------------- | ----------------------------------------- | ----------------: | ----------------------: |
+| Twilight | 200–1,000 m                      | 600 m in open water                       |            7.0 °C |                 6.1 MPa |
+| Midnight | 1,000–4,000 m                    | 2,200 m in open water                     |            2.3 °C |                22.3 MPa |
+| Abyss    | 4,000–6,000 m                    | Whale fall on a 4,500 m sediment plain    |            1.5 °C |                45.8 MPa |
+| Hadal    | 6,000 m to the trench floor      | Challenger Deep at approximately 10,935 m |           2.45 °C |               113.0 MPa |
+
+These zone breaks follow NOAA's educational convention. Local water clarity and the height of the seabed vary. Marine snow includes sinking organic aggregates, fecal material and associated particles. Sediment stirred near the floor contributes an additional suspended load. [NOAA Ocean Exploration, light and ocean zones](https://oceanexplorer.noaa.gov/ocean-fact/light-distributed/) · [NOAA Ocean Exploration, marine snow](https://oceanexplorer.noaa.gov/ocean-fact/marinesnow/)
+
+## Twilight and the daily migration
+
+Many lanternfish and other midwater animals rise toward food-rich surface waters as light fades. At dawn, they descend into darker water where visual predators have less reach. The study uses one example school, at an illustrative 600 m by day and 80 m by night. It changes depth smoothly during 05:00–07:00 and 17:00–19:00 local solar time. Species, age, predators, water properties and latitude all influence the actual pattern. A resident jelly can drift separately from the migrating school. For example, the range MBARI gives for the crown jellies _Atolla_ begins at 500 m. [MBARI, visual observations of lanternfish and krill migration](https://www.mbari.org/news/running-the-gauntlet-deep-sea-animals-face-multiple-dangers-in-their-daily-migration/) · [MBARI, crown jellies](https://www.mbari.org/animal/deep-sea-crown-jelly/)
+
+## Midnight and the uses of light
+
+The optional observation lamp represents artificial survey illumination. A bright photograph or instrument view can reveal an animal that would look almost invisible between natural light displays. MBARI records adult bigfin squid, _Magnapinna_, at depths including the 2,200 m viewpoint. Their long appendages are distinctive. Their feeding technique remains under study. [MBARI, bigfin squid](https://www.mbari.org/animal/bigfin-squid/)
+
+The three demonstrations compare examples from different depth bands and localities.
+
+- **Hunting.** A female black seadevil, _Melanocetus johnsonii_, holds a bioluminescent lure above her mouth. Prey approaching the light come within striking distance. [MBARI, life in the midnight zone](https://annualreport.mbari.org/2020/story/finding-resilience-and-relaxation-in-the-midnight-zone)
+- **Communication.** Mature female _Japetella diaphana_ can display a luminous ring around the mouth. A signal to potential mates is the proposed function. MBARI places this midwater octopus at 200–1,200 m, including the upper midnight zone. [MBARI, luminous ring](https://annualreport.mbari.org/2020/story/finding-resilience-and-relaxation-in-the-midnight-zone) · [MBARI, midwater octopus range](https://www.mbari.org/animal/midwater-octopus/)
+- **Defence.** A disturbed _Swima_ worm can shed a small green-glowing sac and swim away while the light persists. MBARI reports 2,700–3,600 m for this northeastern Pacific example. [MBARI, bomber worm](https://www.mbari.org/animal/bomber-worm/) · [Osborn et al., original species and behavior report](https://doi.org/10.1126/science.1172488)
+
+## Abyss and whale-fall succession
+
+An actual abyssal example is the partial Antarctic minke whale skeleton found at 4,204 m off Brazil. It supported bone-eating _Osedax_ worms, amphipods and other invertebrates. This observation supports the reconstructed abyssal habitat. The illustrated carcass at 4,500 m has an authored location and composition. [Sumida et al., abyssal whale-fall survey](https://doi.org/10.1038/srep22139)
+
+The study follows changing food resources. Scavengers consume soft tissue, small invertebrates colonize enriched sediment, and microbial decomposition of bone lipids produces sulfide that can support sulfur-oxidizing communities. The stages overlap. California time-series observations found different durations even for two carcasses in the same broad region. Carcass size, fat content, oxygen, burial and scavenger access influence the sequence. The three time labels describe representative intervals and can encompass years or decades for large skeletons. _Osedax_ and sulfur-oxidizing bacteria use distinct resources at a fall. [Smith and Baco, observed time series and succession](https://www.soest.hawaii.edu/oceanography/faculty/csmith/Files/Smith%20and%20Baco%202003.pdf) · [Smith et al., ecological variability](https://doi.org/10.1146/annurev-marine-010213-135144)
+
+## Hadal organisms, pressure and scale
+
+Submersible transects found a maximum seafloor depth of **10,935 ±6 m** below mean sea level in the eastern basin of Challenger Deep (95% confidence). The transect's rock walls and sediment channel are artistic interpretations of trench topography. Small _Hirondellea gigas_ amphipods were sampled at 10,929 m. The deepest filmed snailfish record reported by NOAA is 8,336 m in the Izu–Ogasawara Trench. The Challenger Deep floor scene therefore reserves mobile fauna for invertebrates. [Greenaway et al., measured Challenger Deep depth](https://repository.library.noaa.gov/view/noaa/33477) · [Amphipod collection record](https://pubmed.ncbi.nlm.nih.gov/28429829/) · [NOAA, deepest observed fish](https://oceanexplorer.noaa.gov/ocean-fact/what-is-the-deepest-living-fish/)
+
+The scale comparison uses Everest's **8,848.86 m** snow-surface elevation above sea level, jointly announced by Nepal and China. Placing that vertical interval against the 10,935 m water column leaves **2,086.14 m** over its upper end. This compares two datum-referenced intervals. Local topographic prominence and an actual mountain's base elevation are separate measurements. [Joint summit elevation announcement](https://www.fmprc.gov.cn/eng/gjhdq_665435/2675_665437/2752_663508/2754_663512/202406/t20240607_11411566.html)
+
+## Instrument models
+
+- **Pressure.** Invert the Saunders standard-seawater relation `z = b·p − c·p²`, with depth `z` in meters and sea pressure `p` in decibars. At the reference latitude 11.37° N, `b = 1 − (5.92 + 5.25 sin² φ) × 10⁻³` and `c = 2.21 × 10⁻⁶`. Convert the result to MPa and add one standard atmosphere (0.101325 MPa) for **absolute pressure**. The depth relation assumes standard seawater at 0 °C and salinity 35. It is independent of the illustrative thermal profile. As a scale check, a 2015 Challenger Deep sensor at 10,829.7 m recorded 11,161.4 dbar of sea pressure. Local gravity, atmospheric pressure and water properties matter in precision bathymetry. [Saunders, original conversion](https://journals.ametsoc.org/view/journals/phoc/11/4/1520-0485_1981_011_0573_pcoptd_2_0_co_2.xml) · [Dziak et al., measured pressure](https://tos.org/oceanography/article/ambient-sound-at-challenger-deep-mariana-trench)
+- **Temperature.** Linear interpolation connects a warm upper layer, a thermocline and cold deep water. The small increase within the trench represents in-situ temperature. The 2015 deployment reported surface water near 28.4 °C and bottom water near 2.45 °C. The app's intermediate control points are illustrative approximations. [NOAA, deep-ocean conditions](https://oceanexplorer.noaa.gov/ocean-fact/deep-ocean/) · [Dziak et al., 2015 temperature observations](https://tos.org/oceanography/article/ambient-sound-at-challenger-deep-mariana-trench)
+- **Daylight.** The representative clear-water curve transmits 1% of surface daylight per 200 m, giving `I(z)/I(0) = 0.01^(z/200)`. Below the 1,000 m convention the model sets the solar contribution to zero, including at the boundary itself. The fixed coefficient serves as an illustrative attenuation profile. Wavelength, suspended material and surface conditions change a real light field. Bioluminescence, artificial lighting and display exposure are separate from this fraction. [NOAA, sunlight penetration and variability](https://oceanservice.noaa.gov/facts/light_travel.html)

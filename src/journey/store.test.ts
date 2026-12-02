@@ -20,7 +20,7 @@ describe('navigation intentions', () => {
     journey().setReduced(true)
     journey().move(-60)
     journey().go(Number.NaN)
-    expect(journey().position).toBe(-1)
+    expect(journey().position).toBe(-5)
     journey().move(60)
     expect(journey().position).toBe(1)
   })

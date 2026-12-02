@@ -36,6 +36,10 @@ The local texture `public/media/chromis.webp` is a 256 × 118 pixel transparent 
 
 The reef and cloud plates have original grayscale relief guides for near-field parallax. The register includes their dimensions, sizes, registration landmarks and authoring method. [Depth guide record](depth-assets.md)
 
+## Ocean journey assets
+
+The [pelagic register](pelagic-art.md) documents the twilight and midnight images and the transparent lanternfish. The [benthic register](benthic-art.md) covers the three registered whale-fall exposures and Challenger Deep. Both records include generation prompts, local file sizes, crop guidance, and project asset terms.
+
 ## Other assets
 
 The shaders, interface icons, mark and synthesized ambience are original project work. The bundled typefaces are licensed under SIL Open Font License 1.1. Their copyright notices and full terms are distributed with the build. [Baskervville](../public/licenses/Baskervville-OFL.txt) · [DM Sans](../public/licenses/DM-Sans-OFL.txt) · [IBM Plex Mono](../public/licenses/IBM-Plex-Mono-OFL.txt)

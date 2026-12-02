@@ -25,3 +25,9 @@ Anchor each invitation to a subject in the scene. Keep the wave marker below the
 Introductory text fades 9.5 seconds after settling. Keyboard focus, an explicit recall, reduced motion and the option to keep introductions visible support uninterrupted reading. The eye control removes the instruments and shading so the scene fills the screen. Retain directional keyboard and touch travel in that mode, and return focus to the eye control when the interface is restored.
 
 Review motion from both directions. Foreground features should move more than distant features; the horizon should stay coherent as the observer moves. Inspect the wet edge, cloud entrance and cloud exit separately. Capture an emulated phone and a wide viewport, and verify that the live canvas survives the whole capture.
+
+## Deep ocean
+
+Reserve red and violet for anatomy revealed in weak observation light. Keep the twilight jelly readable against blue water and retain the anglerfish lure when the observation lamp is off. Below the natural-light boundary, use localized survey illumination for the sediment plain and trench wall. Preserve open water and empty sediment in the composition. For whale-fall comparisons, maintain the camera and the position of the skull across all three stages.
+
+Mark reconstructed conditions in the water-column readout. Keep comparative biology sketches visibly separate from the station animals. The final sounding can linger at the floor with its survey uncertainty. Inspect the narrow crop, the entire descent in motion, changes of direction, the observation lamp and each study. [Phase 3 review](ocean-review.md)

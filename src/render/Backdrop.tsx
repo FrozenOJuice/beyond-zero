@@ -3,6 +3,7 @@ import {
   Suspense,
   Component,
   useCallback,
+  useEffect,
   useState,
   type ReactNode,
 } from 'react'
@@ -10,7 +11,11 @@ import { useJourney } from '../journey/store'
 import { environments } from '../environments/registry'
 import { sampleJourney } from '../journey/model'
 import { useObservation } from '../discovery/observation'
+import { sampleMigration } from '../discovery/oceanModels'
 import { sampleLight } from '../discovery/studies'
+import { useOceanPlates } from './useOceanPlates'
+import { oceanStops, reefDeparture, stationVisibility } from './deepWater'
+import { MigrationSchool } from './MigrationSchool'
 import { opticalFrame } from './optics'
 
 const Landscape = lazy(() => import('./Scene'))
@@ -27,16 +32,35 @@ class SceneBoundary extends Component<
     return this.state.failed ? null : this.props.children
   }
 }
-export function Backdrop({ lowPower }: { lowPower: boolean }) {
+export function Backdrop({
+  lowPower,
+  lamp,
+}: {
+  lowPower: boolean
+  lamp: boolean
+}) {
   const position = useJourney((s) => s.position)
   const reduced = useJourney((s) => s.reduced)
-  const { lower, upper } = sampleJourney(position)
-  const next = position > 0 ? upper : position < 0 ? lower : null
+  const { lower, upper } = sampleJourney(Math.max(-1, position))
+  const next =
+    position > 0 ? upper : position < 0 && position > -1.98 ? lower : null
   const { waterline, cloud, mist } = opticalFrame(position)
   const [sea, setSea] = useState<HTMLImageElement | null>(null)
   const [loaded, setLoaded] = useState<HTMLImageElement | null>(null)
+  useEffect(() => {
+    if (!next) setLoaded(null)
+  }, [next])
   const study = useObservation((s) => s.id)
   const value = useObservation((s) => s.value)
+  const plates = useOceanPlates(position, study === 'whale-fall' ? value : null)
+  const abyssStage =
+    study === 'whale-fall' && value < 2
+      ? plates.get(
+          value === 0
+            ? '/media/abyss-early.webp'
+            : '/media/abyss-enrichment.webp',
+        )
+      : undefined
   const [lost, setLost] = useState(false)
   const stopEffects = useCallback(() => setLost(true), [])
   const destination =
@@ -100,18 +124,57 @@ export function Backdrop({ lowPower }: { lowPower: boolean }) {
           }}
         />
       )}
+      {position < -1 && (
+        <div
+          className="deep-medium"
+          style={{ opacity: reefDeparture(position) }}
+        />
+      )}
+      {oceanStops.map((env) => {
+        const img = (env.id === 'abyss' && abyssStage) || plates.get(env.image)
+        if (!img) return null
+        return (
+          <img
+            alt=""
+            key={env.id}
+            className="scene-plate deep-static"
+            src={img.src}
+            style={{
+              objectPosition: env.focus! * 100 + '% center',
+              opacity: stationVisibility(position, env.anchor),
+              filter:
+                env.id === 'midnight' && !lamp
+                  ? 'brightness(.48) saturate(.7)'
+                  : env.id === 'twilight' && study === 'night-migration'
+                    ? 'brightness(' +
+                      (0.64 + 0.36 * sampleMigration(value).dayFraction) +
+                      ')'
+                    : undefined,
+            }}
+          />
+        )
+      })}
       {sea && !lost && !lowPower && !reduced && (
         <SceneBoundary>
           <Suspense fallback={null}>
             <Landscape
               sea={sea}
               destination={destination}
+              plates={plates}
+              abyssStage={abyssStage}
+              lamp={lamp}
               onUnavailable={stopEffects}
             />
           </Suspense>
         </SceneBoundary>
       )}
 
+      {Math.abs(position + 2) < 0.92 && (
+        <MigrationSchool
+          position={position}
+          still={lowPower || lost || reduced}
+        />
+      )}
       <div className="scene-shade" />
     </div>
   )

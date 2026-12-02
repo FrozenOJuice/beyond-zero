@@ -18,6 +18,8 @@ import {
 } from './discovery/FieldStudy'
 import { studyByEnvironment, studies, type StudyId } from './discovery/studies'
 import { useObservation } from './discovery/observation'
+import { OceanStudy, isOceanStudy } from './discovery/OceanStudy'
+import { OceanReadout } from './interface/OceanReadout'
 import { Panel } from './interface/Panel'
 type PanelName = 'journal' | 'note' | 'atlas' | 'settings' | null
 
@@ -33,6 +35,7 @@ export default function App() {
   const [saved, setSaved] = useState<string[]>([])
   const [temporary, setTemporary] = useState(false)
   const [lowPower, setLowPower] = useState(false)
+  const [lamp, setLamp] = useState(false)
   const [clean, setClean] = useState(false)
   const [faded, setFaded] = useState(false)
   const [keepTitles, setKeepTitles] = useState(false)
@@ -197,7 +200,14 @@ export default function App() {
         ref={view}
         aria-label="Interactive environment"
       >
-        <Backdrop lowPower={lowPower} />
+        <Backdrop lowPower={lowPower} lamp={lamp} />
+        {!clean && (
+          <OceanReadout
+            lamp={lamp}
+            onLamp={() => setLamp(!lamp)}
+            study={!!study}
+          />
+        )}
 
         {clean ? (
           <button
@@ -230,6 +240,12 @@ export default function App() {
                     <span>.</span>
                   </h1>
                   <p>{description}</p>
+                  {title === 'Challenger Deep' && (
+                    <div className="terminal-sounding">
+                      <i />
+                      End of descent <span>Survey uncertainty ±6 m</span>
+                    </div>
+                  )}
                   {localNotes.length > 0 && (
                     <button
                       className="field-note"
@@ -262,7 +278,10 @@ export default function App() {
                     Show environment details
                   </button>
                 )}
-                <JourneyMap onTravel={travel} />
+                <JourneyMap
+                  onTravel={travel}
+                  onExpand={() => setPanel('atlas')}
+                />
                 {currentStudy && atAnchor && settled && (
                   <ObservationPoint
                     id={currentStudy}
@@ -274,14 +293,26 @@ export default function App() {
             {study && (
               <>
                 <ProbeProjection id={study} />
-                <FieldStudy
-                  id={study}
-                  still={lowPower}
-                  onClose={closeStudy}
-                  onSource={() =>
-                    openNote(discoveries.find((n) => n.id === study)!)
-                  }
-                />
+                {isOceanStudy(study) ? (
+                  <OceanStudy
+                    key={study}
+                    id={study}
+                    onClose={closeStudy}
+                    still={lowPower || reduced}
+                    onSource={() =>
+                      openNote(discoveries.find((n) => n.id === study)!)
+                    }
+                  />
+                ) : (
+                  <FieldStudy
+                    id={study}
+                    still={lowPower}
+                    onClose={closeStudy}
+                    onSource={() =>
+                      openNote(discoveries.find((n) => n.id === study)!)
+                    }
+                  />
+                )}
               </>
             )}
           </>
@@ -328,6 +359,13 @@ export default function App() {
               <a href={note.source.url} target="_blank" rel="noreferrer">
                 {note.source.name} ↗
               </a>
+              {note.references?.map((ref) => (
+                <p key={ref.url}>
+                  <a href={ref.url} target="_blank" rel="noreferrer">
+                    {ref.name} ↗
+                  </a>
+                </p>
+              ))}
               <div className="saved">
                 <Icon name="check" size={15} />
                 {!saved.includes(note.id)

@@ -16,6 +16,10 @@ Sources reviewed December 2, 2026. All scene images are generated scientific ill
 
 The three interactive probes have separate measurement models. Constants, units, primary sources and the limits of each model are recorded in the [field study reference](studies.md).
 
+## Ocean descent
+
+For the four deeper stations, the [ocean science reference](ocean-science.md) records depth bands, pressure and light equations, temperature assumptions, biological limits and uncertainty in the deepest measured sounding.
+
 ## Extending the evidence
 
 Record the primary institution or research paper, URL, review date, units, reference frame, and uncertainty or natural variability with each new claim. Distinguish an authored camera position from a measured boundary. Include a readable citation in each field note and retain its stable journal ID across editorial updates.
