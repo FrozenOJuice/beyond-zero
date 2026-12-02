@@ -1,5 +1,5 @@
 import { skyStudiesByEnvironment } from './spaceStudies'
-import { studies } from './studies'
+import { studies, type StudyId } from './studies'
 export interface Discovery {
   id: string
   environment: string
@@ -7,6 +7,32 @@ export interface Discovery {
   body: string
   source: { name: string; url: string }
   references?: readonly { name: string; url: string }[]
+}
+const supportingSources: Partial<Record<StudyId, Discovery['references']>> = {
+  'living-light': [
+    {
+      name: 'MBARI · Bomber worm',
+      url: 'https://www.mbari.org/animal/bomber-worm/',
+    },
+  ],
+  'whale-fall': [
+    {
+      name: 'Smith and Baco · Whale-fall succession',
+      url: 'https://www.soest.hawaii.edu/oceanography/faculty/csmith/Files/Smith%20and%20Baco%202003.pdf',
+    },
+  ],
+  'planet-atlas': [
+    {
+      name: 'JPL · Planetary orbital elements',
+      url: 'https://ssd.jpl.nasa.gov/planets/approx_pos.html',
+    },
+  ],
+  'ancient-light': [
+    {
+      name: 'Planck Collaboration · Expansion parameters',
+      url: 'https://arxiv.org/abs/1807.06209',
+    },
+  ],
 }
 export const discoveries: readonly Discovery[] = [
   {
@@ -51,6 +77,7 @@ export const discoveries: readonly Discovery[] = [
     title: studies[id].title,
     body: studies[id].body,
     source: studies[id].source,
+    references: supportingSources[id] ?? [],
   })),
   ...(
     [
@@ -65,6 +92,7 @@ export const discoveries: readonly Discovery[] = [
     title: studies[id].title,
     body: studies[id].body,
     source: studies[id].source,
+    references: supportingSources[id] ?? [],
   })),
   {
     id: 'hadal-amphipods',

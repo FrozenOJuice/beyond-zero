@@ -2,9 +2,11 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { Icon } from './Icons'
 export function Panel({
   title,
+  pageId,
   onClose,
   children,
 }: {
+  pageId?: string | undefined
   title: string
   onClose: () => void
   children: ReactNode
@@ -15,6 +17,13 @@ export function Panel({
     dialog.showModal()
     return () => dialog.close()
   }, [])
+  useEffect(() => {
+    const dialog = ref.current!
+    dialog.scrollTop = 0
+    dialog
+      .querySelector<HTMLElement>('#panel-title')
+      ?.focus({ preventScroll: true })
+  }, [pageId])
   return (
     <dialog
       ref={ref}
@@ -29,7 +38,9 @@ export function Panel({
     >
       <section className="panel-body">
         <div className="panel-heading">
-          <h2 id="panel-title">{title}</h2>
+          <h2 id="panel-title" tabIndex={-1}>
+            {title}
+          </h2>
           <button
             autoFocus
             className="round-button"

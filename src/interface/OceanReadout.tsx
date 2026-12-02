@@ -22,17 +22,15 @@ export function OceanReadout({
       aria-label="Modeled ocean conditions"
     >
       {!study && (
-        <>
-          <div className="water-heading">
+        <details className="water-conditions">
+          <summary className="water-heading">
             <span />
-            Water column · model
-          </div>
+            Water conditions
+          </summary>
           <div className="water-values">
-            <span title="Estimated temperature">
-              {conditions.temperatureC.toFixed(1)} °C
-            </span>
-            <span title="Estimated absolute pressure">
-              {conditions.absolutePressureMPa.toFixed(1)} MPa abs.
+            <span>Water {conditions.temperatureC.toFixed(1)} °C</span>
+            <span>
+              Pressure {conditions.absolutePressureMPa.toFixed(1)} MPa abs.
             </span>
             <span>{conditions.lightLabel}</span>
           </div>
@@ -41,7 +39,7 @@ export function OceanReadout({
               ? 'Survey light · illustrative reconstruction'
               : 'Illustrative reconstruction'}
           </small>
-        </>
+        </details>
       )}
       {midnight && (
         <button className="survey-lamp" onClick={onLamp} aria-pressed={lamp}>

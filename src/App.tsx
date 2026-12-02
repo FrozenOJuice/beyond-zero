@@ -4,6 +4,11 @@ import { narrationAt } from './environments/narration'
 import { useNavigation } from './journey/useNavigation'
 import { Backdrop } from './render/Backdrop'
 import { environments } from './environments/registry'
+import {
+  FieldJournal,
+  FieldNote,
+  type JournalMode,
+} from './discovery/FieldJournal'
 import { discoveries, type Discovery } from './discovery/catalog'
 import { readJournal, recordDiscovery } from './discovery/journal'
 import { useAmbience } from './audio/useAmbience'
@@ -14,9 +19,8 @@ import {
   FieldStudy,
   ProbeProjection,
   ObservationPoint,
-  pointLabels,
 } from './discovery/FieldStudy'
-import { studyByEnvironment, studies, type StudyId } from './discovery/studies'
+import { studyByEnvironment, type StudyId } from './discovery/studies'
 import { useObservation } from './discovery/observation'
 import { OceanStudy, isOceanStudy } from './discovery/OceanStudy'
 import type { Sightline } from './render/worldFrame'
@@ -36,6 +40,8 @@ export default function App() {
 
   const [panel, setPanel] = useState<PanelName>(null)
   const [note, setNote] = useState<Discovery>()
+  const [journalMode, setJournalMode] = useState<JournalMode | null>(null)
+  const [journalPlace, setJournalPlace] = useState('surface')
   const [saved, setSaved] = useState<string[]>([])
   const [temporary, setTemporary] = useState(false)
   const [lowPower, setLowPower] = useState(false)
@@ -43,12 +49,14 @@ export default function App() {
   const inStellarView = useJourney((s) => Math.abs(s.position - 6) < 0.01)
   const alternate = inStellarView && sight !== 'Nebula'
   const title = alternate ? sight : active.title
+  const [cosmicWeb, setCosmicWeb] = useState(false)
   const description = alternate
     ? sight === 'Proxima b'
       ? 'A red dwarf lights this imagined rocky world. A slight wobble in the star’s motion revealed the planet.'
       : 'This rocky world crosses a cool red star every six days. Astronomers study the starlight during those transits for traces of an atmosphere.'
-    : active.description
-  const [cosmicWeb, setCosmicWeb] = useState(false)
+    : title === 'Cosmic frontier' && !cosmicWeb
+      ? 'These galaxies appear side by side in Webb’s image, but their light left at different times. Follow it back, or pull away to see the cosmic web.'
+      : active.description
   const [lamp, setLamp] = useState(false)
   const [clean, setClean] = useState(false)
   const [faded, setFaded] = useState(false)
@@ -72,11 +80,13 @@ export default function App() {
     (item) => item.environment === active.id,
   )
 
-  const noteStudy =
-    note && note.id in studies ? studies[note.id as StudyId] : null
-  const relatedNotes = discoveries.filter(
-    (item) => item.environment === note?.environment && item.id !== note.id,
-  )
+  const arrival =
+    settled && atAnchor && (active.id === 'hadal' || active.id === 'cosmos')
+  const showJournal = () => {
+    setJournalMode(null)
+    setJournalPlace(active.id)
+    setPanel('journal')
+  }
   useNavigation(view, !!panel || !!study)
   useEffect(() => {
     setFaded(false)
@@ -128,6 +138,7 @@ export default function App() {
     })
   }
   const openNote = (entry: Discovery) => {
+    setJournalPlace(entry.environment)
     setNote(entry)
     setPanel('note')
     collect(entry.id)
@@ -137,7 +148,7 @@ export default function App() {
     setPanel(null)
     if (id === 'stellar-lives') setSight('Nebula')
     if (useJourney.getState().position !== env.anchor) go(env.anchor)
-    useObservation.getState().open(id)
+    if (useObservation.getState().id !== id) useObservation.getState().open(id)
     collect(id)
   }
   const closeStudy = () => {
@@ -182,7 +193,7 @@ export default function App() {
           <button
             className="journal-button"
             aria-label="Field journal"
-            onClick={() => setPanel('journal')}
+            onClick={showJournal}
           >
             <Icon name="book" size={17} />
             <span>Field journal</span>
@@ -274,19 +285,31 @@ export default function App() {
                     <span>.</span>
                   </h1>
                   <p>{description}</p>
-                  {active.id === 'cosmos' &&
-                    title === 'Cosmic frontier' &&
-                    settled &&
-                    atAnchor && (
+                  {arrival && (
+                    <div className="arrival">
                       <div className="terminal-sounding">
                         <i />
-                        End of ascent <span>Observable radius ≈46 Gly</span>
+                        {active.id === 'hadal'
+                          ? 'Deepest sounding'
+                          : 'Observable horizon'}
+                        <span>
+                          {active.id === 'hadal'
+                            ? '10,935 ±6 m'
+                            : '≈46 billion light-years today'}
+                        </span>
                       </div>
-                    )}
-                  {title === 'Challenger Deep' && (
-                    <div className="terminal-sounding">
-                      <i />
-                      End of descent <span>Survey uncertainty ±6 m</span>
+                      <div className="arrival-routes">
+                        <button onClick={() => travel(0)}>
+                          Return to sea level
+                        </button>
+                        <button
+                          onClick={() => travel(active.id === 'hadal' ? 1 : -1)}
+                        >
+                          {active.id === 'hadal'
+                            ? 'Explore the clouds'
+                            : 'Explore the reef'}
+                        </button>
+                      </div>
                     </div>
                   )}
                   {localNotes.length > 0 && (
@@ -394,6 +417,7 @@ export default function App() {
       )}
       {panel && (
         <Panel
+          pageId={panel === 'note' ? note?.id : panel}
           title={
             panel === 'note'
               ? 'Field note'
@@ -406,87 +430,35 @@ export default function App() {
           onClose={() => setPanel(null)}
         >
           {panel === 'note' && note && (
-            <article>
-              <div className="eyebrow mono">
-                {environments.find((e) => e.id === note.environment)?.region}
-              </div>
-              <h3>{note.title}</h3>
-              <p>{note.body}</p>
-              <a href={note.source.url} target="_blank" rel="noreferrer">
-                {note.source.name} ↗
-              </a>
-              {note.references?.map((ref) => (
-                <p key={ref.url}>
-                  <a href={ref.url} target="_blank" rel="noreferrer">
-                    {ref.name} ↗
-                  </a>
-                </p>
-              ))}
-              <div className="saved">
-                <Icon name="check" size={15} />
-                {!saved.includes(note.id)
-                  ? 'Saving field note…'
-                  : temporary
-                    ? 'Collected for this session'
-                    : 'Collected in your field journal'}
-              </div>
-              {noteStudy && noteStudy.source.url !== note.source.url && (
-                <>
-                  <p>{noteStudy.body}</p>
-                  <a
-                    href={noteStudy.source.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {noteStudy.source.name} ↗
-                  </a>
-                </>
-              )}
-              {note.id in studies && (
-                <button
-                  className="list-button"
-                  onClick={() => openStudy(note.id as StudyId)}
-                >
-                  {pointLabels[note.id as StudyId]}
-                  <Icon name="arrow" size={16} />
-                </button>
-              )}
-              {relatedNotes.map((n) => (
-                <button
-                  className="list-button"
-                  key={n.id}
-                  onClick={() => openNote(n)}
-                >
-                  {n.title}
-                </button>
-              ))}
-            </article>
+            <FieldNote
+              note={note}
+              temporary={temporary}
+              saved={saved.includes(note.id)}
+              onIndex={() => setPanel('journal')}
+              onVisit={(env) => travel(env.anchor)}
+              onStudy={openStudy}
+              onOpen={openNote}
+            />
           )}
           {panel === 'journal' && (
-            <>
-              <p>
-                {saved.length
-                  ? 'Field notes collected on your journey.'
-                  : 'Explore a point of interest or open a field note to collect it here.'}
-              </p>
-              {discoveries
-                .filter((item) => saved.includes(item.id))
-                .map((entry) => (
-                  <button
-                    key={entry.id}
-                    className="list-button"
-                    onClick={() => openNote(entry)}
-                  >
-                    {entry.title}
-                    <Icon name="book" />
-                  </button>
-                ))}
-              {temporary && (
-                <small>
-                  Journal storage is available for this session only.
-                </small>
-              )}
-            </>
+            <FieldJournal
+              mode={journalMode ?? (saved.length ? 'history' : 'places')}
+              onMode={setJournalMode}
+              saved={saved}
+              temporary={temporary}
+              place={environments.find((e) => e.id === journalPlace)!}
+              onPlace={(id) => {
+                setJournalMode('places')
+                setJournalPlace(id)
+              }}
+              onOpen={(entry) => {
+                setJournalMode(
+                  journalMode ?? (saved.length ? 'history' : 'places'),
+                )
+                openNote(entry)
+              }}
+              onVisit={(env) => travel(env.anchor)}
+            />
           )}
           {panel === 'atlas' && <JourneyMap expanded onTravel={travel} />}
           {panel === 'settings' && (

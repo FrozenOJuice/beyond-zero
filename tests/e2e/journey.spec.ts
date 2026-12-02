@@ -148,7 +148,9 @@ test('keeps the scene, controls and notes usable without WebGL or IndexedDB', as
   await page.getByRole('button', { name: 'Descend', exact: true }).click()
   await expect(page.getByLabel('Elevation', { exact: true })).toHaveText('−12')
   await page.getByRole('button', { name: 'Field note' }).click()
-  await expect(page.getByText('Collected for this session')).toBeVisible()
+  await expect(
+    page.getByText('In this session’s reading history'),
+  ).toBeVisible()
 })
 
 // Keep the drawing buffer readable only in these GPU probes. The HTML fallback cannot mask a broken shader.
@@ -281,7 +283,7 @@ test('explores all three probes, saves them, and replays a study from its journa
     if (visit.control === 'Probe altitude')
       await expect(page.getByText('701 hPa')).toBeVisible()
     if (visit.control === 'Probe depth')
-      await expect(page.getByText('88%', { exact: true })).toBeVisible()
+      await expect(page.getByText('90%', { exact: true })).toBeVisible()
     await page.keyboard.press('Escape')
     await expect(page.getByRole('button', { name: visit.point })).toBeFocused()
   }

@@ -35,3 +35,9 @@ Mark reconstructed conditions in the water-column readout. Keep comparative biol
 ## Space sequence
 
 Preserve the right-side horizon and generous shadow through the upper air. Check the orbital tracking point against the station’s solar arrays on a phone. Keep Earth visible above the lunar ridge and the scale comparison legible beside a planet. Carry scientific image credits with Webb and the globe maps. Stage the Milky Way, clusters and filaments in separate optical volumes. End on an observational horizon and identify the survey scale independently of any individual galaxy. [Space visual review](space-review.md)
+
+## Discovery reading
+
+Keep a study invitation near its subject. While an instrument is open, retain space for the phenomenon itself. Check the matched reference and filtered halves of the reef lens, the draggable cloud marker, and the Moon’s overhead geometry at phone widths. The pressure, temperature and light readout in the deep ocean expands on request. A native range or phase preset provides a keyboard alternative to direct manipulation.
+
+The journal uses the existing serif titles, slate surfaces and warm instrument accents. Group reading history by place and show the scientific sources in the note. Label measurements, calculations and reconstructed scenery in ordinary language. At the two terminal stations, place onward routes inside the recallable introduction so the unobstructed view stays available.

@@ -45,7 +45,7 @@ export const studies = {
     max: 10935,
     step: 1,
     initial: 10935,
-    body: 'Set a pressure probe anywhere in the water column. Place Mount Everest on the trench floor at the same vertical scale to find how much water would cover its summit.',
+    body: 'Set a pressure probe anywhere in the water column. Compare the water column with Everest’s summit elevation above sea level.',
     source: oceanSources.challenger,
   },
   'wind-and-swell': {
@@ -86,8 +86,8 @@ export const studies = {
     initial: 6,
     body: 'Lower three equal beams through an idealized column of pure water. The fraction that survives absorption depends on wavelength and the distance traveled.',
     source: {
-      name: 'NASA · Ocean Optics Protocols, Table 1.1',
-      url: 'https://pace.oceansciences.org/docs/Protocols_Ver4_VolIV.pdf#page=11',
+      name: 'NASA · Ocean Optics Protocols, corrected Table 1.1',
+      url: 'https://oceandata.sci.gsfc.nasa.gov/files/resources/docs/technical/volivch1err1.pdf#page=3',
     },
   },
 } as const satisfies Record<
@@ -147,14 +147,15 @@ export function sampleAir(input: number) {
     altitudeMeters,
     temperatureC: temperatureK - 273.15,
     pressureHpa,
+    densityKgM3: (100 * pressureHpa) / (287.05 * temperatureK),
     layer,
   }
 }
 
 const spectralBands = [
-  { name: 'Red', wavelengthNm: 650, absorptionPerMeter: 0.3594 },
-  { name: 'Green', wavelengthNm: 550, absorptionPerMeter: 0.0654 },
-  { name: 'Blue', wavelengthNm: 450, absorptionPerMeter: 0.011 },
+  { name: 'Red', wavelengthNm: 650, absorptionPerMeter: 0.34 },
+  { name: 'Green', wavelengthNm: 550, absorptionPerMeter: 0.0565 },
+  { name: 'Blue', wavelengthNm: 450, absorptionPerMeter: 0.00922 },
 ] as const
 
 export function sampleLight(input: number) {

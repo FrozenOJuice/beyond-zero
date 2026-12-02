@@ -42,6 +42,8 @@ describe('field studies', () => {
   })
   it('reproduces the standard sea-level and 3 km conditions', () => {
     expect(sampleAir(0).temperatureC).toBeCloseTo(15, 3)
+    expect(sampleAir(0).densityKgM3).toBeCloseTo(1.225, 3)
+    expect(sampleAir(3000).densityKgM3).toBeCloseTo(0.909, 3)
     expect(sampleAir(0).pressureHpa).toBeCloseTo(1013.25, 2)
     expect(sampleAir(3000).temperatureC).toBeCloseTo(-4.49, 2)
     expect(sampleAir(3000).pressureHpa).toBeCloseTo(701.21, 1)
@@ -56,7 +58,7 @@ describe('field studies', () => {
     expect(sampleLight(0).bands.map((b) => b.transmission)).toEqual([1, 1, 1])
     expect(
       sampleLight(12).bands.map((b) => Math.round(100 * b.transmission)),
-    ).toEqual([1, 46, 88])
+    ).toEqual([2, 51, 90])
     expect(sampleLight(12).bands.map((b) => b.wavelengthNm)).toEqual([
       650, 550, 450,
     ])

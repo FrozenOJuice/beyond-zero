@@ -3,8 +3,8 @@ import { spaceSources, SYNODIC_MONTH_DAYS } from './spaceModels'
 export const spaceStudies = {
   'polar-light': {
     title: 'A magnetic sky',
-    label: 'Magnetospheric activity',
-    unit: '%',
+    label: 'Illustrative activity',
+    unit: '/ 100',
     min: 0,
     max: 100,
     step: 1,

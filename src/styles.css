@@ -1675,6 +1675,9 @@ header button {
     transform: none;
   }
 }
+.specimen.quiet * {
+  animation: none;
+}
 .specimen.quiet .signal-glow {
   opacity: 0.08;
 }
@@ -1979,5 +1982,345 @@ header button {
   .travel-buttons button {
     width: 44px;
     justify-content: center;
+  }
+}
+
+/* Reading the field journal */
+dialog:has(.journal-index),
+dialog:has(.journal-leaf) {
+  width: min(500px, calc(100vw - 28px));
+  overscroll-behavior: contain;
+  scrollbar-color: #64716e #152024;
+}
+.panel-heading h2:focus:not(:focus-visible) {
+  outline: none;
+}
+.journal-switch {
+  display: flex;
+  gap: 20px;
+  margin: 12px 0 18px;
+  border-bottom: 1px solid var(--border);
+}
+.journal-switch button {
+  padding: 8px 1px;
+  min-height: 42px;
+  color: #bdcccb;
+  border-bottom: 2px solid transparent;
+}
+.journal-switch button[aria-pressed='true'] {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+.journal-place {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: #ced7d3;
+}
+.journal-place select {
+  min-height: 42px;
+  max-width: 67%;
+  padding: 5px 10px;
+  background: #101b20;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: #f1eadc;
+}
+.journal-landscape {
+  min-height: 145px;
+  margin: 16px 0 3px;
+  padding: 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  background-size: cover;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.journal-kicker {
+  display: block;
+  color: #d5c19d;
+  font:
+    500 0.72rem/1.45 'IBM Plex Mono',
+    monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.journal-landscape .journal-kicker {
+  color: #f6e6ce;
+  text-shadow: 0 1px 5px #08161b;
+}
+.journal-landscape h3 {
+  font-size: 1.85rem;
+  line-height: 1.12;
+  margin: 3px 0 0;
+}
+.journal-landscape button,
+.arrival-routes button,
+.leaf-actions button {
+  border: 1px solid #b2b8ab70;
+  border-radius: 22px;
+  min-height: 40px;
+  background: #102027d9;
+  color: #f1e9db;
+  padding: 7px 14px;
+  font-size: 0.86rem;
+}
+.journal-landscape button {
+  flex: none;
+}
+.journal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  width: 100%;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 3px;
+  min-height: 46px;
+  gap: 12px;
+}
+.journal-row svg,
+.index-return {
+  color: var(--gold);
+}
+.journal-row:hover,
+.index-return:hover {
+  color: #ffe0b1;
+}
+.journal-group h3 {
+  color: #c7ba9f;
+  margin: 20px 0 0;
+  font:
+    0.78rem/1.5 'IBM Plex Mono',
+    monospace;
+}
+.index-return {
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.87rem;
+  margin: 3px 0 11px;
+}
+.journal-leaf h3 {
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  margin: 4px 0 16px;
+  line-height: 1.12;
+}
+.journal-leaf .leaf-intro {
+  margin: 3px 0 14px;
+  color: #e6e9e3;
+  line-height: 1.5;
+}
+.evidence-notes {
+  border-left: 2px solid #a48d63;
+  padding-left: 14px;
+  margin: 16px 0 20px;
+}
+.evidence-notes dt {
+  font-size: 0.84rem;
+  color: var(--gold);
+  font-weight: 600;
+}
+.evidence-notes dd {
+  margin: 3px 0 12px;
+  color: #d0dbd8;
+  line-height: 1.45;
+  font-size: 0.92rem;
+}
+.observed-heading {
+  margin: 0 0 4px;
+}
+.leaf-sources {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 16px;
+}
+.leaf-sources a {
+  display: inline-block;
+  padding: 5px 0;
+  line-height: 1.4;
+}
+.leaf-actions,
+.arrival-routes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.leaf-actions button:first-child {
+  border-color: #b8a27f;
+  color: var(--gold);
+}
+.leaf-actions button:hover,
+.arrival-routes button:hover,
+.journal-landscape button:hover {
+  background: #344346;
+}
+.related-notes {
+  margin-top: 18px;
+}
+.journal-receipt {
+  display: block;
+  margin-top: 16px;
+}
+.arrival-routes {
+  margin-top: 10px;
+}
+.arrival + .field-note {
+  margin-top: 8px;
+}
+.water-conditions summary {
+  cursor: pointer;
+  min-height: 38px;
+  width: fit-content;
+  padding: 0 12px;
+  background: #102026ba;
+  border: 1px solid #afbcb853;
+  border-radius: 18px;
+}
+.water-conditions summary::after {
+  content: '+';
+  font-size: 1rem;
+}
+.water-conditions[open] summary::after {
+  content: '−';
+}
+.air-values span small,
+.spectral-band small {
+  display: block;
+  font:
+    0.73rem/1.45 'DM Sans',
+    sans-serif;
+  color: #c9d8d5;
+}
+.air-values {
+  justify-content: space-between;
+}
+.study .air-interpretation {
+  margin-top: 9px;
+  color: #dfd0b2;
+  font-size: 0.8rem;
+}
+.spectral-band {
+  grid-template-columns: 61px 1fr 40px;
+}
+.spectral-band span {
+  line-height: 1.2;
+  padding-block: 3px;
+}
+.static-probe {
+  clip-path: inset(0 0 0 50%);
+}
+.optical-probe::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 1px solid #fff9;
+}
+.sky-sampler {
+  position: absolute;
+  inset: -4px -7px;
+  width: calc(100% + 14px);
+  height: calc(100% + 8px);
+  writing-mode: vertical-lr;
+  direction: rtl;
+  opacity: 0;
+  touch-action: none;
+  pointer-events: auto;
+  cursor: ns-resize;
+  z-index: 1;
+}
+.sky-probe:focus-within {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+.moon-orbit-input {
+  cursor: grab;
+  touch-action: none;
+}
+.moon-orbit-input:active {
+  cursor: grabbing;
+}
+@media (max-width: 640px) {
+  .journal-landscape {
+    min-height: 120px;
+    padding: 12px;
+  }
+  .journal-landscape button,
+  .journal-place select,
+  .journal-switch button,
+  .leaf-actions button,
+  .arrival-routes button {
+    min-height: 44px;
+  }
+  .arrival .terminal-sounding {
+    margin-top: 8px;
+    padding-top: 5px;
+    flex-wrap: wrap;
+  }
+  .arrival-routes {
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .arrival-routes button {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+  .observatory:has(.arrival) .narrative {
+    margin-bottom: 14px;
+  }
+}
+
+.journal-credit {
+  display: block;
+  padding: 4px 1px;
+}
+.panel-heading h2:focus {
+  outline: none;
+}
+
+.phase-presets {
+  gap: 6px;
+  margin-top: 3px;
+}
+.phase-presets button {
+  padding: 4px 8px;
+  min-height: 40px;
+  border: 1px solid #74848385;
+  border-radius: 4px;
+}
+.phase-presets button[aria-pressed='true'] {
+  background: #3b3931;
+  border-color: #c6a678;
+}
+dialog:has(.journal-leaf) .panel-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #152024;
+}
+@media (max-width: 640px) {
+  .optical-probe span {
+    top: auto;
+    bottom: calc(100% + 6px);
+  }
+  .observatory[data-study='true']:is(
+      [data-environment='upper'],
+      [data-environment='moon'],
+      [data-environment='orbit']
+    )
+    .backdrop {
+    height: 69%;
+    mask-image: linear-gradient(#000 80%, transparent);
+  }
+  .phase-presets button {
+    flex: 1 1 auto;
+    min-height: 44px;
   }
 }

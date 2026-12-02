@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent,
+  type ReactNode,
+} from 'react'
 import { Icon } from '../interface/Icons'
 import { useObservation } from './observation'
 import { spaceStudies, type SpaceStudyId } from './spaceStudies'
@@ -103,6 +109,7 @@ function MagneticField({ value }: { value: number }) {
         <path
           d="M161 39Q169 35 177 39M161 67Q169 71 177 67"
           stroke={green}
+          transform={`translate(169 0) scale(${0.65 + 0.8 * a.activity} 1) translate(-169 0)`}
           strokeWidth={1 + 3 * a.activity}
           fill="none"
         />
@@ -115,8 +122,8 @@ function MagneticField({ value }: { value: number }) {
       </Plot>
       <Result name="Polar precipitation" reading={a.band} />
       <p>
-        Electrons follow field lines toward the poles. Excited oxygen emits
-        green light. Nitrogen can add violet or red.
+        Follow the dotted electron paths into the polar air. Oxygen can glow
+        green after a collision. The control shows relative activity.
       </p>
     </>
   )
@@ -151,7 +158,7 @@ function CircularOrbit({ value }: { value: number }) {
           {o.speedKmS.toFixed(2)} km/s
         </text>
         <text x="124" y="84">
-          Earth and orbit to scale
+          Same length scale
         </text>
       </Plot>
       <Result
@@ -159,13 +166,32 @@ function CircularOrbit({ value }: { value: number }) {
         reading={o.periodMinutes.toFixed(1) + ' min'}
       />
       <p>
-        Raise the orbit to slow the spacecraft and lengthen its path. The
-        diagram accelerates time equally at every altitude.
+        At this altitude a satellite makes about{' '}
+        {(1440 / o.periodMinutes).toFixed(1)} laps per Earth day. Raise it and
+        each lap takes longer.
       </p>
     </>
   )
 }
-function LunarGeometry({ value }: { value: number }) {
+function LunarGeometry({
+  value,
+  choose,
+}: {
+  value: number
+  choose: (age: number) => void
+}) {
+  const moveMoon = (event: PointerEvent<SVGRectElement>) => {
+    const matrix = event.currentTarget.getScreenCTM()
+    if (!matrix) return
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(
+      matrix.inverse(),
+    )
+    const dx = (point.x - 83) / 42,
+      dy = (51 - point.y) / 39
+    if (Math.hypot(dx, dy) < 0.18) return
+    const turn = (Math.atan2(dy, dx) / (2 * Math.PI) + 1) % 1
+    choose(Math.round(turn * SYNODIC_MONTH_DAYS * 10) / 10)
+  }
   const m = sampleMoon(value),
     x = 83 + 42 * Math.cos(m.angleRad),
     y = 51 - 39 * Math.sin(m.angleRad)
@@ -197,14 +223,31 @@ function LunarGeometry({ value }: { value: number }) {
         <text x="196" y="100">
           Earth view
         </text>
+        <rect
+          className="moon-orbit-input"
+          x="26"
+          y="1"
+          width="114"
+          height="103"
+          fill="transparent"
+          onPointerDown={(event) => {
+            if (event.button !== 0) return
+            event.currentTarget.setPointerCapture(event.pointerId)
+            moveMoon(event)
+          }}
+          onPointerMove={(event) => {
+            if (event.currentTarget.hasPointerCapture(event.pointerId))
+              moveMoon(event)
+          }}
+        />
       </Plot>
       <Result
         name={m.name}
         reading={Math.round(m.illuminatedFraction * 100) + '% lit'}
       />
       <p>
-        Watch the Earth-facing disk as the Moon moves counterclockwise. Sunlight
-        enters from the right.
+        Drag the Moon around Earth or choose a phase. Sunlight enters from the
+        right. The disk shows the view from Earth.
       </p>
     </>
   )
@@ -266,7 +309,9 @@ function PlanetComparison({
             </i>
             <strong>
               {!p && metric !== 'Mean radius'
-                ? 'origin'
+                ? metric === 'Period'
+                  ? '—'
+                  : 'origin'
                 : measure(p).toLocaleString('en-US', {
                     maximumFractionDigits: 3,
                   }) +
@@ -284,7 +329,22 @@ function PlanetComparison({
         <Result name="Selected moons" reading={planet.moons.join(' · ')} />
       ) : null}
       <p className="study-foot">
-        Bars share a linear scale. Portraits use individual magnifications.
+        {planet && planet.name !== 'Earth'
+          ? metric === 'Mean radius'
+            ? 'Radius is ' +
+              (planet.radiusKm / EARTH_RADIUS_KM).toLocaleString('en-US', {
+                maximumFractionDigits: 2,
+              }) +
+              ' times Earth’s.'
+            : metric === 'Orbit size'
+              ? 'One AU is the Earth–Sun distance.'
+              : 'A year here lasts ' +
+                planet.periodYears.toLocaleString('en-US', {
+                  maximumFractionDigits: 2,
+                }) +
+                ' Earth years.'
+          : 'Bars share one scale.'}{' '}
+        Portraits are magnified individually.
       </p>
       <a
         className="art-credit"
@@ -365,7 +425,7 @@ function StarTrack({ value }: { value: number }) {
         })}
       </Plot>
       <Result name="Example remnant" reading={track.fate} />
-      <p>{track.note}</p>
+      <p>Starting mass in Suns · {track.note}</p>
     </>
   )
 }
@@ -403,8 +463,10 @@ function LightTravel({ value }: { value: number }) {
         reading={c.comovingGly.toFixed(2) + ' Gly'}
       />
       <p>
-        Space expanded while the light traveled. The second reading gives the
-        source’s present comoving distance.
+        The wavelength now measures{' '}
+        {(1 + value).toLocaleString('en-US', { maximumFractionDigits: 1 })}× its
+        original length. Gyr counts billions of years in flight. Gly measures
+        billions of light-years of separation today.
       </p>
     </>
   )
@@ -454,7 +516,7 @@ export function SpaceStudy({
       ) : id === 'orbital-motion' ? (
         <CircularOrbit value={value} />
       ) : id === 'lunar-phases' ? (
-        <LunarGeometry value={value} />
+        <LunarGeometry value={value} choose={adjust} />
       ) : id === 'planet-atlas' ? (
         <PlanetComparison value={value} choose={adjust} />
       ) : id === 'stellar-lives' ? (
@@ -508,10 +570,18 @@ export function SpaceStudy({
         </div>
       )}
       {id === 'lunar-phases' && (
-        <div className="phase-presets">
+        <div
+          className="phase-presets"
+          role="group"
+          aria-label="Principal lunar phases"
+        >
           {['New', 'First quarter', 'Full', 'Last quarter'].map((name, i) => (
             <button
               key={name}
+              aria-pressed={
+                sampleMoon(value).name ===
+                ['New Moon', 'First quarter', 'Full Moon', 'Last quarter'][i]
+              }
               onClick={() => adjust((SYNODIC_MONTH_DAYS * i) / 4)}
             >
               {name}

@@ -246,8 +246,7 @@ export function OceanStudy({
   const value = useObservation((s) => s.value),
     adjust = useObservation((s) => s.adjust)
   const [compare, setCompare] = useState(true)
-  const [pulse, setPulse] = useState(0)
-  const [showSignal, setShowSignal] = useState(true)
+  const [showSignal, setShowSignal] = useState(false)
   const panel = useRef<HTMLElement>(null)
   useEffect(() => {
     panel.current
@@ -320,7 +319,7 @@ export function OceanStudy({
                 aria-pressed={value === i}
                 onClick={() => {
                   adjust(i)
-                  setShowSignal(true)
+                  setShowSignal(false)
                 }}
               >
                 {m.label}
@@ -329,7 +328,7 @@ export function OceanStudy({
           </div>
           <div
             className={'specimen' + (showSignal ? ' signaled' : ' quiet')}
-            key={value + '-' + pulse}
+            key={value + '-' + showSignal}
           >
             <SignalDrawing mode={value} />
             <div className="specimen-caption">
@@ -339,12 +338,10 @@ export function OceanStudy({
           <p>{mode.description}</p>
           <button
             className="repeat-signal"
-            onClick={() => {
-              setPulse((p) => p + 1)
-              setShowSignal((s) => (still ? !s : true))
-            }}
+            aria-pressed={showSignal}
+            onClick={() => setShowSignal((s) => !s)}
           >
-            {still && showSignal ? 'Show resting state' : mode.action}{' '}
+            {showSignal ? 'Show resting state' : mode.action}{' '}
             <span aria-hidden="true">↻</span>
           </button>
         </>
@@ -397,6 +394,10 @@ export function OceanStudy({
             Absolute pressure
             <strong>{pressure.absolutePressureMPa.toFixed(1)} MPa</strong>
           </div>
+          <p>
+            About {number(pressure.absolutePressureAtm)} times the air pressure
+            at sea level.
+          </p>
           <label className="compare-everest">
             <input
               type="checkbox"
@@ -407,7 +408,8 @@ export function OceanStudy({
           </label>
           {compare && (
             <p>
-              From the trench floor, the summit would still lie{' '}
+              Everest stands 8,849 m above sea level. On this scale its summit
+              would still lie{' '}
               {number(
                 compareEverest(CHALLENGER_DEPTH_METERS).summitClearanceMeters,
               )}{' '}

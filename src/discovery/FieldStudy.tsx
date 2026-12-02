@@ -140,10 +140,24 @@ function Sounding({ height }: { height: number }) {
         <i style={{ left: height / 30 + '%' }} />
       </div>
       <div className="air-values">
-        <span>{air.temperatureC.toFixed(1)} °C</span>
-        <span>{Math.round(air.pressureHpa)} hPa</span>
-        <small>{air.layer}</small>
+        <span>
+          <small>Temperature</small>
+          {air.temperatureC.toFixed(1)} °C
+        </span>
+        <span>
+          <small>Pressure</small>
+          {Math.round(air.pressureHpa)} hPa
+        </span>
+        <span>
+          <small>Air density</small>
+          {air.densityKgM3.toFixed(2)} kg/m³
+        </span>
       </div>
+      <p className="air-interpretation">
+        {air.layer} · One cubic meter holds{' '}
+        {Math.round((100 * air.densityKgM3) / sampleAir(0).densityKgM3)}% of its
+        sea-level air mass.
+      </p>
     </div>
   )
 }
@@ -155,7 +169,9 @@ function Spectrum({ depth }: { depth: number }) {
           key={b.name}
           className={'spectral-band band-' + b.name.toLowerCase()}
         >
-          <span>{b.wavelengthNm} nm</span>
+          <span>
+            {b.name} <small>{b.wavelengthNm} nm</small>
+          </span>
           <i>
             <b style={{ width: 100 * b.transmission + '%' }} />
           </i>
@@ -166,9 +182,11 @@ function Spectrum({ depth }: { depth: number }) {
   )
 }
 const instructions: Partial<Record<StudyId, string>> = {
-  'wind-and-swell': 'Change the local wind over a persistent offshore swell.',
-  'weather-layer': 'Move a probe through a model of the lower atmosphere.',
-  'fading-light': 'Compare three wavelengths along a pure-water light path.',
+  'wind-and-swell': 'Turn the local wind down. Which crests keep arriving?',
+  'weather-layer':
+    'Lift the probe through the cloud deck to sample a cubic meter of air.',
+  'fading-light':
+    'Lower three equally bright colors through pure water. Compare the filtered half of the lens with the reef beside it.',
 }
 export function FieldStudy({
   id,
@@ -241,17 +259,30 @@ export function FieldStudy({
 
 export function ProbeProjection({ id }: { id: StudyId }) {
   const value = useObservation((s) => s.value)
+  const adjust = useObservation((s) => s.adjust)
   if (id === 'wind-and-swell' || isSpaceStudy(id) || isOceanStudy(id))
     return null
   if (id === 'fading-light')
     return (
       <div aria-hidden="true" className="optical-probe">
-        <span>{value} m light path</span>
+        <span>Reference · {value} m path</span>
       </div>
     )
   const air = sampleAir(value)
   return (
-    <div aria-hidden="true" className="sky-probe">
+    <div className="sky-probe">
+      <input
+        className="sky-sampler"
+        type="range"
+        aria-label="Sample the cloud column"
+        aria-orientation="vertical"
+        aria-valuetext={value + ' meters'}
+        min="0"
+        max="3000"
+        step="50"
+        value={value}
+        onChange={(e) => adjust(e.target.valueAsNumber)}
+      />
       <div className="sky-deck">
         <span>Cloud deck</span>
       </div>

@@ -167,7 +167,7 @@ vec3 underwater(vec2 st){
   waterColor+=vec3(.063,.12,.12)*shafts*(.2+.8*p.y)*aperture*(.55+.45*reef);
   // A local optical probe leaves the adjacent reef available for comparison.
   vec2 lens=(st-vec2(.66,.65))*vec2(aspect,1.);
-  float sampleArea=(1.-smoothstep(.121,.130,length(lens)))*lightProbe;
+  float sampleArea=(1.-smoothstep(.121,.130,length(lens)))*smoothstep(-.001,.001,lens.x)*lightProbe;
   waterColor=mix(waterColor,waterColor*spectrum,sampleArea);
   return waterColor;
 }

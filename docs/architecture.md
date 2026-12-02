@@ -61,3 +61,9 @@ The native `beyond-zero-journal` IndexedDB database stores versioned records key
 | `src/audio`        | Gesture-initiated ambient sound                                  |
 | `src/interface`    | Readouts, vertical map, navigation, icons and accessible dialogs |
 | `tests/e2e`        | Browser-level checks against the production build                |
+
+## Discovery reading and replay
+
+The journal indexes the discovery catalog by environment. Opening a note or study records its existing identifier through the same IndexedDB and pending-receipt path. Reading history filters the catalog to known entries, while the place index exposes every environment from a new session. Browsing a place changes the journal selection. Only visiting a scene or opening its study changes the journey target.
+
+The evidence captions in `src/discovery/evidence.ts` are keyed by study ID. The note combines the observation, assumptions, imagery provenance and linked sources. Opening a source note leaves the active instrument mounted. Returning to that instrument retains its settings. Starting the study again after closing it uses its documented initial sample. Both the in-scene and instrument controls write to the existing observation store.

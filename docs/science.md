@@ -12,7 +12,7 @@ Red light is absorbed more strongly than blue in clear seawater. The shader uses
 
 The animated school represents blue-green chromis (_Chromis viridis_). These fish form groups above branching corals on Indo-Pacific reefs. Fan, plate and branching coral forms establish foreground structure and shelter. Their arrangement illustrates habitat and density at the selected viewpoint. [Museums Victoria, Fishes of Australia](https://fishesofaustralia.net.au/home/species/329)
 
-Sources reviewed December 2, 2026. All scene images are generated scientific illustrations. See the [artwork and license register](artwork.md).
+Sources reviewed December 2, 2026. The surface, ocean and near-space views use scientific illustrations. The space journey also uses observed Webb fields and textured planetary maps. See the [artwork and license register](artwork.md).
 
 The three interactive probes have separate measurement models. Constants, units, primary sources and the limits of each model are recorded in the [field study reference](studies.md).
 
@@ -25,3 +25,5 @@ For the four deeper stations, the [ocean science reference](ocean-science.md) re
 Record the primary institution or research paper, URL, review date, units, reference frame, and uncertainty or natural variability with each new claim. Distinguish an authored camera position from a measured boundary. Include a readable citation in each field note and retain its stable journal ID across editorial updates.
 
 The [space field references](space-science.md) give reference frames, sources for astronomical observations, assumptions behind the six studies and the limits of each model.
+
+The [discovery audit](discovery-science-audit.md) identifies the observation, model assumptions and artistic interpretation behind every study.

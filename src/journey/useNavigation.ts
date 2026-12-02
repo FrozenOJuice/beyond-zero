@@ -27,7 +27,7 @@ export function useNavigation(
         (event instanceof WheelEvent && event.ctrlKey) ||
         (event.target instanceof Element &&
           !event.target.closest('.restore-view') &&
-          !!event.target.closest('button, a, input, select, dialog')),
+          !!event.target.closest('button, a, input, select, summary, dialog')),
       onChangeY: (observer) => {
         // A downward wheel descends. Dragging the scene downward ascends.
         const distance =
