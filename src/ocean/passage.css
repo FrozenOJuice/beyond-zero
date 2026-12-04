@@ -1,0 +1,150 @@
+.passage {
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  background: #193243;
+  color: #fff6e4;
+  font-family: 'DM Sans', sans-serif;
+}
+.water-world {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+  background-position: center;
+  background-size: cover;
+}
+.water-world:active {
+  cursor: grabbing;
+}
+.passage button {
+  cursor: pointer;
+}
+.water-brand,
+.water-tools,
+.water-reading,
+.water-hint,
+.water-thrust,
+.water-restore {
+  position: absolute;
+  z-index: 1;
+  text-shadow: 0 1px 9px #151e24ab;
+}
+.water-brand {
+  top: max(25px, env(safe-area-inset-top));
+  left: clamp(20px, 3.6vw, 64px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: uppercase;
+  font:
+    bold 11px 'DM Sans',
+    sans-serif;
+  letter-spacing: 0.24em;
+}
+.water-brand svg {
+  width: 32px;
+  height: 32px;
+}
+.water-tools,
+.water-thrust {
+  display: flex;
+  gap: 4px;
+  right: clamp(18px, 3.6vw, 64px);
+}
+.water-tools {
+  top: 22px;
+}
+.water-thrust {
+  bottom: max(30px, env(safe-area-inset-bottom));
+}
+.water-tools button,
+.water-thrust button,
+.water-restore {
+  width: 43px;
+  height: 43px;
+  border: 1px solid #fff4;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff9ea;
+  background: #11222869;
+  backdrop-filter: blur(8px);
+}
+.water-tools button:hover,
+.water-thrust button:hover {
+  background: #183943c9;
+}
+.water-reading {
+  left: clamp(20px, 3.6vw, 64px);
+  bottom: max(31px, env(safe-area-inset-bottom));
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+.water-zone {
+  font:
+    italic clamp(22px, 2.2vw, 32px) Baskervville,
+    serif;
+}
+.meter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font:
+    12px 'IBM Plex Mono',
+    monospace;
+}
+.meter i {
+  width: 30px;
+  height: 7px;
+  border-bottom: 1px solid #e4ce9a;
+  background: repeating-linear-gradient(
+    90deg,
+    #e4ce9a 0 1px,
+    transparent 1px 7px
+  );
+}
+.water-hint {
+  bottom: 38px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    11px 'DM Sans',
+    sans-serif;
+  letter-spacing: 0.04em;
+}
+.water-hint b {
+  padding: 0 5px;
+}
+.water-restore {
+  bottom: 22px;
+  right: 18px;
+  opacity: 0.55;
+}
+.water-reading small {
+  background: #152930cf;
+  padding: 5px 8px;
+}
+.passage button:focus-visible {
+  outline: 2px solid #ffd388;
+  outline-offset: 4px;
+}
+@media (max-width: 650px), (pointer: coarse) {
+  .water-hint {
+    display: none;
+  }
+  .water-tools {
+    top: 18px;
+  }
+  .water-brand {
+    top: 24px;
+  }
+}

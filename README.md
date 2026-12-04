@@ -1,5 +1,9 @@
 # Beyond Zero
 
+The local development build opens a connected ocean passage. Scroll or hold the arrow keys to travel, move the pointer for a gentle glance, and drag to turn or look up. On a touchscreen, swipe vertically on the left to travel and drag on the right to look. Settings contains the optional soundscape and still view. **Home** returns to the starting height. [Passage screenshots and recording](docs/connected-passage.md)
+
+## Published v1.0.0 documentary
+
 An interactive science documentary that starts at the ocean horizon. Descend **10,935 metres** to Challenger Deep or ascend through Earth orbit, the Moon and nearby stars to the cosmic frontier. Reverse direction anywhere. Each of the thirteen destinations has an independent field study, a source note and a place in the journal.
 
 ![Sea-level opening of Beyond Zero, with the sun reflected on the moving water](docs/screenshots/portfolio/sea-level.jpg)
@@ -19,7 +23,11 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. Scroll or swipe over the scene, use **Ascend** and **Descend**, or press the arrow keys. **Home** returns to sea level. **Journey map** opens every destination. The eye control clears the interface. Tap the scene or press **Escape** to restore it.
+Open the URL printed by Vite. Scroll down to dive and up to rise. Drag to look around and hold the arrow keys or the on-screen chevrons for sustained travel. Select the altitude reading to reveal its reference. The eye control hides the interface. Press **Escape** or select the eye again to restore it.
+
+## Exploring the published documentary
+
+The following controls and media refer to v1.0.0 at the live URL above.
 
 - At the **reef**, lower the spectrum probe and compare how much red, green and blue light survives the same water path. At **midnight**, switch on the observation lamp to see the animal around its glowing lure.
 - At **Earthrise**, change the Sun–Earth–Moon geometry and inspect the illuminated disk. At the **cosmic frontier**, compare a galaxy’s lookback time with its present-day distance.
@@ -48,7 +56,7 @@ npm run test:e2e
 npm run test:acceptance
 ```
 
-To run either browser suite against the live site, set `BZ_ACCEPTANCE_ORIGIN=https://beyond-zero-lyart.vercel.app` for that command. With the variable unset the main regression suite serves the local production build on port 4173. The three-engine acceptance suite uses port 4187. To explore the production build manually, run `npm run preview`. Frame distributions and repeated-traversal measurements have a separate [profiling procedure](docs/performance.md).
+To run the archived documentary tests against the live release, set both `BZ_RELEASE_V1=1` and `BZ_ACCEPTANCE_ORIGIN=https://beyond-zero-lyart.vercel.app` for that command. With the variable unset the main regression suite serves the local production build on port 4173. The three-engine acceptance suite uses port 4187. To explore the production build manually, run `npm run preview`. Frame distributions and repeated-traversal measurements have a separate [profiling procedure](docs/performance.md).
 
 ## Release and provenance
 

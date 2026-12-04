@@ -2,7 +2,8 @@ import { defineConfig, devices } from '@playwright/test'
 const externalOrigin = process.env.BZ_ACCEPTANCE_ORIGIN
 
 export default defineConfig({
-  testDir: './tests/e2e',
+  testDir:
+    process.env.BZ_RELEASE_V1 === '1' ? './tests/e2e' : './tests/passage',
   fullyParallel: true,
   // Each animated scene owns a WebGL context. Isolate GPU timing across projects.
   workers: 1,

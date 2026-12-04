@@ -37,7 +37,7 @@ let jsBytes = 0
 for (const entry of files) {
   const path = join(entry.parentPath, entry.name)
   assert.ok(
-    /\.(html|js|css|woff2?|webp|svg|jpg|txt)$/.test(entry.name) &&
+    /\.(html|js|css|woff2?|webp|png|svg|jpg|txt)$/.test(entry.name) &&
       !entry.name.startsWith('.'),
     'Unexpected public artifact: ' + entry.name,
   )

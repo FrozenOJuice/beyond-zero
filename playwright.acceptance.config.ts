@@ -5,7 +5,10 @@ import { defineConfig } from '@playwright/test'
 const externalOrigin = process.env.BZ_ACCEPTANCE_ORIGIN
 
 export default defineConfig({
-  testDir: './tests/acceptance',
+  testDir:
+    process.env.BZ_RELEASE_V1 === '1'
+      ? './tests/acceptance'
+      : './tests/passage',
   outputDir: join(tmpdir(), 'beyond-zero-acceptance-results'),
   workers: 1,
   timeout: 120_000,

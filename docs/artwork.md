@@ -55,3 +55,15 @@ The Phase 6 films capture the app’s original stereo synthesis. The environment
 ## Portfolio and sharing imagery
 
 The sharing card uses the project's original sea-level illustration, mark and bundled typefaces. The portfolio frames and demonstration capture the running application. The [portfolio register](portfolio-media.md) lists the source frames, film credits, dimensions and embedded audio.
+
+## Connected passage
+
+The live passage uses original reconstructed materials. The image generator produced a white-balanced overhead patch of living Indo-Pacific substrate, a transparent terracotta gorgonian, and a grayscale overhead marine cloud field. The cloud artwork is an artistic guide to relative thickness. It has no measured water content. The reef material supplies the seabed and a tissue sample for massive colonies. The fan cutout retains its alpha on a curved mesh with anchored, current-driven motion.
+
+| Bundled material      | Dimensions    | Application                                                |
+| --------------------- | ------------- | ---------------------------------------------------------- |
+| `reef-substrate.webp` | 1,152 × 1,152 | Reef-floor albedo, coral tissue detail and submerged shelf |
+| `sea-fan.webp`        | 768 × 768     | Masked sea-fan surface                                     |
+| `cloud-coverage.webp` | 1,024 × 1,024 | Authoring guide for the cloud density volume               |
+
+All three materials are project-generated and use no third-party photographs. The wind-slope map and three-dimensional turbulence atlas are seeded procedural data. The marine-bank atlas bakes this coverage guide, three-dimensional lobes and oblique sunlight into the density field used at every viewing angle. Only the baked bank and turbulence atlas are loaded for clouds at runtime. The directed wave spectrum, coral meshes, anemones and swimming fish are also original project work. The still renderer retains the earlier shallow-station illustrations. [Passage captures](connected-passage.md)
