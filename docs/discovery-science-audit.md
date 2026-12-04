@@ -1,6 +1,6 @@
 # Discovery science audit
 
-Reviewed December 2, 2026. The journey has thirteen viewpoints, each with a different question a visitor can investigate. An **observation** comes from a survey, instrument, experiment or documented animal encounter. A **model** calculates or illustrates what happens under stated assumptions. A **reconstruction** chooses a scene, viewpoint or sequence to help visitors see a phenomenon. A single entry can draw on all three.
+Reviewed against the current local passage on December 3, 2026. The journey has thirteen viewpoints, each with a different question a visitor can investigate. An **observation** comes from a survey, instrument, experiment or documented animal encounter. A **model** calculates or illustrates what happens under stated assumptions. A **reconstruction** chooses a scene, viewpoint or sequence to help visitors see a phenomenon. A single entry can draw on all three.
 
 ## From the surface to the trench
 

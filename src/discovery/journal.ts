@@ -33,6 +33,7 @@ function database() {
 // A tab can reload between a discovery gesture and IndexedDB's commit event.
 // Keep a tab-local receipt until the database confirms the idempotent upsert.
 const pendingPrefix = 'beyond-zero:pending:'
+const sessionIds = new Set<string>()
 
 function pendingIds(): string[] {
   try {
@@ -63,6 +64,7 @@ async function persist(id: string) {
 }
 
 export async function recordDiscovery(id: string) {
+  sessionIds.add(id)
   try {
     window.sessionStorage.setItem(pendingPrefix + id, '1')
   } catch {
@@ -88,8 +90,8 @@ export async function readJournal() {
         )
       tx.onabort = () => reject(tx.error)
     })
-    return { ids, persistent: true }
+    return { ids: [...new Set([...ids, ...sessionIds])], persistent: true }
   } catch {
-    return { ids: pending, persistent: false }
+    return { ids: [...new Set([...pending, ...sessionIds])], persistent: false }
   }
 }

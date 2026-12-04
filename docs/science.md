@@ -1,6 +1,6 @@
 # Scientific reference
 
-Beyond Zero follows an imagined tropical marine transect at sunrise. Its signed vertical coordinate uses mean sea level as zero. The interface rounds to the nearest meter. The sampling model retains fractional meters for continuous color attenuation. Local sea level depends on land motion, currents and other factors. A field survey would also specify its vertical datum, location and time. [NOAA on local and global sea level](https://oceanservice.noaa.gov/facts/sealevel.html)
+Beyond Zero follows an imagined tropical marine transect at sunrise. Its signed vertical coordinate uses mean sea level as zero. The current camera begins 1.5 m above that datum. The interface shows tenths of a meter near the waterline and whole meters farther away. The table records the original authored stops. The sampling model retains fractional meters for continuous color attenuation. Local sea level depends on land motion, currents and other factors. A field survey would also specify its vertical datum, location and time. [NOAA on local and global sea level](https://oceanservice.noaa.gov/facts/sealevel.html)
 
 | Viewpoint   | Position | Basis                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | ----------- | -------: | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -12,7 +12,7 @@ Red light is absorbed more strongly than blue in clear seawater. The shader uses
 
 The animated school represents blue-green chromis (_Chromis viridis_). These fish form groups above branching corals on Indo-Pacific reefs. Fan, plate and branching coral forms establish foreground structure and shelter. Their arrangement illustrates habitat and density at the selected viewpoint. [Museums Victoria, Fishes of Australia](https://fishesofaustralia.net.au/home/species/329)
 
-Sources reviewed December 2, 2026. The surface, ocean and near-space views use scientific illustrations. The space journey also uses observed Webb fields and textured planetary maps. See the [artwork and license register](artwork.md).
+The December 3 local audit checked the active models and their presentation. The connected passage reconstructs the ocean terrain and celestial encounters. The journal and still fallback retain the cited Webb observations. Live deep-space geometry is procedural. See the [artwork and license register](artwork.md).
 
 The three interactive probes have separate measurement models. Constants, units, primary sources and the limits of each model are recorded in the [field study reference](studies.md).
 

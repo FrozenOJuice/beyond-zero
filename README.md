@@ -1,6 +1,14 @@
 # Beyond Zero
 
-The local development build opens a connected ocean passage. Scroll or hold the arrow keys to travel, move the pointer for a gentle glance, and drag to turn or look up. On a touchscreen, swipe vertically on the left to travel and drag on the right to look. Settings contains the optional soundscape and still view. **Home** returns to the starting height. [Passage screenshots and recording](docs/connected-passage.md)
+The local development build opens at sea level. Dive past the reef, follow lanternfish into twilight, approach a whale fall on the abyssal plain, and descend between rock walls to Challenger Deep at 10,935 m. Scroll or hold the arrow keys to travel, move the pointer for a gentle glance, and drag to turn or look up. On a touchscreen, swipe vertically on the left to travel and drag on the right to look. Settings includes Ocean audio, Space audio, volume and Reduced motion. Still images provide a fallback if live graphics fail. The vertical navigator shows your current distance and four nearby areas. Select a stop for a quick flight along the route or open **All areas** to reach any destination. With Reduced motion enabled, selecting a stop moves you there immediately. Select the current distance to open the instrument and local field study. The book button opens the **Field journal** to browse studies and sources by place or revisit reading history. **Home** returns to the starting height. In viewing mode, the restore button and cursor disappear after a short pause. Move the pointer, tap the scene, or press **Tab** to reveal it again. **Escape** restores the interface directly. [Passage screenshots and recording](docs/connected-passage.md)
+
+Rise through the cloud bank and past the ISS, skim cratered lunar ground, fly past Saturn’s rings and pull back from the Milky Way into the cosmic web. Select the distance reading to open the local instrument. [Ascent review and film](docs/connected-ascent.md)
+
+## Current portfolio build
+
+[Portfolio screenshots and film](docs/portfolio-media.md) · [Technical case study](docs/case-study.md) · [Final local audit](docs/final-audit.md)
+
+![The current ocean sunrise, with the vertical navigator and reflected light across the swell](docs/screenshots/current-passage/desktop-surface.jpg)
 
 ## Published v1.0.0 documentary
 
@@ -8,7 +16,7 @@ An interactive science documentary that starts at the ocean horizon. Descend **1
 
 ![Sea-level opening of Beyond Zero, with the sun reflected on the moving water](docs/screenshots/portfolio/sea-level.jpg)
 
-[Explore Beyond Zero live](https://beyond-zero-lyart.vercel.app/) · [Watch the portfolio film](docs/recordings/portfolio-ocean-and-space.mp4) · [Technical case study](docs/case-study.md) · [v1.0.0 deployment report](docs/release-v1.md)
+[Explore Beyond Zero live](https://beyond-zero-lyart.vercel.app/) · [Watch the original release film](docs/recordings/portfolio-ocean-and-space.mp4) · [v1.0.0 deployment report](docs/release-v1.md)
 
 | Challenger Deep                                                                               | Earthrise                                                                      |
 | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
@@ -23,7 +31,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL printed by Vite. Scroll down to dive and up to rise. Drag to look around and hold the arrow keys or the on-screen chevrons for sustained travel. Select the altitude reading to reveal its reference. The eye control hides the interface. Press **Escape** or select the eye again to restore it.
+Open the URL printed by Vite. Scroll down to dive and up to rise. Drag to look around and hold the arrow keys or the on-screen chevrons for sustained travel. Select the depth reading for pressure, temperature, the survey light and the local field study. The camera holds position while you use a study. The eye control hides the interface. Press **Escape** or select the eye again to restore it.
 
 ## Exploring the published documentary
 
@@ -36,11 +44,11 @@ The following controls and media refer to v1.0.0 at the live URL above.
 
 The cinematography review includes all thirteen destinations and both uninterrupted journeys. [Ocean contact sheet](docs/screenshots/cinematography/ocean-contact-sheet.png) · [Space contact sheet](docs/screenshots/cinematography/space-contact-sheet.png) · [Desktop and portrait gallery and full journey films](docs/cinematography-review.md)
 
-The release portfolio includes four updated desktop stills and a 33-second cut from the live site. [Portfolio media and credits](docs/portfolio-media.md)
+The release portfolio also includes four desktop stills and a 33-second cut from the live site. [Release film and credits](docs/release-v1.md)
 
 ## Technology
 
-React, strict TypeScript and Vite serve a static application. Tailwind CSS and custom styles provide the responsive instruments. Zustand and GSAP drive interruptible travel. Three.js, React Three Fiber, Drei and custom GLSL combine registered artwork with procedural water, atmosphere, particles and planetary surfaces. Web Audio synthesizes the stereo mix after a gesture. IndexedDB and Zod handle local journal records. Production requires no backend, account or API keys.
+React, strict TypeScript and Vite serve a static application. Tailwind CSS and custom styles provide the responsive instruments. A frame-integrated flight controller handles continuous and interruptible travel. Three.js, React Three Fiber and custom GLSL render connected water, atmosphere, terrain and planetary scenes. Zustand holds shared instrument and audio state. Web Audio synthesizes the stereo mix after a gesture. IndexedDB and Zod handle local journal records. Production requires no backend, account or API keys.
 
 ## Verification
 

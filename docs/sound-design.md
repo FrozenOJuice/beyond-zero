@@ -1,6 +1,6 @@
 # Sound design
 
-Beyond Zero has two listening perspectives. Below the upper atmosphere, synthesized water and air create an environmental reconstruction. Above it, the optional **space score** is an original musical accompaniment. Its pitches follow the edit and carry no astronomical measurement. The first visit starts muted. A short tap accompanies a deliberate opening of a field study while a listening perspective is active.
+Beyond Zero starts muted. In Settings, **Ocean audio** turns on the synthesized ocean and cloud ambience. Waves and wind taper through the lower atmosphere, leaving a quiet interval through the upper atmosphere in both directions. **Space audio** turns on the original score from Earth orbit onward. **Volume** adjusts both tracks together. Settings remember all three choices.
 
 ## Listening through the journey
 
@@ -13,8 +13,8 @@ Beyond Zero has two listening perspectives. Below the upper atmosphere, synthesi
 | Abyss            | A slightly fuller low current and occasional soft impulses accompany the survey of the seafloor.                                          |
 | Challenger Deep  | The impulses fall away. The narrowest band of water noise moves slowly at the trench floor.                                               |
 | Cloud sea        | The lower body of the swell recedes while a higher breath of wind broadens above it. The field diminishes through the atmospheric ascent. |
-| Upper atmosphere | Two high notes introduce the score over the polar horizon. With the score switched off the upper-air scene falls silent.                  |
-| Earth orbit      | A low A joins the open upper interval as Earth comes into view.                                                                           |
+| Upper atmosphere | The connected passage holds silence above the clouds and through the aurora.                                                              |
+| Earth orbit      | With the optional score enabled, the opening interval gives way to a low A as the station approaches.                                     |
 | Earthrise        | A quiet fifth on D and A leaves space around the lunar horizon.                                                                           |
 | Giant worlds     | Four voices spread the chord through a lower register around Jupiter.                                                                     |
 | Between stars    | The lower tones recede into a more closely spaced, higher chord.                                                                          |

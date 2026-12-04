@@ -2,17 +2,33 @@ import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as T from 'three'
 import type { Flight } from './motion'
-import { floorHeight, makeColonies } from './colonies'
+import { makeColonies } from './colonies'
+import { marginalSand, attenuateInWater } from './waterVisibility'
+import { floorHeight } from './bathymetry'
 import { anemones } from './anemones'
 import { school } from './shoal'
 import fanUrl from './assets/sea-fan.webp'
 
 function ground(tide: { value: number }, texture: T.Texture) {
-  const geo = new T.PlaneGeometry(96, 96, 160, 160)
+  const geo = new T.PlaneGeometry(96, 96, 192, 192)
   geo.rotateX(-Math.PI / 2)
   const pos = geo.attributes.position!
-  for (let i = 0; i < pos.count; i++)
-    pos.setY(i, floorHeight(pos.getX(i), pos.getZ(i)))
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i),
+      z = pos.getZ(i)
+    // The stream uses 1.5-unit edges. Keep the finer reef perimeter on
+    // those same line segments even where the slope curves sharply.
+    const side = Math.abs(x) === 48
+    if (side || Math.abs(z) === 48) {
+      const along = side ? z : x
+      const start = Math.floor(along / 1.5) * 1.5
+      const h0 = side ? floorHeight(x, start) : floorHeight(start, z)
+      const h1 = side
+        ? floorHeight(x, start + 1.5)
+        : floorHeight(start + 1.5, z)
+      pos.setY(i, T.MathUtils.lerp(h0, h1, (along - start) / 1.5))
+    } else pos.setY(i, floorHeight(x, z))
+  }
   geo.computeVertexNormals()
   const mat = new T.MeshStandardMaterial({ roughness: 0.93 })
   mat.onBeforeCompile = (s) => {
@@ -26,6 +42,7 @@ function ground(tide: { value: number }, texture: T.Texture) {
       )
     s.fragmentShader =
       'varying vec3 site;uniform sampler2D substrate;uniform float tide;\n' +
+      marginalSand +
       s.fragmentShader.replace(
         '#include <color_fragment>',
         `#include <color_fragment>
@@ -43,9 +60,11 @@ function ground(tide: { value: number }, texture: T.Texture) {
       vec2 uvLight=p*.86+vec2(tide*.13,-tide*.09);
       float lace=abs(sin(uvLight.x*2.3+1.4*sin(uvLight.y))+sin(uvLight.y*2.4+.8*cos(uvLight.x)));
       float dappling=.77+.23*sin(p.x*.75+sin(p.y*.44+tide*.42))*cos(p.y*.55+tide*.29);
-      diffuseColor.rgb=bed*(dappling+.56*exp(-8.*lace));`,
+      float margin=smoothstep(23.,44.,length(site.xz)+2.8*sin(site.x*.23+site.z*.14));
+      diffuseColor.rgb=mix(bed*(dappling+.56*exp(-8.*lace)),shelfSand(substrate,site),margin);`,
       )
   }
+  attenuateInWater(mat)
   return new T.Mesh(geo, mat)
 }
 function fans(sites: T.Vector3[], map: T.Texture, tide: { value: number }) {
@@ -119,6 +138,10 @@ function habitat(texture: T.Texture) {
     tide,
   )
   group.add(floor, colonies.group, fanMesh, anthias, chromis, tentacles)
+  group.traverse((object) => {
+    if (object instanceof T.Mesh && object !== floor)
+      attenuateInWater(object.material, 'reef detail')
+  })
   const perches = colonies.fanSites.filter(
     (p) => Math.abs(p.x) < 13 && Math.abs(p.z + 6) < 15,
   )
@@ -200,14 +223,18 @@ export function Reef({
 }) {
   const reef = useMemo(() => habitat(substrate), [substrate]),
     dust = useRef<T.Points>(null)
-  const specks = useMemo(
-    () =>
-      Float32Array.from(
-        { length: 1100 * 3 },
-        (_, i) => ((Math.sin(i * 234.71) * 896.2) % 1) * 17,
-      ),
-    [],
-  )
+  const dustGeometry = useMemo(() => {
+    const specks = Float32Array.from(
+      { length: 1100 * 3 },
+      (_, i) => ((Math.sin(i * 234.71) * 896.2) % 1) * 17,
+    )
+    return new T.BufferGeometry().setAttribute(
+      'position',
+      new T.BufferAttribute(specks, 3),
+    )
+  }, [])
+  // Keep the position attribute attached until Three releases its GPU buffer.
+  useEffect(() => () => dustGeometry.dispose(), [dustGeometry])
   useEffect(() => () => reef.dispose(), [reef])
   useFrame(({ camera }) => {
     if (camera.position.y >= 35) return
@@ -220,17 +247,8 @@ export function Reef({
   })
   return (
     <>
-      <hemisphereLight args={['#d7f9f2', '#475e66', 1.56]} />
-      <directionalLight
-        position={[5, 12, -5]}
-        color="#fff0d6"
-        intensity={2.1}
-      />
       <primitive object={reef.group} />
-      <points ref={dust}>
-        <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[specks, 3]} />
-        </bufferGeometry>
+      <points ref={dust} geometry={dustGeometry}>
         <pointsMaterial
           color="#b5e3dc"
           size={0.017}

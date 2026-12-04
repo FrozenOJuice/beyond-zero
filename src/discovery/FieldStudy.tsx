@@ -186,7 +186,7 @@ const instructions: Partial<Record<StudyId, string>> = {
   'weather-layer':
     'Lift the probe through the cloud deck to sample a cubic meter of air.',
   'fading-light':
-    'Lower three equally bright colors through pure water. Compare the filtered half of the lens with the reef beside it.',
+    'Lower three equally bright colors through pure water. Compare how much of each color remains at the same depth.',
 }
 export function FieldStudy({
   id,

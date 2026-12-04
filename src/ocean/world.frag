@@ -1,6 +1,7 @@
 precision highp float;
 uniform float clock, aspect, tilt, heading;
 uniform vec3 eye;
+uniform float oceanDepth, survey;
 uniform sampler2D habitat, cloudLayer, windDetail, waveField, shelfAlbedo;
 varying vec2 screen;
 const vec3 sun=vec3(.288,.079,-.954);
@@ -15,6 +16,8 @@ float noise(vec2 p){
   vec2 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);
   return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+1.),u.x),u.y);
 }
+vec3 daylight(vec3 d);
+#include <orbital_sky>
 float swell(vec2 p){
   return .32*sin(dot(p,vec2(.31,.14))+clock*.89)
         +.17*sin(dot(p,vec2(-.22,.48))-clock*.94)
@@ -84,43 +87,34 @@ vec3 sky(vec3 d){
   return daylight(d)+vec3(.24,.14,.056)*exp(-a*12.)
          +vec3(.72,.65,.48)*(1.-smoothstep(.010,.014,a));
 }
-float bottom(vec2 p){float channel=p.x-2.*sin(p.y*.17);return -16.9+(1.-exp(-channel*channel*.057))*(1.75+1.35*sin(p.y*.30+p.x*.16))+.83*sin(p.x*.35-p.y*.14)+.30*sin(p.y*.72+p.x*.38);}
 vec3 underwater(vec3 ray,float surfaceT,vec3 origin){
   vec3 water=mix(vec3(.018,.125,.158),vec3(.077,.445,.447),smoothstep(-.7,.85,ray.y));
-  float floorT=infinity;
-  if(ray.y<-.03){
-    float t=0.;
-    for(int i=0;i<20;i++){
-      vec3 p=eye+t*ray;
-      float gap=p.y-bottom(p.xz);
-      if(gap<.035){floorT=t;break;}
-      t+=max(.04,gap/(.85-ray.y));
-      if(t>100.)break;
-    }
-  }
-  if(floorT<surfaceT){
-    vec2 p=eye.xz+ray.xz*floorT;
-    float sand=.68+.20*noise(p*.73)+.12*noise(p*3.);
-    vec2 drift=p*.76+vec2(clock*.12,-clock*.08);
-    float focus=noise(drift+noise(drift*.5+5.))+ .35*noise(drift*2.2);
-    float light=exp(-abs(focus-.64)*20.)*(.45+.55*noise(p*.48));
-    vec3 bed=vec3(.36,.48,.39)*sand+vec3(.064,.083,.050)*light;
-    water=mix(water,bed,exp(-floorT*.055));
-  }else if(surfaceT<infinity){
+  float pelagic=smoothstep(12.,120.,oceanDepth);
+  float overhead=smoothstep(-.72,.96,ray.y);
+  float solar=(1.-smoothstep(660.,1000.,oceanDepth))*exp(-max(0.,oceanDepth-32.)/570.);
+  float beam=exp(-2.8*dot(screen*vec2(aspect,1.)-vec2(.07,-.22),screen*vec2(aspect,1.)-vec2(.07,-.22)));
+  vec3 deep=vec3(.003,.006,.009)+solar*mix(vec3(.014,.094,.17),vec3(.11,.39,.6),overhead);
+  deep+=survey*(vec3(.014,.025,.033)+beam*vec3(.038,.05,.057));
+  water=mix(water,deep,pelagic);
+  if(surfaceT<infinity){
     vec3 p=origin+ray*surfaceT;
     vec3 n=-waveNormal(p.xz,surfaceT,abs(ray.y));
     vec3 outRay=refract(ray,n,1.333);
     vec3 window=dot(outRay,outRay)<.01?vec3(.048,.29,.30):sky(outRay)*vec3(.77,1.01,1.0);
-    water=mix(water,window,exp(-surfaceT*.047));
+    water=mix(water,window,exp(-surfaceT*.047)*(1.-pelagic));
   }
   vec4 reef=texture2D(habitat,screen*.5+.5);
-  water=mix(water,pow(max(reef.rgb,0.),vec3(.4545)),reef.a);
+  vec3 linear=max(reef.rgb,0.);
+  vec3 unassociated=linear/max(.001,reef.a);
+  vec3 surveyColor=mix(12.92*unassociated,1.055*pow(unassociated,vec3(1./2.4))-.055,step(vec3(.0031308),unassociated));
+  water=mix(water,mix(pow(linear,vec3(.4545)),surveyColor,pelagic),reef.a);
+  if(pelagic>=1.)return water;
   float shafts=0.;
   for(int i=0;i<4;i++){
     vec3 p=eye+ray*(float(i)*3.9+1.);
     shafts+=smoothstep(.54,.89,noise((p.xz+p.y*vec2(.38,-.18))*vec2(.85,.22)+clock*.038))*exp(-abs(p.y)*.08);
   }
-  return water+vec3(.008,.027,.021)*shafts;
+  return water+vec3(.008,.027,.021)*shafts*(1.-pelagic);
 }
 vec3 ocean(vec3 ray,vec3 p,float t){
   vec3 n=waveNormal(p.xz,t,abs(ray.y));
@@ -181,6 +175,7 @@ void main(){
   vec3 ray=normalize(vec3(screen.x*aspect*.61,screen.y*.61,-1.));
   ray.yz=mat2(cos(tilt),sin(tilt),-sin(tilt),cos(tilt))*ray.yz;
   ray.xz=mat2(cos(heading),sin(heading),-sin(heading),cos(heading))*ray.xz;
+  if(travel>=18.){gl_FragColor=vec4(orbitalSky(ray,vec3(0.)),1.);return;}
   float contact=exp(-5.*abs(eye.y-swell(eye.xz)));
   ray=normalize(ray+contact*.029*vec3(sin(screen.y*13.+clock),sin(screen.x*8.+clock*1.7),0.));
   vec3 origin=eye+ray*.53;
@@ -199,6 +194,7 @@ void main(){
       if(point.y>0. && point.y<crest && dist<t)
         color=mix(color,mix(vec3(.53,.55,.56),horizon,.36+.20*point.y/max(crest,1.)),1.-smoothstep(70.,340.,eye.y));
     }
+    if(travel>10.)color=orbitalSky(ray,color);
     vec2 uv=screen*.5+.5;
     vec2 texel=.5/vec2(textureSize(cloudLayer,0));
     vec4 cloud=.25*(texture2D(cloudLayer,uv+texel)+texture2D(cloudLayer,uv-texel)
@@ -206,5 +202,6 @@ void main(){
                    +texture2D(cloudLayer,uv+vec2(-texel.x,texel.y)));
     if(eye.y>=145. || t>=infinity)color=cloud.rgb+(1.-cloud.a)*color;
   }
+
   gl_FragColor=vec4(color*(1.-.045*dot(screen,screen)),1.);
 }

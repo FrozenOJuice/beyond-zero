@@ -1,18 +1,37 @@
 # Portfolio media
 
-[Watch the 33-second demonstration](recordings/portfolio-ocean-and-space.mp4). It follows the sunrise through the waterline, pauses on a drifting jelly and the midnight survey lamp, then descends to Challenger Deep. The second half cuts to Earth orbit, opens the lunar phases study and pulls back to the Webb field. For a continuous route with every stop, see the [complete descent and ascent](cinematography-review.md).
+These frames show the current local connected passage running against a production build. The desktop images are 1440 × 900 and the portrait images are 390 × 844. Each still uses the live renderer at a route stop with reduced motion enabled. The portfolio film uses the same spatial renderer in motion. [Technical case study](case-study.md) · [Local audit](final-audit.md)
 
-## Screenshots
+[Watch the 54-second portfolio film](recordings/current-passage-portfolio.mp4). The cut follows the water crossing, reef, midnight water, whale fall and trench floor, then climbs through the clouds past the ISS and Moon to the planets and cosmic web. Capture is 1120 × 650 at 25 frames per second with audio muted. The cuts shorten transit between selected views. [Earlier uninterrupted descent](recordings/connected-descent.mp4) · [Earlier continuous ascent](recordings/connected-ascent.mp4)
 
-| Frame                                                        | What the visitor sees                                                       |
-| ------------------------------------------------------------ | --------------------------------------------------------------------------- |
-| [Sea level](screenshots/portfolio/sea-level.jpg)             | The opening horizon with the live surface shader and journey controls.      |
-| [Midnight zone](screenshots/portfolio/midnight-lamp.jpg)     | The anglerfish with the visitor’s observation light switched on.            |
-| [Challenger Deep](screenshots/portfolio/challenger-deep.jpg) | The final depth reading and the survey light on the trench floor.           |
-| [Earthrise](screenshots/portfolio/earthrise.jpg)             | Earth above the cratered lunar horizon, just before the phases study opens. |
+## Ocean journey
 
-## Sources and delivery
+[High-resolution ocean contact sheet](screenshots/current-passage/ocean-contact-sheet.jpg)
 
-The four JPEGs are unretouched 1440 × 900 desktop frames captured from the public Vercel deployment with its final narrative contrast treatment. The 5.17 MB H.264 film records the same hosted experience at 1280 × 800 and 25 frames per second. Its seven edits run for 33.22 seconds. Its stereo track comes from the live Web Audio master after sound and the optional space score were enabled. Cuts shorten travel between the selected scenes. Around 21 seconds the Moon study opens and the visitor selects **Full**. The film has no spoken narration. The Webb infrared fields are credited to NASA, ESA, CSA, and STScI. The film retains the on-screen credit and embeds the source URLs in its MP4 metadata. [Cosmic Cliffs](https://esawebb.org/images/weic2205a/) · [Stephan’s Quintet](https://esawebb.org/images/weic2208a/) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Sound design and rights](sound-design.md) · [Observed and reconstructed imagery](deep-space-art.md)
+| Destination     | Desktop                                                                                | Portrait                                                |
+| --------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Open water      | [Sunrise across the swell](screenshots/current-passage/desktop-surface.jpg)            | [Phone](screenshots/current-passage/phone-surface.jpg)  |
+| Sunlit reef     | [Corals along the slope](screenshots/current-passage/desktop-reef.jpg)                 | [Phone](screenshots/current-passage/phone-reef.jpg)     |
+| Twilight zone   | [Rock flank beside open water](screenshots/current-passage/desktop-twilight.jpg)       | [Phone](screenshots/current-passage/phone-twilight.jpg) |
+| Midnight zone   | [Survey light on the ridge](screenshots/current-passage/desktop-midnight.jpg)          | [Phone](screenshots/current-passage/phone-midnight.jpg) |
+| Abyssal plain   | [Whale fall on the sediment terrace](screenshots/current-passage/desktop-abyss.jpg)    | [Phone](screenshots/current-passage/phone-abyss.jpg)    |
+| Challenger Deep | [Surveyed depth above the trench floor](screenshots/current-passage/desktop-hadal.jpg) | [Phone](screenshots/current-passage/phone-hadal.jpg)    |
 
-The [1200 × 630 sharing card](../public/social-preview.jpg) combines the project’s original sea-level artwork and horizon mark with its bundled Baskervville and DM Sans typefaces. It can be served without loading the application. The review images and films live in the repository’s documentation directory and are excluded from the static site output. [Surface artwork and font licenses](artwork.md)
+## Space journey
+
+[High-resolution space contact sheet](screenshots/current-passage/space-contact-sheet.jpg)
+
+| Destination      | Desktop                                                                             | Portrait                                               |
+| ---------------- | ----------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Lower atmosphere | [Clouds over the ocean](screenshots/current-passage/desktop-clouds.jpg)             | [Phone](screenshots/current-passage/phone-clouds.jpg)  |
+| Upper atmosphere | [Earth’s limb and aurora](screenshots/current-passage/desktop-upper.jpg)            | [Phone](screenshots/current-passage/phone-upper.jpg)   |
+| Earth orbit      | [The curved planet](screenshots/current-passage/desktop-orbit.jpg)                  | [Phone](screenshots/current-passage/phone-orbit.jpg)   |
+| Lunar passage    | [A close view of the lunar limb](screenshots/current-passage/desktop-moon.jpg)      | [Phone](screenshots/current-passage/phone-moon.jpg)    |
+| Solar system     | [Jupiter and distant Saturn](screenshots/current-passage/desktop-solar.jpg)         | [Phone](screenshots/current-passage/phone-solar.jpg)   |
+| Between stars    | [Red dwarf and companion](screenshots/current-passage/desktop-stellar.jpg)          | [Phone](screenshots/current-passage/phone-stellar.jpg) |
+| Cosmic frontier  | [Large-scale survey reconstruction](screenshots/current-passage/desktop-cosmic.jpg) | [Phone](screenshots/current-passage/phone-cosmic.jpg)  |
+| ISS flyby        | [Station over Earth](screenshots/current-passage/desktop-iss.jpg)                   | [Phone](screenshots/current-passage/phone-iss.jpg)     |
+
+## Credits and archive
+
+The gallery is captured from the local site and stays under the documentation directory, outside the production artifact. Texture sources, adaptations and redistribution terms are recorded in the artwork registers. The original v1.0.0 film and its four supporting stills belong to the published documentary. [Artwork and fonts](artwork.md) · [Space imagery and geometry](deep-space-art.md) · [Sound design](sound-design.md) · [Original release film](recordings/portfolio-ocean-and-space.mp4) · [Release report](release-v1.md)

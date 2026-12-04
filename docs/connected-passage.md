@@ -1,6 +1,41 @@
 # The connected ocean passage
 
-The development build opens 1.5 m above mean sea level. The camera travels from the shallow reef through the swell and a marine cloud bank to roughly one kilometre above the ocean. The published v1.0.0 documentary and its acceptance reports describe the earlier thirteen-stop experience.
+The development build opens 1.5 m above mean sea level. The lower route runs through the shallow reef, off the shelf and down to Challenger Deep at 10,935 m. The [upper route](connected-ascent.md) continues from the cloud bank to a cosmological survey scale of 46 billion light-years. The published v1.0.0 documentary and its acceptance reports describe the earlier thirteen-stop experience.
+
+## From the swell to Challenger Deep
+
+Hold the down arrow to descend. Release it to coast to a stop, drag to inspect the surroundings, or reverse direction at any depth. During descent, the camera looks down toward the terrain ahead and to the left, keeping the ridge or trench flank in frame as animals pass through open water. On the return, the camera looks up the slope with the flank to one side. As the route reaches the reef, the view turns toward the waterline. The same controls work on the return. The depth readout opens temperature and absolute pressure, the survey light and the local field study. Switch off the survey light in midnight water to isolate the biological lights. At the floor, the pressure study opens at the depth you reached.
+
+[Watch the continuous descent and reversal](recordings/connected-descent.mp4) · [Desktop captures](screenshots/passage/descent/transect.jpg) · [Portrait encounter](screenshots/passage/descent/mobile.jpg) · [Portrait pressure study](screenshots/passage/descent/mobile-study.jpg)
+
+The first review found that the whale skeleton passed below the camera and that the darkest rocks showed bands of flat colour. The revised route crosses a sediment terrace with the skeleton ahead at roughly 4,500 m. The habitat render target preserves dark sRGB detail. Farther down, the route passes a projecting wall, follows the trench channel and stops just above the silt. Both the wall and the floor remain visible when turning around with the survey light.
+
+The primary light source changes from sunlight to the observer’s lamp and biological emissions. The particle field and particulate density change with depth. Lanternfish, jellies, colonial siphonophores and squid occupy positions in the water column. The whale and the deepest amphipods are attached to the terrain. The geography and encounter spacing are reconstructions. [Scientific references and instrument assumptions](ocean-science.md)
+
+The shelf approach eases past the last coral heads over a shallower grade. The reef perimeter and adjoining terrain share sand shading and edge heights. Coral, sea fans, anemones and reef fish fade with viewing distance sooner than the seabed, so the shelf comes into view before its finer detail. Midwater animals occupy lateral pockets around the route, and distant objects lose contrast and coverage together. [Shelf at 179 m and midnight water at 1,541 m](screenshots/passage/descent/shelf-midwater.jpg)
+
+The midnight route follows a winding rock face on the left of the descending camera. The survey lamp grazes this face while open water remains on the right. At the shallow reef, one mesh now supplies the visible seafloor. Removing the duplicate shader terrain eliminated the translucent hills that disappeared as the camera passed. Returning through the reef gets extra lift as horizontal travel tapers off. [Reef and midnight review frames](screenshots/passage/descent/reef-ridge.jpg)
+
+### Traversal review
+
+The local production suite passed all eight desktop/touch checks and twelve cross-browser checks, including Chromium, tablet-sized Firefox and phone-sized WebKit. It exercised both travel directions, all four deep studies, preserved probe values after a source detour, still imagery and forced WebGL loss/recovery. A separate midnight check showed only the angler’s luminous lure after switching off the artificial light. The listening preference was muted on first visit and restored after enabling audio and reloading.
+
+The 38-second recording follows a single keyboard-controlled dive and the beginning of the return. A separate continuous run reached −10,935 m and rose back through the surface. A portrait review at 390 × 844 exposed a squid whose mantle left the frame. Moving that individual deeper into the field of view kept its arms and fins visible while preserving the camera controls.
+
+Frame intervals below come from an unrecorded continuous descent in the local production build, Chromium with Apple M1 graphics, a 1,440 × 780 CSS viewport and a device pixel ratio of 2. The sample started after the canvas appeared and includes first-time habitat loading. The median was 16.7 ms in every band.
+
+| Camera depth     | Frames | 95th percentile | Longest interval | Intervals over 25 ms |
+| ---------------- | -----: | --------------: | ---------------: | -------------------: |
+| Surface to 20 m  |    254 |         16.8 ms |         133.4 ms |                    5 |
+| 20–200 m         |    158 |         16.7 ms |          50.0 ms |                    1 |
+| 200–1,000 m      |    254 |         16.8 ms |          33.2 ms |                    1 |
+| 1,000–4,000 m    |    452 |         16.8 ms |         116.6 ms |                    1 |
+| 4,000–6,000 m    |    200 |         16.8 ms |          16.8 ms |                    0 |
+| 6,000 m to floor |    392 |         16.8 ms |          16.8 ms |                    0 |
+
+Occasional long frames remain visible in these numbers despite the steady median. The terrain worker, progressive specimen construction and tile disposal bound the work done during travel. The stills and portrait checks used desktop browser emulation. Sustained performance on a physical phone remains unmeasured.
+
+## Surface, clouds and reef
 
 [Watch the ascent, dive and reversal with the ocean soundscape](recordings/connected-passage.mp4)
 

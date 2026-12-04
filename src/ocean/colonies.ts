@@ -1,16 +1,6 @@
 import * as T from 'three'
 
-export function floorHeight(x: number, z: number) {
-  const channel = x - 2 * Math.sin(z * 0.17)
-  const shoulder = 1 - Math.exp(-channel * channel * 0.057)
-  return (
-    -16.9 +
-    shoulder * (1.75 + 1.35 * Math.sin(z * 0.3 + x * 0.16)) +
-    0.83 * Math.sin(x * 0.35 - z * 0.14) +
-    0.3 * Math.sin(z * 0.72 + x * 0.38)
-  )
-}
-
+import { floorHeight } from './bathymetry'
 function random(seed: number) {
   return () => (seed = (seed * 16807) % 2147483647) / 2147483647
 }
@@ -287,7 +277,11 @@ export function makeColonies(tide: { value: number }, texture: T.Texture) {
       if (k < 2 && Math.hypot(px, pz + 5) > 12) k = 4
       const mesh = meshes[k]!,
         index = counts[k]!
-      const scale = size * (0.45 + rand() * 0.81)
+      const fringe = Math.min(
+        1,
+        Math.max(0.18, (35 - Math.hypot(px, pz + 6)) / 11),
+      )
+      const scale = fringe * size * (0.45 + rand() * 0.81)
       const radius = scale * (k === 3 ? 0.88 : 0.65)
       if (
         roots.some(

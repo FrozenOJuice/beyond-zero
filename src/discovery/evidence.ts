@@ -27,7 +27,7 @@ export const evidence: Record<
     model:
       'Three beams enter equally bright. The instrument follows each beam on a single downward path. Particles and reflections would also change the colors on a reef.',
     scene:
-      'The circular viewing window applies the color change to an illustrated coral reef.',
+      'The reef depicts one sunlit habitat. Its illumination also includes scattering and reflections.',
   },
   'night-migration': {
     observation:
@@ -98,7 +98,7 @@ export const evidence: Record<
     model:
       'Each path is one possible life for a single star of the chosen starting mass. Composition, mass loss and a companion can change its fate.',
     scene:
-      'The Carina backdrop is a Webb infrared observation displayed in assigned colors. The star tracks are diagrams.',
+      'The live stellar encounter is reconstructed. The journal and still view use Webb’s infrared observation of Carina in assigned colors.',
   },
   'ancient-light': {
     observation:
@@ -106,6 +106,6 @@ export const evidence: Record<
     model:
       'The wave spacing shows how expansion stretches light. Travel time and present distance come from a model of how expansion changed over time.',
     scene:
-      'Webb observed the galaxies in Stephan’s Quintet. The alternate filament view reconstructs cosmic structure across a much larger volume.',
+      'The live filament view reconstructs cosmic structure. The journal uses Webb’s observation of Stephan’s Quintet, a much closer field.',
   },
 }

@@ -1,5 +1,7 @@
 # Visual and interaction standards
 
+The current connected passage keeps the editorial serif, warm instrument accents and dark slate palette. Its lower-left navigator shows the current position and up to four nearby areas. The book opens the field journal. The distance readout reveals the local instrument and study. Modal focus returns to the opener, and opening a study hides controls it would otherwise cover. The eye hides the interface, with pointer, touch and keyboard paths to restore it. The phase sections below record the published documentary’s visual standards. [Current captures and layout checks](final-audit.md)
+
 The ocean horizon is the opening composition. Keep the left portion of the frame available for the environment title and allow the brightest light to sit toward the right. Use a consistent horizon and light direction across neighboring plates. Evaluate a narrow portrait crop as well as a wide desktop frame.
 
 Use dark slate for instruments, warm ivory for text and sand gold for the current position, direction icons and focus ring. Baskervville gives chapter titles their editorial character. DM Sans carries narration and controls. IBM Plex Mono is reserved for measurement, source and instrument labels. Fonts are served from the application.

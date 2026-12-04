@@ -67,3 +67,14 @@ The live passage uses original reconstructed materials. The image generator prod
 | `cloud-coverage.webp` | 1,024 × 1,024 | Authoring guide for the cloud density volume               |
 
 All three materials are project-generated and use no third-party photographs. The wind-slope map and three-dimensional turbulence atlas are seeded procedural data. The marine-bank atlas bakes this coverage guide, three-dimensional lobes and oblique sunlight into the density field used at every viewing angle. Only the baked bank and turbulence atlas are loaded for clouds at runtime. The directed wave spectrum, coral meshes, anemones and swimming fish are also original project work. The still renderer retains the earlier shallow-station illustrations. [Passage captures](connected-passage.md)
+
+### Abyssal and trench materials
+
+| Bundled material     | Dimensions    | Subject and use                                                                                                                                           |
+| -------------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `trench-silt.webp`   | 1,024 × 1,024 | Overhead diffuse reconstruction of fine grey sediment with scattered mineral fragments. Blended at two scales on the abyssal terrace and trench floor.    |
+| `trench-basalt.webp` | 1,024 × 1,024 | Overhead diffuse reconstruction of fractured marine basalt with silt along the joints. Sampled in three planes on escarpments and applied to loose talus. |
+
+Both textures were generated for this project using OpenAI image generation. They contain no third-party photography or survey imagery. The terrain, specimens, fish photophores, particulate matter and staged whale remains are original procedural artwork. The descent stills and film in the passage review capture the running WebGL renderer.
+
+The connected ascent reuses the [Solar System Scope maps and credits](deep-space-art.md) on spatial bodies. The lunar relief map was generated locally from seeded crater bowls, raised rims and broad terrain variation. The limb mesh and tangent-scale impact textures use this original reconstruction. The spacecraft models, nebula volume and cloud fields are original procedural work. The captured flight uses the live renderer.

@@ -28,16 +28,50 @@ test('travel reverses, the instrument follows the camera and settings preserve p
   await page.keyboard.up('ArrowUp')
   expect(shaderErrors).toEqual([])
   await page.getByRole('button', { name: 'Settings' }).click()
-  await page.getByLabel('Still imagery').check()
-  await page.keyboard.press('Escape')
-  await expect(page.locator('canvas')).toHaveCount(0)
-  await page.getByRole('button', { name: 'Hide interface' }).click()
+  await expect(page.getByLabel('Still imagery')).toHaveCount(0)
   await expect(
-    page.getByRole('button', { name: 'Restore interface' }),
-  ).toBeFocused()
+    page.getByRole('button', { name: 'Retry live graphics' }),
+  ).toHaveCount(0)
+  await page.getByLabel('Reduced motion').check()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('canvas')).toBeVisible()
+  await page.getByRole('button', { name: 'Hide interface' }).click()
+  await expect(page.locator('.water-world')).toBeFocused()
   await page.keyboard.press('Home')
   await page.keyboard.press('Escape')
   await expect(page.locator('.meter')).toContainText('+1.5 m')
+})
+test('viewing mode clears the screen and reveals the restore control on demand', async ({
+  page,
+  hasTouch,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/')
+  const hide = page.getByRole('button', { name: 'Hide interface' })
+  const restore = page.getByRole('button', { name: 'Restore interface' })
+  const world = page.locator('.water-world')
+  await hide.click()
+  await expect(restore).toHaveCSS('opacity', '0')
+  await expect(restore).toHaveCSS('pointer-events', 'none')
+  await expect(world).toHaveCSS('cursor', 'none')
+  await world.dispatchEvent('wheel', { deltaY: 40 })
+  await expect(restore).toHaveCSS('opacity', '0')
+  await expect(world).toHaveCSS('cursor', 'none')
+
+  if (hasTouch) await world.tap({ position: { x: 100, y: 100 } })
+  else await world.hover({ position: { x: 100, y: 100 } })
+  await expect(restore).not.toHaveCSS('opacity', '0')
+  await expect(world).toHaveCSS('cursor', 'grab')
+  await restore.click()
+  await expect(hide).toBeFocused()
+
+  await hide.press('Enter')
+  await expect(restore).toHaveCSS('opacity', '0')
+  await page.keyboard.press('Tab')
+  await expect(restore).toBeFocused()
+  await expect(restore).not.toHaveCSS('opacity', '0')
+  await page.keyboard.press('Escape')
+  await expect(hide).toBeFocused()
 })
 test('a lost graphics context leaves travel operable and can be restarted', async ({
   page,
@@ -58,7 +92,6 @@ test('a lost graphics context leaves travel operable and can be restarted', asyn
   await page.getByRole('button', { name: 'Descend' }).click()
   await expect(page.locator('.meter')).not.toContainText('+1.5 m')
   await page.getByRole('button', { name: 'Settings' }).click()
-  await page.getByLabel('Still imagery').uncheck()
-  await page.keyboard.press('Escape')
+  await page.getByRole('button', { name: 'Retry live graphics' }).click()
   await expect(page.locator('canvas')).toBeVisible()
 })

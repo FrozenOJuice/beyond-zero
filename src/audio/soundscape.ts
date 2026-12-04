@@ -44,6 +44,7 @@ export function createSoundscape(
   context: BaseAudioContext,
   position: number,
   spaceScore: boolean,
+  { oceanAudio = true, volume = 1 } = {},
 ) {
   const nodes: AudioNode[] = []
   const sources: AudioScheduledSourceNode[] = []
@@ -82,7 +83,7 @@ export function createSoundscape(
   const initial = soundMix(position, spaceScore)
   const master = gain(0)
   master.connect(context.destination)
-  const ambient = gain(initial.fieldLevel)
+  const ambient = gain(oceanAudio ? initial.fieldLevel : 0)
   ambient.connect(master)
   const { noise, crackle } = textures(context)
   const current = gain(initial.current),
@@ -125,11 +126,16 @@ export function createSoundscape(
   const tap = gain(0)
   oscillator(512).connect(tap).connect(master)
   for (const source of sources) source.start()
-  master.gain.linearRampToValueAtTime(0.68, context.currentTime + 0.32)
+  const masterLevel = 0.68
+  master.gain.linearRampToValueAtTime(
+    masterLevel * volume,
+    context.currentTime + 0.32,
+  )
 
   let disposed = false
   let allowCue =
-    initial.fieldLevel > 0 || initial.scoreGains.some((level) => level > 0)
+    (oceanAudio && initial.fieldLevel > 0) ||
+    initial.scoreGains.some((level) => level > 0)
   const targets = new Map<AudioParam, number>()
   function set(param: AudioParam, value: number) {
     if (targets.get(param) === value) return
@@ -141,7 +147,7 @@ export function createSoundscape(
   }
   let lastCue = -Infinity
   return {
-    update(position: number, spaceScore: boolean) {
+    update(position: number, spaceScore: boolean, oceanAudio = true) {
       if (disposed) return
       const next = soundMix(position, spaceScore)
       set(current.gain, next.current)
@@ -150,10 +156,14 @@ export function createSoundscape(
       set(currentFilter.frequency, next.cutoff)
       set(washFilter.frequency, next.band)
       set(swell.pulse.frequency, next.breathHz)
-      set(ambient.gain, next.fieldLevel)
+      set(ambient.gain, oceanAudio ? next.fieldLevel : 0)
       score.forEach((param, i) => set(param, next.scoreGains[i]!))
       allowCue =
-        next.fieldLevel > 0 || next.scoreGains.some((level) => level > 0)
+        (oceanAudio && next.fieldLevel > 0) ||
+        next.scoreGains.some((level) => level > 0)
+    },
+    setVolume(volume: number) {
+      if (!disposed) set(master.gain, masterLevel * volume)
     },
     cue() {
       const now = context.currentTime

@@ -39,7 +39,7 @@ export const discoveries: readonly Discovery[] = [
     id: 'outer-sun',
     environment: 'stellar',
     title: 'Beyond the heliopause',
-    body: 'Voyager 1 sampled interstellar plasma at about 122 AU. Farther from the Sun, its gravity can still bind icy comets in the inferred Oort cloud. Local sightlines show Proxima b and TRAPPIST-1 e as illustrative rocky worlds.',
+    body: 'Voyager 1 sampled interstellar plasma at about 122 AU. Farther from the Sun, its gravity can still bind icy comets in the inferred Oort cloud. Proxima b and TRAPPIST-1 e are examples of nearby exoplanets. The red dwarf and its rocky companion in the passage are illustrative.',
     source: {
       name: 'NASA · The Oort cloud',
       url: 'https://science.nasa.gov/solar-system/oort-cloud/facts/',
@@ -59,7 +59,7 @@ export const discoveries: readonly Discovery[] = [
     id: 'observable-horizon',
     environment: 'cosmos',
     title: 'An observer’s horizon',
-    body: 'The final scale is the approximate present radius of our observable universe. It describes how far signals could have reached us during cosmic history. Another observer has a different horizon. The Webb field shows galaxies at several distances inside that horizon.',
+    body: 'The final scale is the approximate present radius of our observable universe. It describes how far signals could have reached us during cosmic history. Another observer has a different horizon. The live survey illustrates a web of galaxies. The Webb image in this journal shows a much nearer field.',
     source: {
       name: 'Davis and Lineweaver · Cosmological horizons',
       url: 'https://arxiv.org/abs/astro-ph/0310808',

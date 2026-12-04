@@ -1,5 +1,7 @@
 # Accessibility and browser acceptance
 
+This report records the published v1.0.0 documentary. For the current passage, see the [local browser, touch and accessibility audit](final-audit.md).
+
 Beyond Zero targets WCAG 2.2 AA for its navigation, educational text, instruments and controls. The browser renders those elements as HTML. Travel coordinates, controls, numerical findings, source links and the journal also work with the still-image presentation.
 
 ## Repeat the checks

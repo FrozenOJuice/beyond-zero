@@ -84,6 +84,7 @@ function smooth(value: number) {
   return t * t * (3 - 2 * t)
 }
 const mix = (from: number, to: number, t: number) => from + (to - from) * t
+export const silentAirPosition = 1.8
 
 export function soundMix(position: number, spaceScore: boolean) {
   const p = Number.isFinite(position) ? Math.max(-5, Math.min(7, position)) : 0
@@ -96,9 +97,11 @@ export function soundMix(position: number, spaceScore: boolean) {
   const j = Math.floor(sky)
   const start = voicings[j]!
   const end = voicings[Math.min(j + 1, voicings.length - 1)]!
-  const scoreLevel = spaceScore ? smooth((p - 1.8) / 0.2) : 0
+  const scoreLevel = spaceScore
+    ? smooth((p - silentAirPosition) / (2 - silentAirPosition))
+    : 0
   return {
-    fieldLevel: 1 - smooth((p - 1) / 0.8),
+    fieldLevel: 1 - smooth((p - 1) / (silentAirPosition - 1)),
     current: mix(a.current, b.current, t),
     cutoff: mix(a.cutoff, b.cutoff, t),
     wash: mix(a.wash, b.wash, t),

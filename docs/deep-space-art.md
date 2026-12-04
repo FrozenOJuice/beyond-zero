@@ -39,3 +39,11 @@ The globe maps are equirectangular. Beyond Zero resized the publisher's download
 | Saturn’s rings   | [saturn-ring.webp](../public/media/worlds/saturn-ring.webp) | [2k_saturn_ring_alpha.png](https://www.solarsystemscope.com/textures/download/2k_saturn_ring_alpha.png) |
 | Uranus           | [uranus.webp](../public/media/worlds/uranus.webp)           | [2k_uranus.jpg](https://www.solarsystemscope.com/textures/download/2k_uranus.jpg)                       |
 | Neptune          | [neptune.webp](../public/media/worlds/neptune.webp)         | [2k_neptune.jpg](https://www.solarsystemscope.com/textures/download/2k_neptune.jpg)                     |
+
+## Cloud cover and nightside emission in the connected ascent
+
+The orbital shader samples two additional Solar System Scope maps, credited under the publisher’s [CC BY 4.0 terms](https://www.solarsystemscope.com/textures/). The [cloud map](../public/media/worlds/earth-clouds.webp) retains the 2,048 × 1,024 grid and was converted to WebP at quality 83. We project it onto an elevated shell and add illustrative drift and small-scale variation. [Source cloud map](https://www.solarsystemscope.com/textures/download/2k_earth_clouds.jpg)
+
+The [night map](../public/media/worlds/earth-night.webp) was resized to 1,024 × 512 and converted to WebP at quality 87. Its emission is attenuated by local daylight and overlying clouds. The two maps represent composited conditions. [Source night map](https://www.solarsystemscope.com/textures/download/2k_earth_nightmap.jpg)
+
+The close-pass [Coral Sea tile](../public/media/worlds/coral-sea.webp) uses pixels (6656, 1792) through (8063, 3199) of the publisher’s 8,192 × 4,096 day map, encoded at WebP quality 90. Only this regional crop is needed alongside the small global map. Credit Solar System Scope, CC BY 4.0. [Source day map](https://www.solarsystemscope.com/textures/download/8k_earth_daymap.jpg)

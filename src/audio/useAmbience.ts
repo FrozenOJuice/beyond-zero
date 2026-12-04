@@ -6,37 +6,64 @@ const key = 'beyond-zero:audio'
 interface Preferences {
   enabled: boolean
   spaceScore: boolean
+  volume: number
 }
 
-function readPreferences(): Preferences {
+function readPreferences(independentTracks: boolean): Preferences {
   try {
     const data = JSON.parse(localStorage.getItem(key) ?? 'null')
-    return {
-      enabled: data?.enabled === true,
-      spaceScore: data?.spaceScore === true,
-    }
+    const enabled = data?.enabled === true
+    // A saved score choice behind the old master mute should stay silent.
+    const spaceScore =
+      data?.spaceScore === true &&
+      (!independentTracks || data?.independentTracks === true || enabled)
+    const volume = Number.isFinite(data?.volume)
+      ? Math.max(0, Math.min(100, Math.round(data.volume)))
+      : 100
+    return { enabled, spaceScore, volume }
   } catch {
-    return { enabled: false, spaceScore: false }
+    return { enabled: false, spaceScore: false, volume: 100 }
   }
 }
 
-export function useAmbience() {
-  const [preferences, setPreferences] = useState(readPreferences)
+export function useAmbience({ independentTracks = false } = {}) {
+  const [preferences, setPreferences] = useState(() =>
+    readPreferences(independentTracks),
+  )
   const [playing, setPlaying] = useState(false)
   const [failed, setFailed] = useState(false)
   const choice = useRef(preferences)
   const context = useRef<AudioContext | null>(null)
   const graph = useRef<ReturnType<typeof createSoundscape> | null>(null)
 
-  const save = useCallback((next: Preferences) => {
-    choice.current = next
-    setPreferences(next)
-    try {
-      localStorage.setItem(key, JSON.stringify(next))
-    } catch {
-      // Private browsing can restrict storage. The current session keeps its choice.
-    }
-  }, [])
+  const save = useCallback(
+    (next: Preferences) => {
+      choice.current = next
+      setPreferences(next)
+      try {
+        localStorage.setItem(
+          key,
+          JSON.stringify({ ...next, independentTracks }),
+        )
+      } catch {
+        // Private browsing can restrict storage. The current session keeps its choice.
+      }
+    },
+    [independentTracks],
+  )
+  const wantsAudio = useCallback(
+    () =>
+      choice.current.enabled ||
+      (independentTracks && choice.current.spaceScore),
+    [independentTracks],
+  )
+  const updateMix = useCallback(
+    (position: number) => {
+      const { enabled, spaceScore } = choice.current
+      graph.current?.update(position, spaceScore, !independentTracks || enabled)
+    },
+    [independentTracks],
+  )
   const release = useCallback(() => {
     const old = context.current
     context.current = null
@@ -45,7 +72,7 @@ export function useAmbience() {
     if (old && old.state !== 'closed') void old.close().catch(() => {})
   }, [])
   const start = useCallback(async () => {
-    if (!choice.current.enabled || document.hidden) return
+    if (!wantsAudio() || document.hidden) return
     let active = context.current
     try {
       if (!active) {
@@ -55,6 +82,10 @@ export function useAmbience() {
           active,
           useJourney.getState().position,
           choice.current.spaceScore,
+          {
+            oceanAudio: !independentTracks || choice.current.enabled,
+            volume: choice.current.volume / 100,
+          },
         )
       }
       await active.resume()
@@ -65,21 +96,24 @@ export function useAmbience() {
     } catch {
       if (context.current !== active) return
       release()
-      save({ ...choice.current, enabled: false })
+      save({
+        ...choice.current,
+        enabled: false,
+        spaceScore: !independentTracks && choice.current.spaceScore,
+      })
       setFailed(true)
       setPlaying(false)
     }
-  }, [release, save])
+  }, [independentTracks, release, save, wantsAudio])
 
   useEffect(() => {
     const off = useJourney.subscribe(({ position }, before) => {
-      if (position !== before.position)
-        graph.current?.update(position, choice.current.spaceScore)
+      if (position !== before.position) updateMix(position)
     })
     const unlock = (event: Event) => {
       if (
         !event.isTrusted ||
-        !choice.current.enabled ||
+        !wantsAudio() ||
         context.current?.state === 'running'
       )
         return
@@ -108,20 +142,27 @@ export function useAmbience() {
       document.removeEventListener('visibilitychange', visibility)
       release()
     }
-  }, [start, release])
-  function toggle() {
-    const enabled = !choice.current.enabled
-    save({ ...choice.current, enabled })
+  }, [start, release, updateMix, wantsAudio])
+  function applyTracks(next: Preferences) {
+    save(next)
     setFailed(false)
-    if (enabled) void start()
-    else {
+    if (wantsAudio()) {
+      if (graph.current) updateMix(useJourney.getState().position)
+      else void start()
+    } else {
       release()
       setPlaying(false)
     }
   }
+  function toggle() {
+    applyTracks({ ...choice.current, enabled: !choice.current.enabled })
+  }
   function setSpaceScore(spaceScore: boolean) {
-    save({ ...choice.current, spaceScore })
-    graph.current?.update(useJourney.getState().position, spaceScore)
+    applyTracks({ ...choice.current, spaceScore })
+  }
+  function setVolume(volume: number) {
+    save({ ...choice.current, volume })
+    graph.current?.setVolume(volume / 100)
   }
   return {
     ...preferences,
@@ -129,6 +170,7 @@ export function useAmbience() {
     failed,
     toggle,
     setSpaceScore,
+    setVolume,
     cue: () => graph.current?.cue(),
   }
 }

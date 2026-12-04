@@ -289,6 +289,13 @@ function PlanetComparison({
           ))}
         </select>
       </label>
+      <div
+        className="atlas-portrait"
+        aria-hidden="true"
+        style={{
+          backgroundImage: `radial-gradient(ellipse at 30% 23%, transparent 12%, #03070b30 55%, #03070bf5 86%),url(/media/worlds/${(planet?.name ?? 'Sun').toLowerCase()}.webp)`,
+        }}
+      />
       <div className="study-options" aria-label="Comparison scale">
         {metrics.map((m) => (
           <button

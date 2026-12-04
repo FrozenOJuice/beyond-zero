@@ -1,5 +1,7 @@
 # Rendering and resource acceptance
 
+This report records the published documentary’s benchmark. The [connected passage audit](final-audit.md) records current frame intervals, resource counts and loading measurements. To profile the local production build, run `node scripts/profile-connected-journey.mjs http://127.0.0.1:4188`. Append `--repeat-only` to sample the warm surface after four map-driven circuits. Run without other browser work or video capture for meaningful timings.
+
 ## Reproduce the profile
 
 Use a production build and run one visible rendering workload at a time. In one terminal run `npm run build` and `npm run preview -- --host 127.0.0.1 --port 4173 --strictPort`. In another terminal run the following, sequentially.
