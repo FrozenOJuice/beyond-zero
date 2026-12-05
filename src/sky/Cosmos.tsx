@@ -249,11 +249,20 @@ function expedition() {
       'varying vec3 local;void main(){local=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader: nebulaFragment,
   })
-  place(
-    new T.Mesh(new T.SphereGeometry(1, 40, 28), volume),
-    cloudCenter,
-    cloudRadius,
+  const cloudGeometry = new T.SphereGeometry(1, 40, 28)
+  place(new T.Mesh(cloudGeometry, volume), cloudCenter, cloudRadius)
+  // An illustrated far-side dust lane behind the local encounter. Its fixed
+  // optical position provides a depth cue without moving the flight subject.
+  const dustCenter = vector(84).add(new T.Vector3(75, -47, -340))
+  const dustRadius = 160
+  const dustVolume = volume.clone()
+  const dustLane = place(
+    new T.Mesh(cloudGeometry, dustVolume),
+    dustCenter,
+    dustRadius,
   )
+  dustLane.rotation.set(0.23, 0, -0.35)
+  const dustRotation = dustLane.quaternion.clone().invert()
   const cluster = new T.BufferGeometry(),
     clusterPositions = [],
     clusterColors = []
@@ -278,13 +287,20 @@ function expedition() {
       transparent: true,
       depthWrite: false,
       blending: T.AdditiveBlending,
+      uniforms: { gain: { value: 1 } },
       vertexShader:
-        'varying vec3 tint;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);float k=length(modelMatrix[0].xyz)/max(.001,-mv.z);gl_PointSize=clamp(k*2.2,1.,7.);tint=color*min(1.,k*k*9.);gl_Position=projectionMatrix*mv;}',
+        'varying vec3 tint;uniform float gain;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);float k=length(modelMatrix[0].xyz)/max(.001,-mv.z);gl_PointSize=clamp(k*2.2,1.,7.);tint=color*gain*min(1.,k*k*9.);gl_Position=projectionMatrix*mv;}',
       fragmentShader:
         'varying vec3 tint;void main(){vec2 d=gl_PointCoord*2.-1.;gl_FragColor=vec4(tint,exp(-4.*dot(d,d)));}',
     }),
   )
   place(youngStars, cloudCenter, cloudRadius)
+  const localLight = youngStars.material.clone()
+  const localCluster = place(
+    new T.Points(cluster, localLight),
+    vector(84).add(new T.Vector3(30, 42, -220)),
+    95,
+  )
   function points(kind: Structure | 'stars', center: T.Vector3, r: number) {
     const field = makeStructure(kind === 'stars' ? 'disk' : kind, false)
     if (kind === 'stars') {
@@ -414,6 +430,19 @@ function expedition() {
       0.08,
       0.34,
     )
+    const localExposure =
+      T.MathUtils.smoothstep(f.q, 82, 83.7) *
+      (1 - T.MathUtils.smoothstep(f.q, 84.7, 86))
+    dustLane.visible = dustLane.visible && localExposure > 0
+    localCluster.visible = localCluster.visible && localExposure > 0
+    localLight.uniforms.gain!.value = 0.82 * localExposure
+    dustVolume.uniforms
+      .observer!.value.copy(observer)
+      .sub(dustCenter)
+      .divideScalar(dustRadius)
+      .applyQuaternion(dustRotation)
+    dustVolume.uniforms.time!.value = f.time
+    dustVolume.uniforms.exposure!.value = 0.34 * localExposure
     for (const neighbor of neighbors) {
       neighbor.mesh.visible = neighbor.mesh.visible && f.q > 94
       neighbor.material.uniforms.span!.value = neighbor.radius / p.unit

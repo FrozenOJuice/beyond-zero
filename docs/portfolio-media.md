@@ -1,6 +1,8 @@
 # Portfolio media
 
-These frames show the current local connected passage running against a production build. The desktop images are 1440 × 900 and the portrait images are 390 × 844. Each still uses the live renderer at a route stop with reduced motion enabled. The portfolio film uses the same spatial renderer in motion. [Technical case study](case-study.md) · [Local audit](final-audit.md)
+The [final portfolio collection](portfolio/final/README.md) records the refined build with fresh desktop and mobile images, short clips and a revision manifest. The gallery below records the previous connected passage review.
+
+The archived desktop images are 1440 × 900 and the portrait images are 390 × 844. Each still uses the live renderer at a route stop with reduced motion enabled. The portfolio film uses the same spatial renderer in motion. [Technical case study](case-study.md) · [Local audit](final-audit.md)
 
 [Watch the 54-second portfolio film](recordings/current-passage-portfolio.mp4). The cut follows the water crossing, reef, midnight water, whale fall and trench floor, then climbs through the clouds past the ISS and Moon to the planets and cosmic web. Capture is 1120 × 650 at 25 frames per second with audio muted. The cuts shorten transit between selected views. [Earlier uninterrupted descent](recordings/connected-descent.mp4) · [Earlier continuous ascent](recordings/connected-ascent.mp4)
 

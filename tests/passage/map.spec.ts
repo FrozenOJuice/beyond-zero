@@ -76,11 +76,13 @@ test('area jumps travel continuously and scroll can interrupt them', async ({
   await expect(meter).toHaveText('−12 m')
 
   await nearby.getByRole('button', { name: 'Jump to Shelf break' }).click()
-  await world.dispatchEvent('wheel', { deltaY: -600 })
-  await expect
-    .poll(async () => {
-      const reading = await meter.textContent()
-      return Number.parseFloat(reading!.replace('−', '-')) > -12
-    })
-    .toBe(true)
+  const depth = async () =>
+    Number.parseFloat((await meter.textContent())!.replace('−', '-'))
+  await expect.poll(depth).toBeLessThan(-15)
+  await world.dispatchEvent('wheel', { deltaY: -1050 })
+  const interrupted = await depth()
+  await expect.poll(depth).toBeGreaterThan(interrupted)
+  // Let the original flight's full duration elapse before checking its target.
+  await page.waitForTimeout(2000)
+  await expect(meter).not.toHaveText('−120 m')
 })

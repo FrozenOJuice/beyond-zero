@@ -6,9 +6,9 @@ Rise through the cloud bank and past the ISS, skim cratered lunar ground, fly pa
 
 ## Current portfolio build
 
-[Portfolio screenshots and film](docs/portfolio-media.md) · [Technical case study](docs/case-study.md) · [Final local audit](docs/final-audit.md)
+[Current screenshots and short films](docs/portfolio/final/README.md) · [Technical case study](docs/case-study.md) · [Refinement and acceptance report](docs/portfolio-refinement-2026-12-05.md)
 
-![The current ocean sunrise, with the vertical navigator and reflected light across the swell](docs/screenshots/current-passage/desktop-surface.jpg)
+![The ocean sunrise with the vertical navigator and reflected light across the swell](docs/portfolio/final/desktop-sunrise.jpg)
 
 ## Published v1.0.0 documentary
 

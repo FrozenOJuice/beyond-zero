@@ -177,14 +177,18 @@ function Camera({ flight: f, failed }: { flight: Flight; failed: () => void }) {
     const manager = new T.LoadingManager(undefined, undefined, failed)
     const loader = new T.TextureLoader(manager)
     const maps = {
-      day: loader.load('/media/worlds/earth.webp'),
+      day: loader.load('/media/worlds/earth-orbit.webp'),
       weather: loader.load('/media/worlds/earth-clouds.webp'),
       region: loader.load('/media/worlds/coral-sea.webp'),
       night: loader.load('/media/worlds/earth-night.webp'),
     }
+    const anisotropy = gl.capabilities.getMaxAnisotropy()
     for (const map of Object.values(maps)) {
       map.wrapS = T.RepeatWrapping
-      map.anisotropy = Math.min(4, gl.capabilities.getMaxAnisotropy())
+      map.anisotropy = Math.min(
+        map === maps.day || map === maps.region ? 8 : 4,
+        anisotropy,
+      )
     }
     earth.current = maps
     return () => {
@@ -380,7 +384,7 @@ function Camera({ flight: f, failed }: { flight: Flight; failed: () => void }) {
           <primitive object={lighting.lamp} />
           <primitive object={lighting.lamp.target} />
           <primitive object={lighting.bounce} />
-          {reefLoaded && <Reef flight={f} substrate={clouds.shelf} />}
+          <Reef flight={f} substrate={clouds.shelf} active={reefLoaded} />
           {deepLoaded && (
             <Suspense fallback={null}>
               <DeepWater flight={f} shelf={clouds.shelf} failed={failed} />

@@ -56,10 +56,13 @@ vec3 orbitalSky(vec3 ray,vec3 sea){
  float chord=sqrt(max(0.,1.-impact*impact));
  vec3 n=normalize(geoEye+ray*(-b-chord));
  vec2 uv=globeUV(n);
- vec3 land=texture2D(continents,uv).rgb;
+ vec2 du=dFdx(uv),dv=dFdy(uv);
+ du.x-=floor(du.x+.5);dv.x-=floor(dv.x+.5);
+ vec3 land=textureGrad(continents,uv,du,dv).rgb;
  vec2 region=(vec2(fract(uv.x),uv.y)-vec2(.8125,.21875))/vec2(.171875,.34375);
  vec2 border=min(region,1.-region);
- land=mix(land,texture2D(regionalMap,clamp(region,0.,1.)).rgb,regionalReady*smoothstep(0.,.015,min(border.x,border.y)));
+ vec2 crop=vec2(.171875,.34375);
+ land=mix(land,textureGrad(regionalMap,clamp(region,0.,1.),du/crop,dv/crop).rgb,regionalReady*smoothstep(0.,.015,min(border.x,border.y)));
 
  float cloudHit=max(0.,-b-sqrt(max(0.,1.0022-impact*impact)));
  vec2 skyUV=globeUV(normalize(geoEye+ray*cloudHit));

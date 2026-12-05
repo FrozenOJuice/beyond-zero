@@ -1,0 +1,117 @@
+Cold loopback {
+  loadMs: 43.19999998807907,
+  firstAllocationMs: 430.10000002384186,
+  resourceBytes: 2557739
+}
+Parked at surface {
+  intervals: 215,
+  fps: 60,
+  p50Ms: 16.7,
+  p95Ms: 16.7,
+  p99Ms: 16.8,
+  maxMs: 16.8,
+  over25Ms: 0,
+  over50Ms: 0,
+  bufferPixels: [ 1624, 1015 ],
+  renderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)'
+}
+ArrowDown −10935 m {
+  durationMs: 33812,
+  reading: '−10935 m',
+  intervals: 2016,
+  fps: 60,
+  p50Ms: 16.7,
+  p95Ms: 16.8,
+  p99Ms: 16.8,
+  maxMs: 50.1,
+  over25Ms: 8,
+  over50Ms: 1,
+  bufferPixels: [ 1624, 1015 ],
+  renderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)'
+}
+ArrowUp waterline {
+  durationMs: 26445,
+  reading: '+0.1 m',
+  intervals: 1586,
+  fps: 60,
+  p50Ms: 16.7,
+  p95Ms: 16.8,
+  p99Ms: 16.8,
+  maxMs: 16.8,
+  over25Ms: 0,
+  over50Ms: 0,
+  bufferPixels: [ 1624, 1015 ],
+  renderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)'
+}
+ArrowUp 46 Gly {
+  durationMs: 67324,
+  reading: '46 Gly',
+  intervals: 4019,
+  fps: 60,
+  p50Ms: 16.7,
+  p95Ms: 16.7,
+  p99Ms: 16.8,
+  maxMs: 133.4,
+  over25Ms: 13,
+  over50Ms: 1,
+  bufferPixels: [ 1624, 1015 ],
+  renderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)'
+}
+ArrowDown surface {
+  durationMs: 60052,
+  reading: '+52 m',
+  intervals: 3589,
+  fps: 60,
+  p50Ms: 16.7,
+  p95Ms: 16.8,
+  p99Ms: 16.8,
+  maxMs: 50.1,
+  over25Ms: 11,
+  over50Ms: 2,
+  bufferPixels: [ 1624, 1015 ],
+  renderer: 'ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)'
+}
+Warm surface after circuit 1 {
+  heapMiB: 10.3,
+  gpu: {
+    Texture: 13,
+    Framebuffer: 6,
+    Buffer: 65,
+    Program: 10,
+    VertexArray: 14,
+    Renderbuffer: 1
+  }
+}
+Warm surface after circuit 2 {
+  heapMiB: 10.3,
+  gpu: {
+    Texture: 13,
+    Framebuffer: 6,
+    Buffer: 65,
+    Program: 10,
+    VertexArray: 14,
+    Renderbuffer: 1
+  }
+}
+Warm surface after circuit 3 {
+  heapMiB: 10.41,
+  gpu: {
+    Texture: 13,
+    Framebuffer: 6,
+    Buffer: 65,
+    Program: 10,
+    VertexArray: 14,
+    Renderbuffer: 1
+  }
+}
+Warm surface after circuit 4 {
+  heapMiB: 10.52,
+  gpu: {
+    Texture: 13,
+    Framebuffer: 6,
+    Buffer: 65,
+    Program: 10,
+    VertexArray: 14,
+    Renderbuffer: 1
+  }
+}

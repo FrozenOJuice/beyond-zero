@@ -332,13 +332,5 @@ export function makeColonies(tide: { value: number }, texture: T.Texture) {
   return {
     group,
     fanSites,
-    dispose() {
-      meshes.forEach((m) => {
-        m.geometry.dispose()
-        m.dispose()
-      })
-      brain.dispose()
-      tissue.dispose()
-    },
   }
 }

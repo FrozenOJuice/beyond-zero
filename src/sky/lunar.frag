@@ -22,16 +22,21 @@ float craters(vec2 uv) {
   return h;
 }
 void main() {
-  vec3 p=surfacePoint,n=normalize(p);
-  vec2 uv=p.xz*110.;
-  float cover=1.-smoothstep(.25,1.1,length(fwidth(uv)));
-  float h=texture2D(relief,mapUv).r*.021+cover*(craters(uv)/154.+craters(uv*3.37+8.)/610.);
-  vec3 dx=dFdx(p),dy=dFdy(p),r1=cross(dy,n),r2=cross(n,dx);
+  vec3 n=normalize(surfacePoint);
+  vec3 w=pow(abs(n),vec3(6.));
+  w/=dot(w,vec3(1.));
+  vec3 detail=n*96.;
+  float cover=1.-smoothstep(.35,1.15,length(fwidth(detail)));
+  // Blend tangent charts by facing angle so craters stay round at the limb.
+  float pits=w.x*craters(detail.yz+8.)+w.y*craters(detail.xz)+w.z*craters(detail.xy+19.);
+  float macroRelief=texture2D(relief,mapUv,1.5).r;
+  float h=macroRelief*.013+cover*pits*.008;
+  vec3 dx=dFdx(n),dy=dFdy(n),r1=cross(dy,n),r2=cross(n,dx);
   float det=dot(dx,r1);
   vec3 shaped=normalize(abs(det)*n-sign(det)*(dFdx(h)*r1+dFdy(h)*r2));
   vec3 sun=normalize(vec3(-.62,.74,-.25));
   float light=max(0.,dot(shaped,sun));
-  float albedo=texture2D(relief,mapUv).r;
-  float regolith=.48+.5*albedo+.055*cover*seed(floor(uv*14.)).x;
-  gl_FragColor=vec4(vec3(1.,.974,.928)*regolith*(.115+.81*sqrt(light)),1.);
+  float albedo=texture2D(relief,mapUv,.6).r;
+  float regolith=.40+.57*albedo;
+  gl_FragColor=vec4(vec3(1.,.974,.928)*regolith*(.085+.87*pow(light,.67)),1.);
 }

@@ -138,9 +138,15 @@ function habitat(texture: T.Texture) {
     tide,
   )
   group.add(floor, colonies.group, fanMesh, anthias, chromis, tentacles)
+  const geometry = new Set<T.BufferGeometry>()
+  const materials = new Set<T.Material>()
+  const instances: T.InstancedMesh[] = []
   group.traverse((object) => {
-    if (object instanceof T.Mesh && object !== floor)
-      attenuateInWater(object.material, 'reef detail')
+    if (!(object instanceof T.Mesh)) return
+    geometry.add(object.geometry)
+    materials.add(object.material)
+    if (object instanceof T.InstancedMesh) instances.push(object)
+    if (object !== floor) attenuateInWater(object.material, 'reef detail')
   })
   const perches = colonies.fanSites.filter(
     (p) => Math.abs(p.x) < 13 && Math.abs(p.z + 6) < 15,
@@ -199,16 +205,12 @@ function habitat(texture: T.Texture) {
     group,
     tide,
     swim,
-    dispose() {
-      colonies.dispose()
-      for (const m of [floor, fanMesh, anthias, chromis, tentacles]) {
-        m.geometry.dispose()
-        m.material.dispose()
-      }
-      tentacles.dispose()
-      fanMesh.dispose()
-      anthias.dispose()
-      chromis.dispose()
+    releaseGeometry() {
+      geometry.forEach((mesh) => mesh.dispose())
+      instances.forEach((mesh) => mesh.dispose())
+    },
+    releaseMaterials() {
+      materials.forEach((material) => material.dispose())
       fanMap.dispose()
     },
   }
@@ -217,9 +219,11 @@ function habitat(texture: T.Texture) {
 export function Reef({
   flight,
   substrate,
+  active,
 }: {
   flight: Flight
   substrate: T.Texture
+  active: boolean
 }) {
   const reef = useMemo(() => habitat(substrate), [substrate]),
     dust = useRef<T.Points>(null)
@@ -233,11 +237,18 @@ export function Reef({
       new T.BufferAttribute(specks, 3),
     )
   }, [])
-  // Keep the position attribute attached until Three releases its GPU buffer.
-  useEffect(() => () => dustGeometry.dispose(), [dustGeometry])
-  useEffect(() => () => reef.dispose(), [reef])
+  // Release geometry off the shelf. Retain the deterministic CPU habitat,
+  // programs and one fan texture until this canvas is destroyed.
+  useEffect(() => {
+    if (!active) return
+    return () => {
+      dustGeometry.dispose()
+      reef.releaseGeometry()
+    }
+  }, [active, dustGeometry, reef])
+  useEffect(() => () => reef.releaseMaterials(), [reef])
   useFrame(({ camera }) => {
-    if (camera.position.y >= 35) return
+    if (!active || camera.position.y >= 35) return
     reef.tide.value = flight.time
     reef.swim(flight.time)
     if (dust.current) {
@@ -245,6 +256,7 @@ export function Reef({
       dust.current.rotation.y = flight.time * 0.009
     }
   })
+  if (!active) return null
   return (
     <>
       <primitive object={reef.group} />

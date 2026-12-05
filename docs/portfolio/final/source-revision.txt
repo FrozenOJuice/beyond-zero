@@ -1,0 +1,9 @@
+Captured December 5, 2026
+Branch: main
+Base commit: a76c8b98dc1306ea741064e8ca387024ffc754f8
+Source state: working tree with local refinements
+Runtime manifest SHA-256: b8267c8062312af8bb7f5ca8f9a58d5b08918aabdb752c2650e9a80f7f801b92
+Production manifest SHA-256: 8f45c32b2d65e46fd4ebe0fe85220ce1fe78bcf350e267aab2e55270f6383b6c
+
+Check runtime-inputs.sha256 from the repository root.
+Check production-assets.sha256 from the dist directory.
