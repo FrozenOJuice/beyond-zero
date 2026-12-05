@@ -1,0 +1,193 @@
+{
+  "state": "surface",
+  "bytes": 2552198,
+  "requests": [
+    [
+      "/media/surface.webp",
+      121254
+    ],
+    [
+      "/assets/index-5UPHj_-e.js",
+      129251
+    ],
+    [
+      "/assets/rolldown-runtime-BLXQ4ufn.js",
+      779
+    ],
+    [
+      "/assets/spaceStudies-BD3nTsBe.js",
+      7723
+    ],
+    [
+      "/assets/index-BM7gQn7J.css",
+      13358
+    ],
+    [
+      "/assets/World-Cx3hSLwC.js",
+      18224
+    ],
+    [
+      "/assets/events-e51d7528.esm-DC5jXsm8.js",
+      53557
+    ],
+    [
+      "/assets/three-core-DYovrwfO.js",
+      100914
+    ],
+    [
+      "/assets/three-webgl-DL3PK0yG.js",
+      88262
+    ],
+    [
+      "/assets/dm-sans-latin-600-normal-Aqo67rzb.woff2",
+      14144
+    ],
+    [
+      "/assets/dm-sans-latin-400-normal-CW0RaeGs.woff2",
+      14200
+    ],
+    [
+      "/assets/ibm-plex-mono-latin-400-normal-DMJ8VG8y.woff2",
+      14708
+    ],
+    [
+      "/assets/baskervville-latin-400-italic-DNBgBWFw.woff2",
+      19068
+    ],
+    [
+      "/assets/reef-substrate-B2RenNRL.webp",
+      590690
+    ],
+    [
+      "/assets/wind-detail-QP9BzAdr.png",
+      160099
+    ],
+    [
+      "/assets/cloud-eddies-CZ-1w5th.png",
+      199301
+    ],
+    [
+      "/assets/marine-bank-6gVXzDpF.png",
+      614506
+    ],
+    [
+      "/assets/sea-fan-BXce6cpe.webp",
+      392160
+    ]
+  ]
+}
+{
+  "state": "Challenger Deep",
+  "bytes": 620623,
+  "requests": [
+    [
+      "/assets/baskervville-latin-400-normal-CJh9xaYG.woff2",
+      18088
+    ],
+    [
+      "/assets/DeepWater-_V1u0gCN.js",
+      9607
+    ],
+    [
+      "/assets/trench-silt-BXS4Nf8-.webp",
+      284518
+    ],
+    [
+      "/assets/trench-basalt-204urZ3y.webp",
+      307184
+    ],
+    [
+      "/assets/bathymetry.worker-BVdWRcyc.js",
+      1226
+    ]
+  ]
+}
+{
+  "state": "International Space Station",
+  "bytes": 894818,
+  "requests": [
+    [
+      "/assets/Cosmos-CnqQAlej.js",
+      5074
+    ],
+    [
+      "/media/worlds/earth.webp",
+      69234
+    ],
+    [
+      "/media/worlds/earth-night.webp",
+      23916
+    ],
+    [
+      "/media/worlds/coral-sea.webp",
+      108772
+    ],
+    [
+      "/media/worlds/earth-clouds.webp",
+      538720
+    ],
+    [
+      "/media/worlds/lunar-relief.webp",
+      149102
+    ]
+  ]
+}
+{
+  "state": "Lunar passage",
+  "bytes": 428462,
+  "requests": [
+    [
+      "/media/worlds/mercury.webp",
+      146776
+    ],
+    [
+      "/media/worlds/venus.webp",
+      21314
+    ],
+    [
+      "/media/worlds/mars.webp",
+      115778
+    ],
+    [
+      "/media/worlds/sun.webp",
+      144594
+    ]
+  ]
+}
+{
+  "state": "Solar system",
+  "bytes": 116156,
+  "requests": [
+    [
+      "/media/worlds/jupiter.webp",
+      74920
+    ],
+    [
+      "/media/worlds/saturn.webp",
+      18730
+    ],
+    [
+      "/media/worlds/uranus.webp",
+      4186
+    ],
+    [
+      "/media/worlds/saturn-ring.webp",
+      8772
+    ],
+    [
+      "/media/worlds/neptune.webp",
+      9548
+    ]
+  ]
+}
+{
+  "state": "Between stars",
+  "bytes": 0,
+  "requests": []
+}
+{
+  "state": "Cosmic frontier",
+  "bytes": 0,
+  "requests": []
+}
+Failed requests []
